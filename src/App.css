@@ -167,63 +167,6 @@ font-size: 0.85rem;
     background-color: transparent;
 }
 
-.education-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
-    border-radius: 12px;
-    background: #f8f9fa;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    max-width: 100%;
-    overflow: hidden;
-    font-size: 0.92rem;
-    font-weight: 600;
-    flex-shrink: 0;
-}
-
-.education-years {
-    min-width: 90px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: #157267;
-    color: #ffffff;
-    font-weight: 600;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.education-content {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.education-school {
-    font-size: 1.1rem;
-    font-weight: 600;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-}
-
-.education-title {
-    font-size: 0.95rem;
-    color: #6c757d;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-}
-@media (max-width: 576px) {
-    .education-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .education-years {
-        width: fit-content;
-    }
-}
-
 .small-button {
     font-size: 0.8rem; 
     font-weight: 600; 
@@ -243,13 +186,16 @@ font-size: 0.85rem;
 .experience-card {
     display: flex;
     gap: 16px;
-    padding: 18px 20px 00px 20px;
+    padding: 18px 20px;
     border-radius: 12px;
     background: #f8f9fa;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     max-width: 100%;
     overflow: hidden;
 }
+
+.card-body > .experience-card { margin-bottom: 1.5rem; }
+.card-body > .experience-card:last-child { margin-bottom: 0.5rem; }
 
 .experience-content {
     display: flex;
@@ -260,22 +206,31 @@ font-size: 0.85rem;
 
 .vertically-aligned-container {
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
 }
 
 .experience-dates {
-    font-size: 0.92rem;
-    margin-top: 7px;
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.9rem;
     font-weight: 600;
     color: #ffffff;
     background: #157267;
-    padding: 6px 10px;
+    padding: 4px 10px;
     border-radius: 6px;
     white-space: nowrap;
-    text-align: center;
+}
+
+.experience-logo {
     flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    padding: 6px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e3e6ea;
 }
 
 .experience-position {
@@ -298,7 +253,6 @@ font-size: 0.85rem;
     font-size: 0.95rem;
     color: #495057;
     line-height: 1.5;
-    padding-bottom: 25px;
 }
 
 .experience-description ul {
@@ -306,11 +260,10 @@ font-size: 0.85rem;
     margin: 0;
 }
 @media (max-width: 576px) {
-    .vertically-aligned-container {
-        flex-direction: column;
-        gap: 8px;
+    .experience-logo {
+        width: 60px;
+        height: 60px;
     }
-    .experience-dates { width: fit-content; }
     .experience-description ul { padding-left: 14px; }
 }
 table {

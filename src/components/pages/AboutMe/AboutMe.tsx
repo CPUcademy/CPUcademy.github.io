@@ -15,10 +15,11 @@ type ExperienceEntry = {
   dates: string
   position: string
   company: string
+  logo?: string
   description: string[]
   subDescription?: { intro: string, items: string[] }
 }
-type EducationEntry = { years: string, school: string, title: string }
+type EducationEntry = { years: string, school: string, title: string, logo?: string }
 type LanguageEntry = { name: string, flag: string }
 type Profile = { aboutme: string, experience: ExperienceEntry[], education: EducationEntry[], languages: LanguageEntry[] }
 const profileTyped = profile as Profile
@@ -49,19 +50,20 @@ function AboutMe() {
           <div className="card-header py-3"><h5 className="m-0 font-weight-bold">Experience</h5></div>
           <div className="card-body">
             {profileTyped.experience.map((entry) => (
-              <div className={`experience-card noBottomMargin${entry.description.length > 0 || entry.subDescription ? '' : ' pb-3'}`} key={entry.company + entry.dates}>
+              <div className="experience-card noBottomMargin" key={entry.company + entry.dates}>
                 <div className="experience-content">
                   <div className="vertically-aligned-container">
-                    <div className="experience-dates">{entry.dates}</div>
+                    {entry.logo && <img src={`/companies/${entry.logo}`} alt={entry.company} className="experience-logo" />}
                     <div>
                       <div className="experience-position">{entry.position}</div>
                       <div className="experience-company">{entry.company}</div>
+                      <div className="experience-dates">{entry.dates}</div>
                     </div>
                   </div>
 
                   {(entry.description.length > 0 || entry.subDescription) && <ToggleDescription>
                     <div className="experience-description">
-                      <ul>
+                      {entry.description.length === 1 && !entry.subDescription ? <p className="m-0" dangerouslySetInnerHTML={{ __html: entry.description[0] }} /> : <ul>
                         {entry.description.map((line, i) => (
                           <li key={i} dangerouslySetInnerHTML={{ __html: line }} />
                         ))}
@@ -75,7 +77,7 @@ function AboutMe() {
                             </ul>
                           </li>
                         )}
-                      </ul>
+                      </ul>}
                     </div>
                   </ToggleDescription>}
                 </div>
@@ -88,11 +90,14 @@ function AboutMe() {
           <div className="card-header py-3"><h5 className="m-0 font-weight-bold">Education</h5></div>
           <div className="card-body">
             {profileTyped.education.map((entry) => (
-              <div className="education-card noBottomMargin" key={entry.school}>
-                <div className="education-years">{entry.years}</div>
-                <div className="education-content">
-                  <div className="education-school">{entry.school}</div>
-                  <div className="education-title">{entry.title}</div>
+              <div className="experience-card noBottomMargin" key={entry.school}>
+                <div className="vertically-aligned-container">
+                  {entry.logo && <img src={`/companies/${entry.logo}`} alt={entry.school} className="experience-logo" />}
+                  <div>
+                    <div className="experience-position">{entry.school}</div>
+                    <div className="experience-company">{entry.title}</div>
+                    <div className="experience-dates">{entry.years}</div>
+                  </div>
                 </div>
               </div>
             ))}
