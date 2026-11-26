@@ -24,6 +24,19 @@ type LanguageEntry = { name: string, flag: string }
 type Profile = { aboutme: string, experience: ExperienceEntry[], education: EducationEntry[], languages: LanguageEntry[] }
 const profileTyped = profile as Profile
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const toMonthIndex = (s: string) => {
+  if (s === 'Present') return new Date().getFullYear() * 12 + new Date().getMonth()
+  const [m, y] = s.split(' ')
+  return Number(y) * 12 + MONTHS.indexOf(m)
+}
+function duration(dates: string) {
+  const [start, end = start] = dates.split(' - ')
+  const total = Math.max(toMonthIndex(end) - toMonthIndex(start) + 1, 1)
+  const y = Math.floor(total / 12), m = total % 12
+  return [y && `${y} year${y > 1 ? 's' : ''}`, m && `${m} month${m > 1 ? 's' : ''}`].filter(Boolean).join(' ')
+}
+
 function AboutMe() {
   useEffect(() => { document.title = 'About Me' }, [])
 
@@ -57,7 +70,7 @@ function AboutMe() {
                     <div>
                       <div className="experience-position">{entry.position}</div>
                       <div className="experience-company">{entry.company}</div>
-                      <div className="experience-dates">{entry.dates}</div>
+                      <div className="experience-dates">{entry.dates} · {duration(entry.dates)}</div>
                     </div>
                   </div>
 
