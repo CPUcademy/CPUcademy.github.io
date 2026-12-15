@@ -15,11 +15,11 @@ function ToggleDescription({ children }: ToggleDescriptionProps) {
   }, [isOpen])
 
   return (
-    <>
+    <div>
       <a href="#" onClick={(e) => { e.preventDefault(); setIsOpen(!isOpen) }} role="button" aria-expanded={isOpen} 
       className="toggle-description-btn">{isOpen ? 'Hide description' : 'Show description'}</a>
-      <div ref={contentRef} className="mt-3" style={{ height: `${height}px`, overflow: 'hidden', transition: 'height 0.35s ease' }}>{children}</div>
-    </>
+      <div ref={contentRef} style={{ height: `${height}px`, overflow: 'hidden', transition: 'height 0.35s ease' }}><div className="pt-3">{children}</div></div>
+    </div>
   )
 }
 
