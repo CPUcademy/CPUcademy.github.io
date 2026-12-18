@@ -2,7 +2,6 @@ import { useParams, Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import { tutorialPages } from '../../content'
 import { SECTION_ORDER, sectionTitle } from '../../content/sections'
-import { scrollToTop } from '../buttons/LessonNavButtons'
 
 function TutorialCategory() {
   const { category } = useParams<{ category: string }>()
@@ -33,7 +32,7 @@ function TutorialCategory() {
                 <ol className="tutorial-list">
                   {items.map(item => (
                     <li key={item.slug}>
-                      <Link to={`/tutorials/${category}/${item.slug}`} className="linkh" onClick={scrollToTop}>{item.title}</Link>
+                      <Link to={`/tutorials/${category}/${item.slug}`} className="linkh">{item.title}</Link>
                     </li>
                   ))}
                 </ol>

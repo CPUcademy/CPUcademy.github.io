@@ -1,11 +1,14 @@
-import { useEffect } from 'react'
+import { use, useEffect } from 'react'
 import './PortfolioProjects.css'
 import projects from '../../../content/websiteData/projects.json'
 import type { Project } from '../../../content/types'
+import preloadImages from '../../../preloadImages'
 
 const projectsTyped = projects as Project[]
+const logosReady = preloadImages(projectsTyped.map(project => `/${project.logo}`))
 
 function PortfolioProjects() {
+  use(logosReady)
   useEffect(() => {
     document.title = 'Portfolio Projects'
   }, [])

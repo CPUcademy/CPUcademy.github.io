@@ -1,7 +1,8 @@
-import ProgrammingBasics from './shared/programming-basics.mdx'
-import MySQLDatabaseAccess from './shared/mysql-database-access-in-php.mdx'
-import DesignPatternsSummary from './shared/design-patterns-summary.mdx'
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
+
+const ProgrammingBasics = lazy(() => import('./shared/programming-basics.mdx'))
+const MySQLDatabaseAccess = lazy(() => import('./shared/mysql-database-access-in-php.mdx'))
+const DesignPatternsSummary = lazy(() => import('./shared/design-patterns-summary.mdx'))
 
 type SharedPlacement = {
   category: string

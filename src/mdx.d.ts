@@ -4,3 +4,8 @@ declare module '*.mdx' {
   const MDXComponent: ComponentType
   export default MDXComponent
 }
+
+declare module 'virtual:lesson-meta' {
+  const meta: Record<string, { title: string, order: number }>
+  export default meta
+}

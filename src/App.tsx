@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import './App.css'
 import Footer from './components/ui/Footer'
 import Navbar from './components/ui/Navbar'
@@ -22,6 +22,7 @@ function App() {
             <div id="wrapper" className={sidebarToggled ? 'sidebar-toggled' : ''}>
                 <Navbar sidebarToggled={sidebarToggled} tutorialsOpen={tutorialsOpen} setTutorialsOpen={setTutorialsOpen} contentRef={contentRef} height={height} />
                 <div id="content-wrapper" className="d-flex flex-column">
+                    <Suspense>
                     <div id="content">
                         <button id="sidebarToggleTop" className="btn btn-link d-md-none rounded-circle mr-3" onClick={() => setSidebarToggled(!sidebarToggled)}><i className="fa fa-bars colorAppPrimary"></i></button>
                         <div className="container-fluid">
@@ -29,9 +30,10 @@ function App() {
                             </div>  
                         </div>
                     <Footer/>
+                    <ScrollRestoration />
+                    </Suspense>
                 </div>
             </div>
-            <ScrollRestoration />
         </>
     )
 }

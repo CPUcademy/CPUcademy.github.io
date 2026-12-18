@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App'
@@ -10,7 +10,8 @@ import PortfolioProjects from './components/pages/PortfolioProjects/PortfolioPro
 import LicenseAndSources from './components/pages/LicenseAndSources'
 import TutorialLesson from './components/pages/TutorialLesson'
 import TutorialCategory from './components/pages/TutorialCategory'
-import Search from './components/pages/Search'
+
+const Search = lazy(() => import('./components/pages/Search'))
 
 const router = createBrowserRouter([
   {
@@ -31,6 +32,8 @@ const router = createBrowserRouter([
   },
 ])
 
+window.addEventListener('vite:preloadError', () => location.reload())
+
 createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>)
 
 if (window.matchMedia('(display-mode: standalone)').matches) {
@@ -43,7 +46,5 @@ if (window.matchMedia('(display-mode: standalone)').matches) {
 }
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  const hadController = !!navigator.serviceWorker.controller
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) location.reload() })
-  navigator.serviceWorker.register('/sw.js')
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'))
 }

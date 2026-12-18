@@ -206,8 +206,15 @@ font-size: 0.85rem;
 
 .vertically-aligned-container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 14px;
+    min-width: 0;
+}
+
+.vertically-aligned-container > div {
+    flex: 1 1 130px;
+    min-width: 0;
 }
 
 .experience-dates {
@@ -219,7 +226,6 @@ font-size: 0.85rem;
     background: #157267;
     padding: 4px 10px;
     border-radius: 6px;
-    white-space: nowrap;
 }
 
 .experience-logo {
@@ -753,7 +759,7 @@ a:not([href]):not([class]):hover {
     border-radius: 4px;
     background-color: #fff;
     color: #333;
-    font-size: 14px;
+    font-size: 16px;
     outline: none;
 }
 
@@ -989,6 +995,7 @@ img {
     border-style: none;
 }
 table {border-collapse: collapse;}
+input, select, textarea, progress, meter {max-width: 100%;}
 th {
     text-align: inherit;
     text-align: -webkit-match-parent;
@@ -4708,7 +4715,7 @@ iframe {
 @media (display-mode: standalone) {
     #accordionSidebar, #sidebarToggleTop {display: none !important;}
     html {background-color: #157267; overscroll-behavior-y: none;}
-    body {padding-bottom: calc(60px + env(safe-area-inset-bottom)); overscroll-behavior-y: none;}
+    body {min-height: 100dvh; padding-bottom: calc(60px + env(safe-area-inset-bottom)); background-color: #f8f9fc; overscroll-behavior-y: none;}
     #wrapper #content-wrapper {min-height: calc(100dvh - 60px - env(safe-area-inset-bottom));}
     .bottom-nav {
         display: flex;

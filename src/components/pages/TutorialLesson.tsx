@@ -2,7 +2,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { tutorialPages, getNextPage, getPreviousPage  } from '../../content'
 import type { SearchAnchor } from '../../content/search'
-import LessonNavButtons, { scrollToTop } from '../buttons/LessonNavButtons'
+import LessonNavButtons from '../buttons/LessonNavButtons'
 
 function scrollToAnchor(root: HTMLElement, anchor: SearchAnchor) {
   const normalize = (s: string) => s.replace(/\s+/g, '').toLowerCase()
@@ -79,7 +79,7 @@ function TutorialLesson() {
             <ol className="tutorial-list">
               {subLessons.map(sub => (
                 <li key={sub.slug}>
-                  <Link to={`/tutorials/${category}/${page.slug}/${sub.slug}`} className="linkh" onClick={scrollToTop}>{sub.title}</Link>
+                  <Link to={`/tutorials/${category}/${page.slug}/${sub.slug}`} className="linkh">{sub.title}</Link>
                 </li>
               ))}
             </ol>

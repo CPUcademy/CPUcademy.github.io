@@ -5,7 +5,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { searchContent } from '../../content/search'
 import type { SearchResult } from '../../content/search'
 import { sharedLessons } from '../../content/sharedLessons'
-import { scrollToTop } from '../buttons/LessonNavButtons'
 
 function highlightKeyword(text: string, query: string) {
   if (!query.trim()) {
@@ -108,7 +107,7 @@ export default function Search() {
           {results.length > 0 && (
             <div className="search-results">
               {results.map((result, index) => (
-                <Link key={`${result.path}-${result.type}-${index}`} to={`/tutorials/${getPlacement(result).category}/${getPlacement(result).slug}`} className="search-result" state={result.anchor} onClick={result.anchor ? undefined : scrollToTop}>
+                <Link key={`${result.path}-${result.type}-${index}`} to={`/tutorials/${getPlacement(result).category}/${getPlacement(result).slug}`} className="search-result" state={result.anchor}>
                     <div className="search-result-pills">
                       <div className="search-result-type">{result.type === 'title' ? 'LESSON' : result.type === 'heading' ? 'HEADER' : 'CONTENT'}</div>
                       {result.category !== 'shared' && (

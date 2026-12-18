@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import ToggleDescription from '../../buttons/ToggleDescription'
 import '../../../App.css'
 import './AboutMe.css'
-import { useEffect } from 'react'
+import { use, useEffect } from 'react'
 import skillCategories from '../../../content/websiteData/skills.json'
 import profile from '../../../content/websiteData/profile.json'
+import preloadImages from '../../../preloadImages'
 
 type Skill = { icon: string, name: string }
 type SkillCategory = { name: string, skills: Skill[] }
@@ -23,6 +24,7 @@ type EducationEntry = { years: string, school: string, title: string, logo?: str
 type LanguageEntry = { name: string, flag: string }
 type Profile = { aboutme: string, experience: ExperienceEntry[], education: EducationEntry[], languages: LanguageEntry[] }
 const profileTyped = profile as Profile
+const pictureReady = preloadImages(['/icons/main/profile-picture.jpg'])
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const toMonthIndex = (s: string) => {
@@ -38,6 +40,7 @@ function duration(dates: string) {
 }
 
 function AboutMe() {
+  use(pictureReady)
   useEffect(() => { document.title = 'About Me' }, [])
 
   return (

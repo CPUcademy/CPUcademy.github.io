@@ -1,4 +1,5 @@
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
+import lessonMeta from 'virtual:lesson-meta'
 import { SECTION_ORDER } from './sections'
 import { sharedLessons } from './sharedLessons'
 
@@ -11,16 +12,11 @@ export type TutorialPage = {
   Component: ComponentType
 }
 
-type MdxModule = {
-  frontmatter?: { title?: string; order?: number }
-  default: ComponentType
-}
+const modules = import.meta.glob<{ default: ComponentType }>('./**/*.mdx')
 
-const modules = import.meta.glob('./**/*.mdx', { eager: true }) as Record<string, MdxModule>
-
-export const tutorialPages: TutorialPage[] = [Object.entries(modules).map(([path, mod]) => {
+export const tutorialPages: TutorialPage[] = [Object.entries(modules).map(([path, load]) => {
   const [, category, section, filename] = path.replace('.mdx', '').split('/')
-  return { category, section, slug: filename, title: mod.frontmatter?.title ?? filename, order: mod.frontmatter?.order ?? 0, Component: mod.default, }
+  return { category, section, slug: filename, ...lessonMeta[path], Component: lazy(load) }
 }), ...sharedLessons].flat()
 
 function getCategorySequence(category: string): TutorialPage[] {
