@@ -272,7 +272,7 @@ order: 2
 <h3><a id="merge-conflicts">Merge conflicts</a></h3>
 <p>A merge conflict occurs when two branches have competing changes to the same line of code or file, preventing automatic merging and requiring manual resolution.</p>
 
-<p>If they arise, Git will mark the affected files. We can resolve these by editing the files, identifying conflict markers (```<<<<<<<```, ```=======```, ```>>>>>>>```), and deciding which changes to keep. Conflict markers are special annotations added to a file by Git to indicate the sections of code that are in conflict during a merge, typically showing the differing changes from each branch.</p>
+<p>If they arise, Git will mark the affected files with conflict markers. ```<<<<<<<``` starts the current branch's version, ```=======``` separates the two versions, and ```>>>>>>>``` ends the incoming branch's version. The branch or commit name appears beside the opening and closing markers. Edit the file to keep the desired changes, then remove all three markers.</p>
 
 ```text
 # Fetch updates from the main branch
@@ -293,12 +293,8 @@ git commit -m "Resolve merge conflicts in feature_branch"
 
 <div className="table-container"><table>
     <tr>
-        <td>```git checkout [commit-hash]```</td>
-        <td>Switching to a specific commit using its unique identifier.</td>
-    </tr>
-    <tr>
         <td>```git switch --detach [commit-hash]```</td>
-        <td>Switching to a specific commit in a detached HEAD state (modern Git command).</td>
+        <td>Switching to a specific commit in a detached HEAD state.</td>
     </tr>
     <tr>
         <td>```git switch -c [new-branch] [commit-hash]```</td>
@@ -409,7 +405,7 @@ git commit -m "Resolve merge conflicts in feature_branch"
     <li>```-u```: staging changes only to the tracked files when using ```git add``` (ignoring untracked files).</li>
 </ul>
 
-<h3>```<a id="gitignore">.gitignore</a>```</h3>
+<h3><a id="gitignore">```.gitignore```</a></h3>
 <p>The ```.gitignore``` file is crucial for managing which files and directories Git should ignore in our repository. By specifying patterns for files that should not be tracked, such as build artifacts, temporary files, or sensitive information, we can keep the repository clean and focused on the essential code. This helps prevent unnecessary files from cluttering the version history and ensures that sensitive data does not get accidentally shared.</p>
 
 <h3><a id="forks">Forks</a></h3>

@@ -57,7 +57,7 @@ function Home() {
                             <div className="col-lg-5 col-md-6 col-sm-6" key={project.title}>
                                 <a href={project.url} className="a-project" target="_blank" rel="noreferrer">
                                     <div className="project-card card shadow mb-4">
-                                        <img src={project.logo} alt="Icon" className="i-project i-project2" style={{ marginTop: "5px" }} />
+                                        <img src={project.logo} alt="Icon" className="i-project i-project2" width={512} height={452} style={{ marginTop: "5px" }} />
                                         <span className="p-project"><p><b>{project.title}:</b> <span dangerouslySetInnerHTML={{ __html: project.description }} /></p></span>
                                     </div>
                                 </a>

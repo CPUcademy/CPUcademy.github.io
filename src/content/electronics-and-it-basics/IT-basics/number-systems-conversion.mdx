@@ -3,7 +3,7 @@ title: "Number systems conversion"
 order: 1
 ---
 
-<p>There are four widely used number systems: decimal (10), binary (2), octal (8), and hexadecimal (16). As humans, we use the decimal system.</p>
+<p>There are four widely used number systems: decimal (10), binary (2), octal (8), and hexadecimal (16). Humans use the decimal system.</p>
 <div className="table-container"><table>
     <tr>
         <td><b>Name</b></td>
@@ -27,30 +27,84 @@ order: 1
     </tr>
     <tr>
         <td>hexadecimal</td>
-        <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A (10), B (11), C (12), D (13), E (14), F(15)</td>
+        <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A (10), B (11), C (12), D (13), E (14), F (15)</td>
         <td>0xA6, F5<sub>16</sub>, ABC<sub>H</sub></td>
     </tr>
 </table></div>
 
-<p>The color blue in the examples below indicates which part we write first.</p>
+<p>The steps below use the same numbers as the images. The parts marked in blue are the ones we write first.</p>
 
-<p>When converting <b>dec</b> to <b>bin</b>, write the powers of 2 from right to left until the next power would be greater than the number being converted. Then, starting from the left, write 1 above a value and subtract it from the original number. If a value is too large to subtract without producing a negative result, write 0 above it and continue. When converting <b>bin</b> to <b>dec</b>, reverse the process by writing the powers of 2 below the binary digits and adding the values that have 1 above them.</p>
+<h2>Decimal and binary</h2>
+
+<p className="noBottomMargin"><b>Dec to bin:</b></p>
+<ol>
+    <li>Write the powers of 2 in a row, from right to left: 1, 2, 4, 8, and so on. Stop at the largest one that is not greater than our number. For 78, it is 64, because the next one (128) is too big.</li>
+    <li>Go through the powers from left to right and compare each one with our number. If the power is less than or equal to the number, write 1 above it and subtract it from the number. Otherwise, write 0 above it and leave the number unchanged.</li>
+    <li>After each subtraction, use the new, smaller number. For 78: 64 fits (1), and 78 - 64 = 14 is left. 32 and 16 are greater than 14 (0, 0). 8 fits (1), 6 is left. 4 fits (1), 2 is left. 2 fits (1), 0 is left. 1 is greater than 0 (0).</li>
+    <li>Read the digits from left to right: 1001110.</li>
+</ol>
+
+<p><b>Bin to dec:</b> write the powers of 2 below the digits, starting with 1 under the rightmost digit. Then add up only the powers that have 1 above them and skip those that have 0. For 1001110, it is 64 + 8 + 4 + 2 = 78.</p>
 
 <img src="/data/courses/nsc1.png" alt="Img" className="img-fluid img-article"/>
 
-<p>When converting <b>bin</b> to <b>hex</b>, divide the number into groups of four digits, starting from the right. Under each group, write the first four powers of 2 and use the same process as in the previous conversion. Add the powers of 2 that have 1 above them within each group. The final number is formed by combining all the results. When converting <b>hex</b> to <b>bin</b>, reverse the process.</p>
+<h2>Decimal and hexadecimal or octal</h2>
 
-<img src="/data/courses/nsc2.png" alt="Img" className="img-fluid img-article"/>
+<p className="noBottomMargin"><b>Dec to hex:</b></p>
+<ol>
+    <li>Divide the number by 16. Write the remainder to the right of the line and the whole part of the result below the number. For 42, the result is 2 and the remainder is 10, because 2 × 16 = 32 and 42 - 32 = 10.</li>
+    <li>Divide the number we have just written below in the same way, and repeat until the result is 0. Here, 2 / 16 gives 0 and the remainder 2, so we stop.</li>
+    <li>Replace the remainders from 10 to 15 with letters from A to F, and read all the remainders from bottom to top. Here, we have 2 and 10 (A), so the result is 2A.</li>
+</ol>
 
-<p>When converting <b>dec</b> to <b>hex</b>, divide the number by %16 (modulo 16) and write the remainder on the other side of the line. Then write the rounded result of the division below the original number and continue using this result. Once finished, read the remainders from bottom to top. When converting <b>hex</b> to <b>dec</b>, take each digit or letter from right to left and multiply it by successive powers of sixteen. When converting <b>dec</b> to <b>oct</b> and vice versa, use the same methods, but divide and multiply by 8.</p>
+<p><b>Hex to dec:</b> go through the symbols from right to left. Multiply the first one by 16<sup>0</sup> = 1, the second one by 16<sup>1</sup> = 16, the third one by 16<sup>2</sup> = 256, and so on. Then add up the results. For 2A, it is 10 × 1 + 2 × 16 = 42.</p>
+
+<p><b>Dec to oct</b> and <b>oct to dec:</b> do exactly the same, but use 8 instead of 16. There are no letters here because the remainders are never greater than 7. For example, 52 / 8 gives 6 and the remainder 4, and 6 / 8 gives 0 and the remainder 6, so the result is 64. The other way around, 4 × 1 + 6 × 8 = 52.</p>
 
 <img src="/data/courses/nsc3.png" alt="Img" className="img-fluid img-article"/>
 
-<p>When converting <b>bin</b> to <b>oct</b>, use the same method as for <b>bin</b> to <b>hex</b>, but divide the number into groups of three digits instead. Direct conversion between <b>hex</b> and <b>oct</b> is not possible, so it must be done indirectly through binary.</p>
+<h2>Binary and hexadecimal</h2>
+
+<p>One hexadecimal symbol always equals four binary digits (bits), so we can convert the number piece by piece.</p>
+
+<p className="noBottomMargin"><b>Bin to hex:</b></p>
+<ol>
+    <li>Split the number into groups of four digits, starting from the right. If the leftmost group has fewer than four digits, add zeros at its beginning. For 1011010, we get 0101 and 1010.</li>
+    <li>Write 8, 4, 2, 1 under the digits of each group.</li>
+    <li>In each group separately, add up the numbers that have 1 above them. Here, the first group gives 4 + 1 = 5, and the second one gives 8 + 2 = 10.</li>
+    <li>Replace the sums from 10 to 15 with letters from A to F, and write the symbols next to each other. Here, the result is 5A.</li>
+</ol>
+
+<p><b>Hex to bin:</b> write 8, 4, 2, 1 for each symbol, and put 1 above the numbers that add up to its value and 0 above the rest. For 5A, 5 = 4 + 1 gives 0101, and A = 10 = 8 + 2 gives 1010. Join the groups and skip the zeros at the beginning: 1011010.</p>
+
+<img src="/data/courses/nsc2.png" alt="Img" className="img-fluid img-article"/>
+
+<h2>Binary and octal</h2>
+
+<p>One octal symbol always equals three binary digits, so the method is the same as for hexadecimal, but the groups have three digits, and we write 4, 2, 1 under them.</p>
+
+<p><b>Bin to oct:</b> 1011010 splits into 001, 011, and 010. The groups give 1, 2 + 1 = 3, and 2, so the result is 132.</p>
+
+<p><b>Oct to bin:</b> for 132, 1 gives 001, 3 = 2 + 1 gives 011, and 2 gives 010. After joining the groups and skipping the zeros at the beginning, we get 1011010.</p>
 
 <img src="/data/courses/nsc4.png" alt="Img" className="img-fluid img-article"/>
 
-<p>When converting hexadecimal symbols to binary, represent each symbol using four bits (four digits). For octal symbols, use three bits.</p>
+<h2>Hexadecimal and octal</h2>
+
+<p>The easiest way is to use binary as a step in between.</p>
+
+<p className="noBottomMargin"><b>Hex to oct:</b></p>
+<ol>
+    <li>Write each hexadecimal symbol as four binary digits: 5A gives 0101 1010.</li>
+    <li>Join the digits and split them again, this time into groups of three, starting from the right: 001 011 010. Add or remove zeros at the beginning if needed.</li>
+    <li>Convert each group to an octal symbol: 132.</li>
+</ol>
+
+<p><b>Oct to hex:</b> do the same, but write each octal symbol as three binary digits, and then split them into groups of four.</p>
+
+<h2>Cheat sheet</h2>
+
+<p>Instead of calculating each group, we can read its value from this table.</p>
 
 <div className="table-container">
     <table>
@@ -157,4 +211,4 @@ order: 1
             <td>-</td>
         </tr>
     </table>
-</div> 
+</div>

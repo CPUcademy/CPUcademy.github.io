@@ -1,13 +1,14 @@
 import { useParams, Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import { tutorialPages } from '../../content'
+import courses from '../../content/websiteData/courses.json'
 import { SECTION_ORDER, sectionTitle } from '../../content/sections'
 
 function TutorialCategory() {
   const { category } = useParams<{ category: string }>()
 
   useEffect(() => {
-    if (category) document.title = sectionTitle(category)
+    if (category) document.title = courses.find(course => course.slug === category)?.title ?? sectionTitle(category)
   }, [category])
 
   if (!category) return null

@@ -37,6 +37,10 @@ function lessonMeta(): Plugin {
       }))
       return `export default ${JSON.stringify(meta)}`
     },
+    hotUpdate({ type, file, modules }) {
+      const meta = this.environment.moduleGraph.getModuleById(`\0${id}`)
+      if (meta && type !== 'update' && file.endsWith('.mdx')) return [...modules, meta]
+    },
   }
 }
 

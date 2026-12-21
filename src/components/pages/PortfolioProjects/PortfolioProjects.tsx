@@ -1,14 +1,13 @@
-import { use, useEffect } from 'react'
+import { useEffect } from 'react'
 import './PortfolioProjects.css'
 import projects from '../../../content/websiteData/projects.json'
 import type { Project } from '../../../content/types'
 import preloadImages from '../../../preloadImages'
 
 const projectsTyped = projects as Project[]
-const logosReady = preloadImages(projectsTyped.map(project => `/${project.logo}`))
+preloadImages(projectsTyped.map(project => `/${project.logo}`))
 
 function PortfolioProjects() {
-  use(logosReady)
   useEffect(() => {
     document.title = 'Portfolio Projects'
   }, [])
@@ -23,7 +22,7 @@ function PortfolioProjects() {
               <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6" key={project.title}>
                 <a href={project.url} className="a-project" target="_blank" rel="noreferrer">
                   <div className="project-card card shadow mb-4">
-                    <img src={project.logo} alt="Icon" className="i-project" style={{ marginTop: "5px" }} />
+                    <img src={project.logo} alt="Icon" className="i-project" width={512} height={452} style={{ marginTop: "5px" }} />
                     <span className="p-project">
                       <p style={{ marginBottom: "-2px" }}><b>{project.title}:</b> <span dangerouslySetInnerHTML={{ __html: project.description }} /></p>
                     </span>
