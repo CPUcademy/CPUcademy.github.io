@@ -29,11 +29,11 @@ order: 2
 
 <h3><a id="basics">Basics</a></h3>
 
-<p>A <b>repository</b> is a storage space for a project, including its full version history. A local repository resides on our computer, and a remote repository is hosted on a server (e.g., GitHub), allowing for collaboration and version control across multiple users. A <b>commit</b> is a snapshot of the project's changes at a specific point in time, capturing the modifications made to files and providing a unique identifier for tracking the history of those changes. <b>Branches</b> are parallel versions of the project that allow us to work on different features or fixes independently, enabling us to merge changes back into the main codebase without disrupting the primary workflow.</p>
+<p>A <b>repository</b> stores a project's files and Git history. A local repository is stored on your computer; a remote repository is a separate copy hosted elsewhere and used for collaboration. A <b>commit</b> records a snapshot of the tracked project files as they were staged, along with metadata such as the author, message, and parent commit. A <b>branch</b> is a movable name pointing to a commit. Branches let us develop changes independently and later merge or rebase them.</p>
 
-<p>When we're ready to commit certain changes, we add ("<b>stage</b>") them to Git's <b>staging area</b> using ```git add```. The staging area holds a snapshot of these changes, preparing them for the commit. This allows us to control which changes go into each commit. The <b>working directory</b> is the local folder where we edit and save files. Any changes made here are untracked by Git until they are staged (into the staging area).</p>
+<p>When we're ready to commit certain changes, we add ("<b>stage</b>") them to Git's <b>staging area</b> using ```git add```. The staging area (also called the index) records the content that will go into the next commit, so we can choose which changes to include. The <b>working tree</b> is the checked-out files where we edit the project. New files are untracked until added; edits to already tracked files are modified but unstaged until added.</p>
 
-<p>```HEAD``` is a pointer that references your current checked-out commit (usually through the current branch). ```HEAD^``` refers to the parent of ```HEAD```, and ```HEAD^n``` refers to the <em>n</em>th parent of a merge commit (e.g., ```HEAD^2``` is the second parent). ```HEAD^``` refers to the parent commit of ```HEAD``` (the commit directly before it). ```HEAD~n``` refers to the commit that is <em>n</em> commits before ```HEAD``` by following the main history (first parent). For example, ```HEAD~2``` is two commits before ```HEAD```.</p>
+<p>```HEAD``` names the current commit, usually through the current branch. ```HEAD^``` (or ```HEAD^1```) names its first parent; ```HEAD^2``` names the second parent of a merge commit. ```HEAD~n``` follows the first-parent chain back n commits, so ```HEAD~2``` is two first-parent steps before ```HEAD```.</p>
 
 <img src="/data/courses/git-architecture.png" alt="Git architecture" className="img-fluid"/>
 
@@ -61,7 +61,7 @@ order: 2
     </tr>
     <tr>
         <td>```git remote add origin [repository URL]```</td>
-        <td>Linking the local repository to a remote one (```origin``` refers to the default name of the remote repository, usually the one we cloned from). Instead of ```add```, we can use ```set-url``` to change the URL of an existing remote repository.</td>
+        <td>Linking the local repository to a remote one (```origin``` is a conventional remote name, often used for the repository we cloned from). Instead of ```add```, we can use ```set-url``` to change the URL of an existing remote repository.</td>
     </tr>
     <tr>
         <td>```git remote -v```</td>
@@ -101,7 +101,7 @@ order: 2
     </tr>
     <tr>
         <td>```git diff --name-only```</td>
-        <td>Listing only the names of files that have changed.</td>
+        <td>Listing file names that differ between the working tree and index. Add ```--staged``` to list staged changes.</td>
     </tr>
     <tr>
         <td>```git diff commit1Id commit2Id```</td>
@@ -109,7 +109,7 @@ order: 2
     </tr>                                        
 </table></div>
 
-<p>A diff file in Git represents the differences between two sets of files or commits. It shows which lines have been added, removed, or modified in the codebase. This output is commonly used in code reviews and patch generation, helping developers understand exactly what has changed and why. The symbols in a diff file provide clear context for each change, as listed below.</p>
+<p>A diff file in Git represents the differences between two sets of files or commits. It shows which lines have been added, removed, or modified in the codebase. This output is commonly used in code reviews and patch generation, helping developers understand exactly what has changed and why. Common symbols and headers in a unified diff provide context for each change, as listed below.</p>
 
 <div className="table-container"><table>
     <tr>
@@ -130,7 +130,7 @@ order: 2
     </tr>
     <tr>
         <td>```index```</td>
-        <td>Shows blob object IDs and file mode (hashes) before and after the change.</td>
+        <td>Shows abbreviated object IDs before and after the change and, when relevant, file mode information.</td>
     </tr>
     <tr>
         <td>```---```</td>
@@ -146,11 +146,11 @@ order: 2
 <div className="table-container"><table>
     <tr>
         <td>```git add [file or directory]```</td>
-        <td>Staging specific /data/directories.</td>
+        <td>Staging changes in the specified files or directories.</td>
     </tr>
     <tr>
         <td>```git add .```</td>
-        <td>Staging all changes.</td>
+        <td>Staging added, modified, and deleted files under the current directory. Use ```git add -A``` to stage changes across the whole working tree.</td>
     </tr>
     <tr>
         <td>```git add -p```</td>
@@ -158,7 +158,7 @@ order: 2
     </tr>
     <tr>
         <td>```git commit -m "[message]"```</td>
-        <td>Creating a commit with a message.</td>
+        <td>Creating a commit from staged changes with the specified message.</td>
     </tr>
     <tr>
         <td>```git commit```</td>
@@ -166,7 +166,7 @@ order: 2
     </tr>
     <tr>
         <td>```git commit --amend```</td>
-        <td>Modifying the most recent commit by adding staged changes and/or changing its commit message.</td>
+        <td>Replacing the most recent commit with a new one that includes the staged changes and/or an updated message. This rewrites that commit; avoid amending commits already shared with others.</td>
     </tr>
 </table></div>
 <p>Commit messages should answer the prompt: "If applied, this commit will …" to provide clear descriptions of code changes.</p>
@@ -175,11 +175,11 @@ order: 2
 <div className="table-container"><table>
     <tr>
         <td>```git fetch```</td>
-        <td>Downloading changes from the default remote without merging. A remote origin and branch name can be specified like this: ```git fetch [remote] [branch-name]```.</td>
+        <td>Downloading changes from configured remote-tracking branches without integrating them into the current branch. A remote origin and branch name can be specified like this: ```git fetch [remote] [branch-name]```.</td>
     </tr>
     <tr>
         <td>```git pull```</td>
-        <td>Fetching and merging remote changes for the current branch. A remote origin and branch name can be specified like this: ```git pull [remote] [branch-name]```.</td>
+        <td>Fetching changes and integrating the configured upstream into the current branch. Depending on configuration or options, integration can use merge or rebase; a fast-forward may be possible. Specify a remote and branch with ```git pull [remote] [branch-name]```.</td>
     </tr>
     <tr>
         <td>```git push```</td>
@@ -187,11 +187,11 @@ order: 2
     </tr>
     <tr>
         <td>```git push origin main```</td>
-        <td>Pushing local changes to the main branch on the remote, ensuring only fast-forward updates and avoiding overriding existing changes.</td>
+        <td>Pushing commits from the local ```main``` branch to ```origin/main```. A normal push is rejected if it would make the remote branch move backward or discard remote commits.</td>
     </tr>                                        
     <tr>
         <td>```git push origin main --force```</td>
-        <td>Force pushing local changes to the main branch, overriding any conflicts on the remote (use with caution).</td>
+        <td>Forcing the remote ```main``` branch to match the local branch, which can discard commits from the remote branch. Use only when coordinated with everyone who uses that branch; ```--force-with-lease``` adds a check that the remote has not changed unexpectedly.</td>
     </tr>
     <tr>
         <td>```git push -u origin [branch_name]```</td>
@@ -240,7 +240,7 @@ order: 2
     </tr>
     <tr>
         <td>```git restore [file]```</td>
-        <td>Discarding working directory changes (Git 2.23+).</td>
+        <td>Restoring a file in the working tree from the index, discarding its unstaged changes (Git 2.23+).</td>
     </tr>
     <tr>
         <td>```git restore --staged [file]```</td>
@@ -270,21 +270,21 @@ order: 2
                                     
 
 <h3><a id="merge-conflicts">Merge conflicts</a></h3>
-<p>A merge conflict occurs when two branches have competing changes to the same line of code or file, preventing automatic merging and requiring manual resolution.</p>
+<p>A merge conflict occurs when Git cannot automatically combine changes from two histories. This can happen when the same lines are changed differently, or when one side changes or deletes a file that the other side also changes.</p>
 
 <p>If they arise, Git will mark the affected files with conflict markers. ```<<<<<<<``` starts the current branch's version, ```=======``` separates the two versions, and ```>>>>>>>``` ends the incoming branch's version. The branch or commit name appears beside the opening and closing markers. Edit the file to keep the desired changes, then remove all three markers.</p>
 
 ```text
-# Fetch updates from the main branch
-git fetch origin main
+# Update the remote-tracking branch for main
+git fetch origin
 
-# Switch to the main branch and merge with the feature branch
-git switch main
-git merge feature_branch
+# Bring the latest main commits into the feature branch
+git switch feature_branch
+git merge origin/main
 
-# Resolve conflicts manually in the files, then stage and commit the resolved files
+# Resolve conflicts, stage the resolved files, then complete the merge
 git add [resolved_file]
-git commit -m "Resolve merge conflicts in feature_branch"
+git commit
 ```
 
 <h3><a id="switching-to-a-specific-commit">Switching to a specific commit</a></h3>
@@ -321,7 +321,7 @@ git commit -m "Resolve merge conflicts in feature_branch"
     <li>Resolve conflicts when they arise.</li>
 </ul>
 
-<p>Reviewers can annotate lines and approve or request changes. This review process ensures code quality and promotes team collaboration. As changes are requested, additional commits can be made to the branch and pushed to the PR.</p>
+<p>Reviewers can annotate lines and approve or request changes. This review process supports code quality and team collaboration. As changes are requested, additional commits can be made to the branch and pushed to the PR.</p>
 
 <h3><a id="reset">Reset</a></h3>
 <div className="table-container"><table>
@@ -335,7 +335,7 @@ git commit -m "Resolve merge conflicts in feature_branch"
     </tr>
     <tr>
         <td>```git reset --hard [commit]```</td>
-        <td>Moving the current branch back to a specific commit and discarding all changes in the working directory and staging area, effectively resetting the state of the repository to that commit.</td>
+        <td>Moving the current branch to a specific commit and resetting the index and tracked files in the working tree to match it. This discards staged and unstaged tracked changes; untracked files are not removed.</td>
     </tr>
 </table></div>
 
@@ -347,16 +347,16 @@ git commit -m "Resolve merge conflicts in feature_branch"
     </tr>
     <tr>
         <td>```git revert --continue```</td>
-        <td>Continuing the revert process when multiple commits are being reverted, used in cases like undoing merges.</td>
+        <td>Continuing a revert sequence after resolving conflicts and staging the resolutions.</td>
     </tr>
 </table></div>
-<p>```git reset``` moves the current branch to a specified commit. Any commits after the selected commit are removed from the branch's history, making ```git reset``` best suited for undoing local commits that have not been pushed. ```git revert``` undoes the changes introduced by a specific commit by creating a new commit, which preserves the existing commit history and is safe for shared branches.</p>
+<p>```git reset``` moves the current branch to a specified commit. The branch no longer points to later commits, though they may remain recoverable for a time. Use it to move local branch history that has not been shared. ```git revert``` creates a new commit that reverses the changes from an earlier commit, preserving history; this is commonly preferred for undoing changes on shared branches.</p>
 
 <h3><a id="stash">Stash</a></h3>
 <div className="table-container"><table>
     <tr>
         <td>```git stash```</td>
-        <td>Temporarily storing uncommitted changes in the local repository (they won't be pushed to the remote repository).</td>
+        <td>Temporarily saving tracked, uncommitted changes locally. Untracked files are not included unless you use ```git stash -u```.</td>
     </tr>
     <tr>
         <td>```git stash push -m "message"```</td>
@@ -390,7 +390,7 @@ git commit -m "Resolve merge conflicts in feature_branch"
     </tr>
     <tr>
         <td>```git push origin --tags```</td>
-        <td>Pushing tags to remote.</td>
+        <td>Pushing all local tags to the remote. To push one tag, use ```git push origin [tag-name]```.</td>
     </tr>
     <tr>
         <td>```git tag -d [tag-name]```</td>
@@ -401,15 +401,15 @@ git commit -m "Resolve merge conflicts in feature_branch"
 <h3><a id="flags">Flags</a></h3>
 <p>Flags modify command behavior or add extra functionality, customizing commands with options starting with a dash (```-```) or double dash (```--```).</p>
 <ul>
-    <li>```-m```: specifying a commit message directly in the command line.</li>
-    <li>```-u```: staging changes only to the tracked files when using ```git add``` (ignoring untracked files).</li>
+    <li>```-m``` with ```git commit```: specifying the commit message directly in the command line.</li>
+    <li>```-u``` with ```git add```: updating tracked files in the index, including modifications and deletions, without adding untracked files.</li>
 </ul>
 
 <h3><a id="gitignore">```.gitignore```</a></h3>
-<p>The ```.gitignore``` file is crucial for managing which files and directories Git should ignore in our repository. By specifying patterns for files that should not be tracked, such as build artifacts, temporary files, or sensitive information, we can keep the repository clean and focused on the essential code. This helps prevent unnecessary files from cluttering the version history and ensures that sensitive data does not get accidentally shared.</p>
+<p>The ```.gitignore``` file is crucial for managing which files and directories Git should ignore in our repository. Patterns in ```.gitignore``` prevent matching untracked files from being added accidentally. It does not stop tracking files that are already tracked; remove those from the index separately. Do not rely on ignore rules to protect secrets that have already been committed.</p>
 
 <h3><a id="forks">Forks</a></h3>
-<p>A fork is a copy of a repository that allows us to freely experiment with changes without affecting the original project. This workflow is particularly useful in open-source development, where contributors don't have direct write access to the main repository. When we want to contribute to an open-source project, we have to fork the repository, which means creating a copy of the original repository under our GitHub account. This allows us to make changes, add features, or fix bugs independently without impacting the original codebase. After making our desired changes in our forked repository, we can submit a pull request to the original repository, proposing that our changes be reviewed and potentially merged into the main project. This process encourages collaboration and helps maintain the integrity of the original project while allowing contributors to experiment and innovate freely. To fork a repository on GitHub, log in to GitHub and navigate to the repository you want to fork, click the Fork button in the upper right corner, select your account if prompted, wait for the forking process to complete, access your forked repository under your GitHub account, and optionally clone your fork locally using ```git clone https://github.com/your-username/repository-name.git```.</p>
+<p>A fork is a server-side copy of a repository, commonly used on GitHub so contributors can work without write access to the original project. This workflow is particularly useful in open-source development, where contributors don't have direct write access to the main repository. When we do not have permission to push a branch to the original repository, we can fork it to create a copy under our GitHub account. This allows us to make changes, add features, or fix bugs independently without impacting the original codebase. After making our desired changes in our forked repository, we can submit a pull request to the original repository, proposing that our changes be reviewed and potentially merged into the main project. This process encourages collaboration and helps maintain the integrity of the original project while allowing contributors to experiment and innovate freely. To fork a repository on GitHub, log in to GitHub and navigate to the repository you want to fork, click the Fork button in the upper right corner, select your account if prompted, wait for the forking process to complete, access your forked repository under your GitHub account, and optionally clone your fork locally using ```git clone https://github.com/your-username/repository-name.git```.</p>
 
 <h3><a id="rebasing">Rebasing</a> (```git rebase```)</h3>
 <p>Rebasing is used to move or replay a sequence of commits from one base to another. This is commonly done to update a feature branch with the latest changes from the main branch while keeping a linear history. The flow is as follows:</p>
@@ -486,7 +486,7 @@ git commit -m "Second part of the split"
 git rebase --continue
 ```
 
-<p className="noBottomMargin">Never rebase commits that have been pushed to public branches.</p>
+<p className="noBottomMargin">Avoid rebasing commits that others may have based work on. Rebasing rewrites commit IDs, so coordinating with collaborators is necessary before updating a shared branch.</p>
 <p className="noBottomMargin">Create a backup branch before complex rebases using ```git branch backup-branch```.</p>
 <p className="noBottomMargin">Keep commits logically grouped.</p>
 <p className="noBottomMargin">Write clear commit messages that explain the "why" not just the "what".</p>
@@ -538,12 +538,12 @@ git rebase --continue
         <td>Working on multiple branches simultaneously in separate directories, enabling parallel development without losing changes.</td>
     </tr>
     <tr>
-        <td>```git filter-branch```</td>
-        <td>Rewriting commit history by applying filters to branches, useful for removing sensitive data or cleaning up the history.</td>
+        <td>```git filter-repo```</td>
+        <td>Using the separately installed ```git-filter-repo``` tool to rewrite repository history, such as removing a file from past commits. Coordinate history rewrites with everyone using the repository.</td>
     </tr>
     <tr>
         <td>```git merge --squash [branch]```</td>
-        <td>Merging changes from another branch as a single commit, ideal for maintaining a clean history before merging to the main branch.</td>
+        <td>Preparing another branch's changes as a single staged change without creating a merge commit. Commit the staged result separately if desired.</td>
     </tr>
     <tr>
         <td>```git submodule```</td>
@@ -578,15 +578,15 @@ unstage = reset HEAD --
 last = log -1 HEAD
 ```
 
-<p>*```reset HEAD --``` - the two dashes indicate that what comes after is a file path.</p>
+<p>*In ```git reset HEAD -- [file]```, ```--``` marks the end of options; the following argument is treated as a path.</p>
 
 <h3><a id="hooks">Hooks</a></h3>
 
-<p>Git hooks are scripts that Git runs before or after specific events in the workflow, enabling automation and policy enforcement within repositories. Located in the ```.git/hooks``` directory, these customizable scripts can validate commit messages, run tests before pushes, or trigger deployments after merges, helping teams maintain code quality and improve their development processes.</p>
+<p>Git hooks are scripts that Git runs before or after specific events in the workflow, enabling automation and policy enforcement within repositories. By default, hooks are stored in ```.git/hooks```, though the location can be changed with ```core.hooksPath```. These scripts can validate commit messages, run checks before pushes, or trigger other automation.</p>
 
 <h3><a id="github-pages">GitHub pages</a></h3>
 
-<p>GitHub Pages is a service provided by GitHub that allows us to host websites directly from our GitHub repositories. It is an easy and free way to publish static websites, such as personal portfolios, blogs, or project documentation. It supports HTML, CSS, and JavaScript, and it integrates seamlessly with GitHub repositories, meaning that any changes made to the repository automatically update the live website. We can choose to host our site from the root of the repository or a specific branch. Additionally, GitHub Pages provides custom domain support, allowing us to link our domains to our hosted websites.</p>
+<p>GitHub Pages is a static site hosting service that publishes HTML, CSS, and JavaScript from a repository, optionally running a build process first. A site can publish from a configured branch and folder or through a GitHub Actions workflow. New changes appear on the published site after a successful build and deployment. GitHub Pages also supports custom domains.</p>
 
 <h3><a id="conclusion">Conclusion</a></h3>
-<p>Understanding these Git commands and workflows is crucial for effective collaboration in software development. Regular practice and consistent use of Git will help maintain a clean repository history and smooth team collaboration. Always remember to pull before pushing, keep commits focused, and write clear commit messages for better maintainability.</p>
+<p>Understanding these Git commands and workflows is crucial for effective collaboration in software development. Regular practice and consistent use of Git will help maintain a clean repository history and smooth team collaboration. Fetch and integrate remote commits when needed before pushing, keep commits focused, and write clear commit messages.</p>
