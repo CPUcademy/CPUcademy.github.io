@@ -78,7 +78,8 @@ function serviceWorker(): Plugin {
     apply: 'build',
     generateBundle(_, bundle) {
       const bundleFiles = Object.keys(bundle).filter(file => file !== 'index.html')
-      const precache = ['/index.html', ...publicPrecache, ...bundleFiles.map(file => `/${file}`)]
+      const shell = bundleFiles.filter(file => { const output = bundle[file]; return output.type === 'asset' || !output.isDynamicEntry })
+      const precache = ['/index.html', ...publicPrecache, ...shell.map(file => `/${file}`)]
       const hash = createHash('sha256')
       for (const file of bundleFiles) hash.update(file)
       hash.update(readFileSync('index.html'))

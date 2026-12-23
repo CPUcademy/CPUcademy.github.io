@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import './Layout.css'
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void> }
@@ -31,6 +31,16 @@ function Navbar() {
         }
     }, [])
 
+    // Close without animation, in the same frame the new page appears, so the old page never shows through.
+    const close = () => {
+        const bar = barRef.current
+        if (!bar?.classList.contains('cp-open')) return
+        bar.dataset.snap = ''
+        requestAnimationFrame(() => requestAnimationFrame(() => delete bar.dataset.snap))
+        setOpen(false)
+    }
+    const leave = (e: MouseEvent<HTMLAnchorElement>) => { if (e.currentTarget.pathname === pathname) close() }
+
     useLayoutEffect(() => {
         const bar = barRef.current
         if (!bar) return
@@ -61,6 +71,7 @@ function Navbar() {
             turnY = scrollY
         }
         bar.removeAttribute('data-hidden')
+        close()
         jump()
         queueMicrotask(jump)
         const observer = new ResizeObserver(jump)
@@ -88,13 +99,6 @@ function Navbar() {
         }
     }, [open])
 
-    const leave = () => {
-        const bar = barRef.current
-        if (!open || !bar) return
-        bar.dataset.snap = ''
-        requestAnimationFrame(() => requestAnimationFrame(() => delete bar.dataset.snap))
-        setOpen(false)
-    }
 
     return (
         <header ref={barRef} className={`cp-bar cp-pad${open ? ' cp-open' : ''}`} data-tone="light">

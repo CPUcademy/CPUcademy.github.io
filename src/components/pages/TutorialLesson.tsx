@@ -1,6 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { Suspense, use, useEffect, useRef, type MouseEvent, type RefObject } from 'react'
-import { tutorialPages, getNextPage, getPreviousPage, findPage, preload, preloadCourse, type TutorialPage } from '../../content'
+import { tutorialPages, getNextPage, getPreviousPage, findPage, preload, type TutorialPage } from '../../content'
 import type { SearchAnchor } from '../../content/search'
 import { sectionTitle } from '../../content/sections'
 import courses from '../../content/websiteData/courses.json'
@@ -95,8 +95,6 @@ function TutorialLesson() {
     next?.load()
     previous?.load()
   }, [next, previous])
-
-  useEffect(() => preloadCourse(category), [category])
 
   if (!page || !category) return <section className="cp-pad cp-lesson cp-missing"><p>Lesson not found.</p></section>
 

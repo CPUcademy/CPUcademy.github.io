@@ -21,6 +21,7 @@ self.addEventListener('fetch', event => {
         return
     }
     event.respondWith(caches.match(request).then(cached => {
+        if (cached && url.pathname.startsWith('/assets/')) return cached
         const network = fetch(request).then(response => {
             if (response.status === 200 || response.type === 'opaque') {
                 const copy = response.clone()
@@ -28,8 +29,6 @@ self.addEventListener('fetch', event => {
             }
             return response
         })
-        if (!cached) return network
-        network.catch(() => {})
-        return cached
+        return cached ? network.catch(() => cached) : network
     }))
 })
