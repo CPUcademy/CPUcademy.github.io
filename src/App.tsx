@@ -1,40 +1,29 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense } from 'react'
 import './App.css'
 import Footer from './components/ui/Footer'
 import Navbar from './components/ui/Navbar'
-import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import usePageTracking from './hooks/usePageTracking'
 
 function App() {
-    const [tutorialsOpen, setTutorialsOpen] = useState(false)
-    const contentRef = useRef<HTMLDivElement>(null)
-    const [height, setHeight] = useState(0)
-    const [sidebarToggled, setSidebarToggled] = useState(false)
-
-    useEffect(() => {
-    if (contentRef.current) setHeight(tutorialsOpen ? contentRef.current.scrollHeight : 0)
-    }, [tutorialsOpen])
+    const { pathname } = useLocation()
+    const redesigned = ['/', '/search', '/license-and-sources'].includes(pathname) || pathname.startsWith('/tutorials/')
 
     usePageTracking()
 
     return (
-        <>
-            <div id="wrapper" className={sidebarToggled ? 'sidebar-toggled' : ''}>
-                <Navbar sidebarToggled={sidebarToggled} tutorialsOpen={tutorialsOpen} setTutorialsOpen={setTutorialsOpen} contentRef={contentRef} height={height} />
-                <div id="content-wrapper" className="d-flex flex-column">
-                    <Suspense>
-                    <div id="content">
-                        <button id="sidebarToggleTop" className="btn btn-link d-md-none rounded-circle mr-3" onClick={() => setSidebarToggled(!sidebarToggled)}><i className="fa fa-bars colorAppPrimary"></i></button>
-                        <div className="container-fluid">
-                                <div className="row"><Outlet /></div>
-                            </div>  
-                        </div>
-                    <Footer/>
+        <div id="wrapper">
+            <Navbar />
+            <div id="content-wrapper" className="d-flex flex-column cp-page">
+                <Suspense>
+                    {redesigned
+                        ? <main className="cp-root"><Outlet /></main>
+                        : <div id="content" className="cp-plain"><div className="container-fluid"><div className="row"><Outlet /></div></div></div>}
+                    <Footer />
                     <ScrollRestoration />
-                    </Suspense>
-                </div>
+                </Suspense>
             </div>
-        </>
+        </div>
     )
 }
 

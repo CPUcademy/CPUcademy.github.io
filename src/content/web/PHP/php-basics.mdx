@@ -3,7 +3,7 @@ title: "Basics"
 order: 1
 ---
 
-<p>PHP is a cross-platform <b>deprecated</b> scripting language. It allows developers to write code for web development projects of all sizes. PHP is <b>still widely used</b> in server-side web development, database management, and creating content management systems because it would be <b>costly to replace all the architectures</b>. It is an interpreted, high-level, and general-purpose language. PHP supports procedural, object-oriented, and functional programming paradigms. The extension of a PHP file is ```.php```.</p>
+<p>PHP is a cross-platform scripting language that is often <b>considered outdated</b> for new projects (although it is still actively developed). It allows developers to write code for web development projects of all sizes. PHP is <b>still widely used</b> in server-side web development, database management, and creating content management systems because it would be <b>costly to replace all the architectures</b>. It is an interpreted, high-level, and general-purpose language. PHP supports procedural, object-oriented, and functional programming paradigms. The extension of a PHP file is ```.php```.</p>
 
 <p>To write in PHP, we need a server. We can host a local one on our computer using the XAMPP Control Panel. You can download it from <a href="https://www.apachefriends.org/download.html" target="_blank" className="link">here</a>. After installation, start the Apache server. The PHP scripts have to be placed in the ```htdocs``` folder inside the ```xampp``` directory to be visible under the ```localhost/your_script_name.php``` address in the web browser.</p>
 
@@ -52,7 +52,7 @@ order: 1
         $z = "World!";
         echo "Hello ", $z, "<br>";
         
-        // The operators in PHP are the same as those in C++.
+        // The arithmetic operators in PHP are similar to those in C++, but "/" always gives a float if the result isn't an integer (e.g., 4 / 3 = 1.333...).
         $y = 3;
         echo $x + $y, "<br>";
         echo $x - $y, "<br>";
@@ -71,7 +71,7 @@ order: 1
         $x = 2;
         $x += 1; // -=, *=, /=, %= etc.
 
-        // Checking the type of a variable (the is_ methods return 1 for true and nothing for false)
+        // Checking the type of a variable (the is_ methods return a boolean - echo displays true as 1 and false as nothing)
         $y = null;
         echo is_array($y);
         echo is_bool($y);
@@ -246,11 +246,11 @@ foreach($names as $key => $value) {
 
 ```php
 $x = 126;
-if ($x % 2 == 0) {
-    echo "Number $x is even<br>";
-}
-elseif ($x == 0) { // could be also: "else if" (with a space)
+if ($x == 0) {
     echo "Number $x is 0<br>";
+}
+elseif ($x % 2 == 0) { // could be also: "else if" (with a space)
+    echo "Number $x is even<br>";
 }
 else {
     echo "Number $x is odd<br>";

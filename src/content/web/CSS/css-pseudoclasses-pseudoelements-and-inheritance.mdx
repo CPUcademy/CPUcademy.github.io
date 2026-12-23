@@ -208,7 +208,7 @@ order: 2
 <p id="p3">Try to copy this text.</p>
 
 <h4>```:root```</h4>
-<p>```:root``` represents the highest-level parent in the document (usually the ```<html>``` element). It is commonly used for defining global CSS variables, which can then be reused anywhere in the stylesheet. This approach allows for consistent theming and easier maintenance of values like colors, fonts, and spacing.</p>
+<p>```:root``` (a pseudo-class, not a pseudo-element) represents the highest-level parent in the document (usually the ```<html>``` element). It is commonly used for defining global CSS variables, which can then be reused anywhere in the stylesheet. This approach allows for consistent theming and easier maintenance of values like colors, fonts, and spacing.</p>
 
 ```css
 <style>
@@ -228,7 +228,7 @@ order: 2
 
 <p>A "child" is an object inside a "parent" object.</p>
 
-<p>In CSS, styles can be inherited from parent elements to their child elements, allowing for consistency across a web page. For example, if a parent ```<div>``` has a color style, its child ```<p>``` elements will inherit this style unless explicitly overridden. This is part of the cascading nature of CSS, where styles are applied based on specificity and the order in which they appear. If a child element has a style set to ```initial```, like ```color: initial;```, it will reset the property to its default value, which is defined by the browser or the element's default style. On the other hand, using ```inherit``` will force the child element to inherit the exact value of the property from its parent. In the example below, the ```<p>``` tag will inherit the blue color from the ```<div>``` even if there are other styles concering its color defined elsewhere.</p>
+<p>In CSS, styles can be inherited from parent elements to their child elements, allowing for consistency across a web page. For example, if a parent ```<div>``` has a color style, its child ```<p>``` elements will inherit this style unless explicitly overridden. This is part of the cascading nature of CSS, where styles are applied based on specificity and the order in which they appear. If a child element has a style set to ```initial```, like ```color: initial;```, it will reset the property to its initial value defined in the CSS specification (not the browser's default style for this element, e.g., ```display: initial;``` makes a ```<div>``` inline). On the other hand, using ```inherit``` will force the child element to inherit the exact value of the property from its parent. In the example below, the ```<p>``` tag will inherit the blue color from the ```<div>``` even if the ```<p>``` element has its own color defined by less specific rules.</p>
 
 ```css
 <style>

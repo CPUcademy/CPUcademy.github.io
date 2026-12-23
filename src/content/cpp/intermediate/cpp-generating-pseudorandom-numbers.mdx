@@ -3,7 +3,7 @@ title: "Generating pseudorandom numbers"
 order: 4
 ---
 
-<p>We can't generate truly random numbers because a computer doesn't have the element of randomness. We can only generate pseudorandom numbers, which are generated based on a seed. For a certain seed, the generator will always draw the same number. We would have to set the seed manually every time, but luckily, we can set the current time as the seed value because it is in constant movement.</p>
+<p>A computer can only get truly random numbers from special hardware sources (e.g., electrical noise, used by ```std::random_device```), which are slow. Usually, we generate pseudorandom numbers, which are generated based on a seed. For a certain seed, the generator will always draw the same number. We would have to set the seed manually every time, but luckily, we can set the current time as the seed value because it is in constant movement.</p>
 
 <p>To generate random numbers, we use the ```<stdlib.h>``` library. We can set a seed with the ```srand()``` method (its argument is the seed value) and generate a number with the ```rand()``` method (it doesn't take any arguments). If we want to set a range from which we can draw numbers, we can write, e.g., ```rand() % 3```, which will set the range of numbers to 0-2.</p>
 

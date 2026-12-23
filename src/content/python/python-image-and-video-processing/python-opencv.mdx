@@ -31,8 +31,8 @@ order: 1
 # Displaying an image
 
 img = cv2.imread("resources/image.jpg") # loading an image
-print(img.shape) # height, width, channels (3 color channels means BGR, 1 means grayscale)
-print(img.size) # the number of pixels inside the image
+print(img.shape) # height, width, channels (3 color channels means BGR - a grayscale image has no channels value, only height and width)
+print(img.size) # the number of elements in the image array (height * width * number of channels)
 
 cv2.imshow("Output", img) # displaying the image
 cv2.waitKey(0) # infinite delay (the window will not close immediately)
@@ -76,7 +76,7 @@ imgBlur = cv2.GaussianBlur(imgGray, (7, 7), 0)
 cv2.imshow("Gaussian blur", imgBlur)
 
 # Performing Canny edge detection on the grayscale image to highlight the edges
-imgCanny = cv2.Canny(imgGray, 250, 300) # 250 and 300 are the lower and upper thresholds for edge detection - edges with gradient values between these thresholds are detected
+imgCanny = cv2.Canny(imgGray, 250, 300) # 250 and 300 are the lower and upper thresholds for edge detection - edges with gradient values above the upper one are detected, and the ones between the thresholds only if they are connected to them
 cv2.imshow("Canny", imgCanny)
 
 kernell = np.ones((5, 5), np.uint8) # creating a 5x5 matrix of ones to use as the structuring element for morphological operations
@@ -110,7 +110,7 @@ img = cv2.imread("resources/charger.jpg")
 # the (0, 0) point is in the top-left corner (the Y axis goes down)
 
 imgResized = cv2.resize(img, (300, 280)) # width, height
-imgCropped = imgResized[110:200, 60:230] # height (from 50 to 200), width (from 180 to 320)
+imgCropped = imgResized[110:200, 60:230] # height (from 110 to 200), width (from 60 to 230)
 cv2.imshow("Resized and cropped image", imgCropped)
 
 image_width, image_height = 250, 350
@@ -152,12 +152,14 @@ cv2.waitKey(0)
 
 <h2><a id="stacking-images-next-to-each-other">Stacking images next to each other</a></h2>
 
-<p>All the stacked images must have the same number of channels. For example, we cannot stack a grayscale image with a BGR image.</p>
+<p>All the stacked images must have the same number of channels. For example, we cannot stack a grayscale image with a BGR image. Images stacked horizontally must also have the same height, and the ones stacked vertically - the same width.</p>
 
 ```python
 img = cv2.imread("resources/image.jpg")
 imgHorizontalStack = np.hstack((img, img)) # stacking images horizontally
 imgVerticalStack = np.vstack((img, img)) # stacking images vertically
+cv2.imshow("Horizontal", imgHorizontalStack)
+cv2.imshow("Vertical", imgVerticalStack)
 cv2.waitKey(0)
 ```
 
@@ -269,7 +271,7 @@ upper_color = np.array([179, 255, 255], dtype=np.uint8)
 current_frame = None
 
 # Mouse callback function for picking a color from the frame
-def pick_color(mouse_event, x, y):
+def pick_color(mouse_event, x, y, flags, param):
     global lower_color, upper_color, current_frame
     
     if mouse_event == cv2.EVENT_LBUTTONDOWN and current_frame is not None:
@@ -393,7 +395,7 @@ for question, idx in enumerate(range(0, len(question_contours), 4)):
         maskk = np.zeros(thresh.shape, dtype="uint8")
         cv2.drawContours(maskk, [cnt], -1, 255, -1)
         maskk = cv2.bitwise_and(thresh, thresh, mask=maskk) # applying the contour mask using bitwise AND, which keeps only the parts of "thresh" where the mask is white (255), setting everything else to 0
-        total = cv2.countNonZero(mask) # counting the number of white pixels inside the masked area (this tells us how much of the answer bubble is filled)
+        total = cv2.countNonZero(maskk) # counting the number of white pixels inside the masked area (this tells us how much of the answer bubble is filled)
 
         # If this is the first bubble checked or the current bubble has more white pixels than previous ones, consider it as the marked answer.
         if marked is None or total > marked[0]:
@@ -404,14 +406,14 @@ for question, idx in enumerate(range(0, len(question_contours), 4)):
     if correct_answer == marked[1]: # check whether the detected answer is correct
         correct += 1
 
-    cv2.drawContours(img, [fields[correct_answer]], -1, color, 2)
+    cv2.drawContours(img, [fields[correct_answer]], -1, colour, 2)
 
 # Calculating the score and displaying the result
 checked = cv2.copyMakeBorder(img, 50, 0, 0, 0, cv2.BORDER_CONSTANT, value=(255, 255, 255)) # adding top border to make space for the result text
 score = correct / 6
 status = "Passed" if score >= 0.6 else "Failed"
 colour = (50, 168, 82) if score >= 0.6 else (71, 7, 219)
-cv2.putText(checked, f"{status}: {score * 100:.2f}%", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2)
+cv2.putText(checked, f"{status}: {score * 100:.2f}%", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, colour, 2)
 
 cv2.imshow("Graded sheet", checked)
 cv2.waitKey(0)

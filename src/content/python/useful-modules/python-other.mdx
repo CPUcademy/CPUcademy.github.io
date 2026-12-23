@@ -21,12 +21,28 @@ order: 7
 <p>```SQLAlchemy``` is a Python library that allows us to interact with relational databases using Python code instead of raw SQL queries. It acts as an ORM (Object Relational Mapper), meaning it maps database tables to Python classes and rows to objects, allowing us to work with databases in a more Pythonic way. SQLAlchemy supports many popular relational databases, including <b>SQLite</b>, <b>PostgreSQL</b>, and <b>MySQL</b>.</p>
 
 ```python
-from sqlalchemy import create_engine, func, and_, or_, not_
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine, func, and_, or_, not_, ForeignKey
+from sqlalchemy.orm import sessionmaker, DeclarativeBase, Mapped, mapped_column
+
+class Base(DeclarativeBase):
+    pass
+
+class User(Base): # a class mapped to the "users" table
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    age: Mapped[int]
+
+class Post(Base): # a class mapped to the "posts" table
+    __tablename__ = "posts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str]
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
 
 engine = create_engine("sqlite:///mydb.db") # SQLite
 # engine = create_engine("postgresql://user:password@localhost/mydb") # PostgreSQL
 # engine = create_engine("mysql+pymysql://user:password@localhost/mydb") # MySQL
+Base.metadata.create_all(engine) # creating the tables if they don't exist
 Session = sessionmaker(bind=engine)
 
 with Session() as session: # the session is closed properly on leaving the block
@@ -61,7 +77,7 @@ with Session() as session: # the session is closed properly on leaving the block
 <p>The ```copy``` module provides tools for creating shallow and deep copies of objects, allowing for efficient object duplication and manipulation without affecting the original object.</p>
 
 ```python
-# A shallow copy (both lists reference the same object)
+# Not a copy - assignment only creates a second name (both names reference the same list)
 list1 = [1, 2, 3]
 list2 = list1
 list2.append(4)
@@ -250,7 +266,7 @@ for i in range(4):
     forward(120)
     pendown()
     stamp() # placing a stamp that looks like that the turtle's shape
-    if x < 2:
+    if i < 2:
         left(90)
     else:
         right(90)

@@ -8,7 +8,7 @@ order: 9
 <ul type="disc">
     <li><a href="#word" className="link" style={{textDecoration: "none"}}>Microsoft Word</a></li>
     <li><a href="#excel" className="link" style={{textDecoration: "none"}}>Microsoft Excel</a></li>
-    <li><a href="#pdf" className="link" style={{textDecoration: "none"}}>Microsoft PDF</a></li>
+    <li><a href="#pdf" className="link" style={{textDecoration: "none"}}>PDF</a></li>
 </ul>
 
 <h2><a id="word">Microsoft Word</a></h2>
@@ -103,13 +103,13 @@ workbook = load_workbook("example.xlsx")
 print(workbook.sheetnames) # displaying all worksheet names
 ```
 
-<h2><a id="pdf">Microsoft PDF</a></h2>
+<h2><a id="pdf">PDF</a></h2>
 
-<p>Python allows us to create and edit PDF files using the ```PyPDF2``` library. It allows us to read documents, extract text, merge files, and split pages.</p>
+<p>Python allows us to create and edit PDF files using the ```pypdf``` library (the successor of the deprecated ```PyPDF2```). It allows us to read documents, extract text, merge files, and split pages.</p>
 
 ```python
 # Reading a PDF file
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 reader = PdfReader("document.pdf") # opening a PDF file
 print(len(reader.pages)) # displaying the number of pages
@@ -119,9 +119,9 @@ print(page.extract_text()) # extracting text from the page
 
 ```python
 # Merging PDF files
-from PyPDF2 import PdfMerger
+from pypdf import PdfWriter
 
-merger = PdfMerger() # creating a merger object
+merger = PdfWriter() # creating a writer object
 merger.append("file1.pdf") # adding the first PDF file
 merger.append("file2.pdf") # adding the second PDF file
 merger.write("merged.pdf") # saving the merged PDF file

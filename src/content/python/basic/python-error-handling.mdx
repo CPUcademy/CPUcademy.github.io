@@ -20,9 +20,9 @@ except:
 <p>We can add a third block - ```finally```. It executes at the end regardless of what happens in ```try``` or ```except```. It is usually used to perform close-up actions, like closing files or connections. It can also exist without the ```except``` block (only ```try``` and ```finally```).</p>
 
 ```python
+x = open("file.txt", "w", encoding="utf8")
 try:
-    x = open("file.txt", "r", encoding="utf8")
-    file.write("text")
+    x.write("text")
 except:
     print("Error")
 finally:
@@ -33,8 +33,8 @@ finally:
 
 ```python
 try:
-    x = open("file.txt", "r", encoding="utf8")
-    file.write("text")
+    x = open("file.txt", "w", encoding="utf8")
+    x.write("text")
     x.close()
 except IOError: # input-output error
     print("Could not create the file.")
@@ -75,7 +75,7 @@ assert number < 0, "The number should be smaller than 0."
 
 <h2>Breakpoints - debugging</h2>
 
-<p>If we get an error and we can't fix it, instead of ```Run```, we click ```Debug```. After starting the debugger, we set breakpoints in the "key" moments that we want to analyse. We do that by clicking the margin next to the selected line (a breakpoint is a red dot). The debugger will pause the code on breakpoints so that we can analyse the error (it shows the contents of variables at the moment, etc.) To advance to the next breakpoint, we click F8 on the keyboard or press the "Step Over" button on the screen (in PyCharm). Breakpoints exist in various editors but not in Python IDLE. </p>        
+<p>If we get an error and we can't fix it, instead of ```Run```, we click ```Debug```. After starting the debugger, we set breakpoints in the "key" moments that we want to analyse. We do that by clicking the margin next to the selected line (a breakpoint is a red dot). The debugger will pause the code on breakpoints so that we can analyse the error (it shows the contents of variables at the moment, etc.) To execute the next line, we click F8 on the keyboard or press the "Step Over" button on the screen, and to advance to the next breakpoint, we click F9 ("Resume Program") (in PyCharm). Breakpoints exist in various editors but not in Python IDLE. </p>        
 
 <h2>The ```logging``` module</h2>
 

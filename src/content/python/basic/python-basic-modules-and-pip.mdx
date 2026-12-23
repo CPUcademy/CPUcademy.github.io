@@ -15,7 +15,7 @@ order: 12
     <li><a href="#time" class="link" style={{textDecoration: "none"}}>The <code style={{color: "#157267"}}>time</code> and <code style={{color: "#157267"}}>datetime</code> modules</a></li>
     <li><a href="#sys-os" class="link" style={{textDecoration: "none"}}>The <code style={{color: "#157267"}}>sys</code> and <code style={{color: "#157267"}}>os</code> modules</a></li>
     <li><a href="#string" class="link" style={{textDecoration: "none"}}>The <code style={{color: "#157267"}}>string</code> module</a></li>
-    <li><a href="#__name__" class="link" style={{textDecoration: "none"}}><code style={{color: "#157267"}}>__name__()</code></a></li>
+    <li><a href="#__name__" class="link" style={{textDecoration: "none"}}><code style={{color: "#157267"}}>__name__</code></a></li>
     <li><a href="#pip" class="link" style={{textDecoration: "none"}}><code style={{color: "#157267"}}>pip</code></a></li>
     <li><a href="#executing-programs-from-a-terminal" class="link" style={{textDecoration: "none"}}>Executing programs from a terminal</a></li>
 </ul>
@@ -76,7 +76,7 @@ print(math.fsum(y)) # adding up all the list's elements
 print(math.gcd(4, 8)) # calculating the Greatest Common Divisor
 print(math.sqrt(x)) # calculating the square root of a number
 print(math.pow(x, 2)) # raising a number to a given power
-print(math.isclose(2, 4)) # checking whether the given numbers are close to each other (in hundredths)
+print(math.isclose(2, 4)) # checking whether the given numbers are close to each other (by default, with a relative tolerance of 1e-09)
 print(math.log(9, 3)) # calculating the logarithm of 9 with base 3
 print(math.log2(64)) # calculating the logarithm of 64 with base 2
 print(math.pi) # displaying the PI number
@@ -132,7 +132,7 @@ time.sleep(1)
 t2 = time.perf_counter()
 print(t2 - t1)
 
-d = datetime.date.fromtimestamp(timestamp) # a date object
+d = datetime.date.fromtimestamp(time_stamp) # a date object
 print("Date:", d)
 ```
 
@@ -207,7 +207,7 @@ os.chdir("..")  # moving back to the parent directory to delete 'dir' safely
 os.rmdir("dir") # deleting a directory (only works if it's empty)
 
 os.makedirs("dir/dir2") # creating a directory and its subdirectories
-os.removedirs("dir/dir2") # deleting a directory and its subdirectories
+os.removedirs("dir/dir2") # deleting the "dir2" directory and then its parent directories if they are empty
 
 # We can create a file using the open() method (refer to the lesson about text files)
 if os.path.exists("[the_path]/file.txt"): # checking whether a given file or directory exists
@@ -244,7 +244,7 @@ print(random_string)
     <b>Warning:</b> When importing some modules (e.g., ```pygame```), the following error appears: ```ModuleNotFoundError: No module named 'pygame'```. What to do in that case? Find out from <a href="/tutorials/python/python-no-module-named-pygame" class="link alert-warning alert-link">here</a>.
 </div>
 
-<h2><a id="__name__"><code style={{color: "#157267"}}>__name__()</code></a></h2>
+<h2><a id="__name__"><code style={{color: "#157267"}}>__name__</code></a></h2>
 
 <p>The conditional statement below checks if the Python script is being run directly (not imported as a module). If it is, the code inside the block is executed. This is a common practice in the main file of a program.</p>
 
@@ -253,7 +253,7 @@ if __name__ == "__main__":
     pass
 ```
 
-<p>```__name__()``` can also be used to get the name of any object.</p>
+<p>The ```__name__``` attribute can also be used to get the name of a function, class, or module.</p>
 
 ```python
 def func():
@@ -275,7 +275,7 @@ function(func)
 
 <p>```pip``` and ```pip3``` are both package managers for Python, but ```pip3``` explicitly refers to the version of ```pip``` used for Python 3, while ```pip``` may default to either Python 2 or Python 3, depending on the system's configuration.</p>
 
-<p>In addition to regular package files, Python packages are often distributed in formats like ```.tar.gz``` (tarball) and ```.whl``` (wheel). A ```.tar.gz``` file is a compressed archive that contains the source code for a Python package, which needs to be compiled and installed. On the other hand, ```.whl``` files are pre-compiled binary distributions, which make installation faster since they don't require compiling the code. Wheel files are the preferred installation method when available because they simplify the installation process, especially for packages with complex dependencies.</p>
+<p>In addition to regular package files, Python packages are often distributed in formats like ```.tar.gz``` (tarball) and ```.whl``` (wheel). A ```.tar.gz``` file is a compressed archive that contains the source code for a Python package, which needs to be built (and sometimes compiled) during installation. On the other hand, ```.whl``` files are ready-to-install built distributions, which make installation faster since they don't require a build step. Wheel files are the preferred installation method when available because they simplify the installation process, especially for packages with complex dependencies.</p>
 
 <h2><a id="executing-programs-from-a-terminal">Executing programs from a terminal</a></h2>
 

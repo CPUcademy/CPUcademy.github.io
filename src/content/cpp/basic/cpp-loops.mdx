@@ -5,7 +5,7 @@ order: 5
 
 <h2>The ```for``` loop</h2>
 
-<p>The ```for``` loop is a repetition loop. It repeats given instructions a certain number of times (of course, this number can be typed in as a variable). We create ```for``` loops using this pattern: "for (initializing a variable (an iterator); condition; instruction that executes after each iteration)." In the example below, the loop will work until ```i``` is less than three (it will increment every iteration). A standard name for an iterator variable is ```i```.</p>
+<p>The ```for``` loop is a repetition loop. It repeats given instructions a certain number of times (of course, this number can be typed in as a variable). We create ```for``` loops using this pattern: "for (initializing a variable (an iterator); condition; instruction that executes after each iteration)." In the example below, the loop will work as long as ```i``` is less than three (it will increment every iteration). A standard name for an iterator variable is ```i```.</p>
 
 ```cpp
 for (int i = 0; i < 3; i++)
@@ -24,7 +24,7 @@ for (int i = 1; i <= 4; i++) {
 }
 ```
 
-<p>The code below will write the multiplication table in the console. The ```cout.width(5)``` method causes everything displayed to be five spaces apart (the number of spaces is its argument).</p>
+<p>The code below will write the multiplication table in the console. The ```cout.width(5)``` method sets the minimum width of the next displayed value to five characters (it is filled with spaces), so it has to be called before every value.</p>
 
 ```cpp
 for (int i = 1; i <= 10; i++) {
@@ -44,7 +44,7 @@ for (int i = 1; i <= 10; i++) {
 int x;
 cout << "Enter a negative number: ";
 cin >> x;
-while (x > 0) {
+while (x >= 0) {
     cout << "Try again: ";
     cin >> x;
 }
@@ -80,7 +80,7 @@ while (x-- > 0)
     cout << "x equals: " << x << endl;
 
 int y = 10;
-while (y) // this is the same as "y > 0"
+while (y) // this is the same as "y != 0"
     cout << "y equals: " << y-- << endl;
 
 cout << x << " " << y << endl;

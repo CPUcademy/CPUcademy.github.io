@@ -27,7 +27,7 @@ class Cat extends Animal {
 }
 ```
 
-<p>A class cannot be inherited if it is marked as ```final```. Similarly, ```final``` methods cannot be overridden by subclasses (but still can be used). If an attribute of the class is ```final``` it has to be instantiated (it cannot be just declared). Overriding means providing a new method implementation in the subclass that replaces the method defined in the parent class (e.g., defining a ```speak()``` method in a ```Cat``` subclass to replace the general ```speak()``` method from an ```Animal``` parent class).</p>
+<p>A class cannot be inherited if it is marked as ```final```. Similarly, ```final``` methods cannot be overridden by subclasses (but still can be used). If an attribute of the class is ```final```, it has to be assigned exactly once - at declaration or in every constructor. Overriding means providing a new method implementation in the subclass that replaces the method defined in the parent class (e.g., defining a ```speak()``` method in a ```Cat``` subclass to replace the general ```speak()``` method from an ```Animal``` parent class).</p>
 
 ```java
 public class Main {
@@ -47,9 +47,9 @@ class Cat extends Animal {
 }
 ```
 
-<h2>Multiple inheritance</h2>
+<h2>Multilevel inheritance</h2>
 
-<p>A class can inherit features from more than one parent class but only indirectly, e.g., class ```A``` inherits from class ```B```, class ```B``` inherits from class ```C```, and not: class ```A``` inherits from classes ```B``` and ```C```.</p>
+<p>Java doesn't support multiple inheritance of classes (class ```A``` can't inherit from classes ```B``` and ```C```). A class can inherit features from more than one class only indirectly (multilevel inheritance), e.g., class ```A``` inherits from class ```B```, and class ```B``` inherits from class ```C```.</p>
 
 ```java
 public class Main {
@@ -104,7 +104,7 @@ class Cat extends Animal {
 }
 ```
 
-<p>To properly invoke the superclass’s constructor, ```super``` must appear as the very first line in a subclass constructor. If the subclass constructor does not explicitly call ```super```, the compiler automatically inserts a call to the superclass’s no-argument constructor - provided one exists. Otherwise, an explicit call to a superclass constructor with arguments <b>is required</b>.</p>
+<p>To properly invoke the superclass’s constructor, ```super``` must appear as the very first line in a subclass constructor (since Java 25, statements that don't use the object can be placed before it). If the subclass constructor does not explicitly call ```super```, the compiler automatically inserts a call to the superclass’s no-argument constructor - provided one exists. Otherwise, an explicit call to a superclass constructor with arguments <b>is required</b>.</p>
 
 ```java
 public class Main {
@@ -145,7 +145,7 @@ public class Main {
 }
 
 abstract class Animal {
-    protected int lifespan = 10; // public in child classes but private outside
+    protected int lifespan = 10; // accessible in child classes and in the same package
     abstract void voice();
     void voice2() { System.out.println("Voice!"); }
 }

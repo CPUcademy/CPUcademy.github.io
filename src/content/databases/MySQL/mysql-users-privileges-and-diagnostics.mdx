@@ -18,8 +18,8 @@ SELECT CURRENT_USER();
 SELECT DISTINCT User FROM mysql.user;
 
 -- Changing the user's password (two versions)
-SET PASSWORD FOR 'user'@'localhost' = PASSWORD('new_password');
 ALTER USER 'user'@'localhost' IDENTIFIED BY 'new_password';
+SET PASSWORD FOR 'user'@'localhost' = 'new_password';
 
 -- Renaming a user
 RENAME USER 'user'@'localhost' TO 'new_user'@'localhost';
@@ -38,17 +38,17 @@ GRANT SELECT ON table_name TO 'user'@'localhost'; -- if only table name is given
 -- Revoking chosen privileges
 REVOKE SELECT ON database_name.* FROM 'user'@'localhost';
 
--- Granting all privileges (WITH GRANT OPTION = including administrative privileges)
+-- Granting all privileges (WITH GRANT OPTION = the user can also grant their privileges to other users)
 GRANT ALL PRIVILEGES ON *.* TO 'user'@'localhost' WITH GRANT OPTION;
 
 -- Displaying privileges of a given user
 SHOW GRANTS FOR 'user'@'localhost';
 
--- Displaying all privileges of all users on the database level
+-- Displaying global privileges of all users
 SELECT User, Host, Select_priv, Insert_priv, Update_priv, Delete_priv FROM mysql.user;
 ```
 
-<p>For the privileges to be applied, they have to be flushed.</p>
+<p>Privileges changed with ```GRANT```, ```REVOKE```, or ```CREATE USER``` are applied immediately. If we modify the grant tables directly (e.g., with ```UPDATE mysql.user```), we have to reload them.</p>
 ```sql
 FLUSH PRIVILEGES;
 ```  
@@ -104,5 +104,5 @@ SHOW PROCESSLIST;
 -- Single table analysis
 ANALYZE TABLE table_name;
 -- All tables analysis
-mysqlcheck -u [username] -p --analyse [database_name]
+mysqlcheck -u [username] -p --analyze [database_name]
 ```

@@ -67,7 +67,7 @@ int main() {
 }
 ```
 
-<p>In the example above, you can see that the constructor and destructor from the parent class were executed. Well, they were executed but not inherited. The child class has to have its constructor and destructor. Pay attention to the order in which these methods were executed.</p>
+<p>In the example above, you can see that the constructor and destructor from the parent class were executed. Well, they were executed but not inherited. If the child class doesn't define its own constructor and destructor, the compiler generates them implicitly. Pay attention to the order in which these methods were executed.</p>
 
 <p>The superclass's constructor is automatically called before the subclass's constructor.</p>
 
@@ -160,7 +160,7 @@ int main() {
 
 <p>A class is considered abstract if it has at least one pure virtual method (i.e., a virtual method with ```= 0```). An abstract class is a class that is designed specifically to be used as a base class (e.g., creating an instance of a generic ```Vehicle``` wouldn’t make sense unless it’s a specific type like a ```Car``` or ```Truck```). It can't call out its own objects or have instances, so we can only use them in its child classes. An abstract class provides an API that we are expected to implement in its child classes (acting as a blueprint for the functionality). An abstract method is a method that is inside an abstract class and is a pure virtual method. An abstract class forces all its child classes to override all its abstract methods. It isn't mandatory to override a non-abstract method from an abstract class. Non-abstract methods can contain implementations to be inherited in the child classes (abstract methods have to be overridden, so it wouldn't make sense for them to contain implementations). If an abstract class contains a constructor, it will be executed when its subclass is instantiated.</p>
 
-<p>When creating an abstract class, we also have to make a virtual destructor (write ```virtual``` before the destructor definition). A constructor is not mandatory in an abstract class because it works implicitly.</p>
+<p>When creating an abstract class (or any class meant to be deleted through a base class pointer), we should also make a virtual destructor (write ```virtual``` before the destructor definition). A constructor is not mandatory in an abstract class because it works implicitly.</p>
 
 <p>An abstraction defines the general structure or interface without specifying details, while a concrete implementation provides the actual functionality based on that abstraction.</p>
 
@@ -209,6 +209,7 @@ using namespace std;
 
 class Person {
     public:
+        virtual ~Person() {} // needed because we delete the objects through Person pointers
         virtual void role() = 0; // an abstract method to be implemented by subclasses
 };
 

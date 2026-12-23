@@ -49,3 +49,34 @@ class Employee extends Person {
     }
 }
 ```
+
+<h2>Pattern variables</h2>
+
+<p>Since Java 16, we can give a name to the object right after the type in the ```instanceof``` check. This name is called a pattern variable. If the check succeeds, the object is automatically cast to the given type and assigned to this variable, so we don't have to downcast it manually. A pattern variable can be used only where the check is sure to be ```true``` (e.g., inside the ```if``` block or after ```&&```).</p>
+
+```java
+for (Person person: p) {
+    if (person instanceof Employee employee) { // "employee" is a pattern variable of the Employee type
+        employee.work(); // no need for "((Employee)person).work()"
+        System.out.println(employee.salary);
+    }
+}
+
+Object x = "Hello";
+if (x instanceof String s && s.length() > 3) // "s" can be used after "&&" because this part executes only if the check succeeds
+    System.out.println(s.toUpperCase()); // HELLO
+```
+
+<p>Since Java 21, pattern variables can also be used in ```switch```. Each ```case``` checks the object's type, and the ```when``` keyword adds an extra condition. More specific types (child classes) have to be checked before more general ones (parent classes), and the ```default``` case is required unless all possible types are covered.</p>
+
+```java
+static String describe(Object obj) {
+    return switch (obj) {
+        case Employee e when e.salary > 10000 -> "A well-paid employee: " + e.name;
+        case Employee e -> "An employee earning " + e.salary;
+        case Person person -> "A person named " + person.name;
+        case null -> "Nothing";
+        default -> "Something else";
+    };
+}
+```

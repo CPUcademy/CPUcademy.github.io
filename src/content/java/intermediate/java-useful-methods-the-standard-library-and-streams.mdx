@@ -22,7 +22,7 @@ order: 7
 
 <h2><a id="random-class">The <code style={{color: "#157267"}}>Random</code> class</a></h2>
 
-<p>The ```Random``` class is used to generate random numbers. The numbers generated using this class are pseudorandom, which means they are drawn according to a certain pattern. The initial value used by the generator is called a seed. If we know the value of the seed, we can predict the rest of the numbers produced by the generator because, for a given seed, the same numbers will always be generated (in the same order). The seed can be set with the ```randomObject.seed(value)``` function.</p>
+<p>The ```Random``` class is used to generate random numbers. The numbers generated using this class are pseudorandom, which means they are drawn according to a certain pattern. The initial value used by the generator is called a seed. If we know the value of the seed, we can predict the rest of the numbers produced by the generator because, for a given seed, the same numbers will always be generated (in the same order). The seed can be set with the ```randomObject.setSeed(value)``` method or in the constructor (```new Random(seed)```).</p>
 
 ```java
 import java.util.Random;
@@ -38,7 +38,7 @@ public class Main {
         System.out.println("Random double: " + d);
 
         i = rand.nextInt(25) + 1; // drawing an integer from 1 to 25 (both inclusive)
-        System.out.println("Random integer in range [0, 25]: " + i);
+        System.out.println("Random integer in range [1, 25]: " + i);
     }
 }
 ```
@@ -115,7 +115,7 @@ numbers.stream()
 ```java
 List<Integer> numbers = List.of(1, 2, 3, 4, 5);
 int sum = numbers.stream().reduce(0, (a, b) -> a + b);
-int product = numbers.stream().reduce(1, Integer::multiply); // using a method reference
+int product = numbers.stream().reduce(1, Math::multiplyExact); // using a method reference
 ```
 
 <h3>The ```collect()``` method</h3>
@@ -157,7 +157,7 @@ List<String> result = names.stream()
     .filter(n -> n.length() > 3) // keep names longer than 3 chars
     .map(String::toUpperCase) // convert to uppercase
     .sorted() // sort alphabetically
-    .collect(Collectors.toList()); // [ALICE, BRIAN, CHARLIE]
+    .collect(Collectors.toList()); // [ALICE, ANNA, BRIAN, CHARLIE]
 ```
 
 <h2><a id="math-class">The <code style={{color: "#157267"}}>Math</code> class</a></h2>
@@ -330,7 +330,7 @@ public class Main {
         
         // Reversing the string
         sb.reverse();
-        System.out.println(sb); // "!dlrow ,olleH"
+        System.out.println(sb); // "!dlroW ,olleH"
     }
 }
 ```

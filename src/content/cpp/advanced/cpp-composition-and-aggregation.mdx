@@ -22,7 +22,7 @@ class Room {
         }
         ~Room() {}
 
-        friend ostream& operator<<(ostream& os, const Room& room) { // overriding the << operator to be able to display this object
+        friend ostream& operator<<(ostream& os, const Room& room) { // overloading the << operator to be able to display this object
             os << room.name << " - area: " << room.area;
             return os;
         }
@@ -84,9 +84,9 @@ class School {
     public:
         School(string name) { this -> name = name; }
         ~School() {}
-        vector<Student> students;
+        vector<Student*> students; // pointers - the school doesn't own the students (storing copies would be composition)
 
-        void add_student(Student student) {
+        void add_student(Student* student) {
             students.push_back(student);
         }
 };
@@ -97,12 +97,12 @@ int main() {
     Student student2("Kate", "Johnson");
     Student student3("Jack", "Williams");
 
-    school.add_student(student1);
-    school.add_student(student2);
-    school.add_student(student3);
+    school.add_student(&student1);
+    school.add_student(&student2);
+    school.add_student(&student3);
 
-    for (Student s: school.students)
-        cout << s << endl;
+    for (Student* s: school.students)
+        cout << *s << endl;
     cout << student1 << endl; // the students exist independently
 
     return 0;

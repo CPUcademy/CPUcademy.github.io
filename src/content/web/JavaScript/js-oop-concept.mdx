@@ -17,13 +17,13 @@ order: 9
 
 <p>Abstraction is a process that deals with complexity by hiding unnecessary information from the user. It simplifies reality by creating a version of an object that consists only of essential information. Data is visible only to semantically related functions to prevent misuse. Example: We can do many things on a computer, but it doesn't show us how it's doing them because we don't need that information. The implementation parts are hidden. It is the first concept of object-oriented programming.</p>
 
-<p>A constructor (```constructor()```) is a method called by the compiler when an object of the class is created. A destructor is called by the compiler when the object is destroyed. In JavaScript, constructors are not mandatory (the default empty constructor is executed anyway), and destructors DON'T EXIST. The constructor is commonly used for setting the initial values of variables. It never features the ```return``` instruction. Methods can take arguments. If a constructor takes them, we give them while assigning the class to a variable, and in other words - creating its instance (e.g., ```Human h = new Human(20)```).</p>
+<p>A constructor (```constructor()```) is a method called automatically when an object of the class is created. A destructor is called automatically when the object is destroyed. In JavaScript, constructors are not mandatory (the default empty constructor is executed anyway), and destructors DON'T EXIST. The constructor is commonly used for setting the initial values of variables. It never features the ```return``` instruction. Methods can take arguments. If a constructor takes them, we give them while assigning the class to a variable, and in other words - creating its instance (e.g., ```const h = new Human(20)```).</p>
 
-<p>A field is a variable of any type that is declared inside the class. In a class, the order of methods and other objects is irrelevant because all objects have access to the whole class the whole time. Each class should be placed in a separate file.</p>
+<p>A field is a variable of any type that is declared inside the class. In a class, the order of methods and other objects is irrelevant because all objects have access to the whole class the whole time. Classes are often placed in separate files (modules), but it isn't required.</p>
 
 <p>A getter is a method that returns values outside of a class, and a setter is a method that edits an object belonging to a class. We should use them because, inside them, we can add, e.g., validation rules.</p>
 
-<p>The ```this``` keyword represents the class it is used in and allows to address all objects of the class at any point in the class. ```this.x``` and ```x``` are different variables. The former is an object belonging to a class (a field), and the latter is just a variable.</p>
+<p>The ```this``` keyword represents the current object (the instance the method was called on) and allows to address all of its objects at any point in the class. ```this.x``` and ```x``` are different variables. The former is an object belonging to a class (a field), and the latter is just a variable.</p>
 
 ```javascript
 class Human {
@@ -88,7 +88,7 @@ class Example {
 }
 
 const x = new Example()
-x.constructor.method() // accessing a static method via the instance's constructor (in this case - the default one)
+x.constructor.method() // accessing a static method via the instance's constructor property (it refers to the class itself)
 Example.method() // accessing a static method directly through the class
 
 console.log(x.constructor.static_variable + " " + Example.static_variable)
@@ -162,7 +162,7 @@ people.forEach(person => person.role()) // polymorphism: calling the same method
 ```
 
 <div className="alert alert-info">
-    <b>Info:</b> Primitive variables (e.g., numbers) are passed to functions by value (as a copy). On the other hand, objects are passed by reference, meaning the function receives a reference to the original object (any changes made to the object within the function will affect the object in the outer scope without the need for returning it).
+    <b>Info:</b> Primitive variables (e.g., numbers) are passed to functions by value (as a copy). On the other hand, for objects, a copy of the reference is passed, meaning the function receives a reference to the original object (any changes made to the object within the function will affect the object in the outer scope without the need for returning it).
 </div>
 
 <div className="alert alert-warning">

@@ -23,7 +23,7 @@ iter_l = iter(l)
 
 if len(l) > 0:
     first_element = next(iter_l) # moving to the first element
-    l.remove(first_element) # removing the first element (the iterator is now pointing to the next valid element - "2")
+    l.remove(first_element) # removing the first element (the elements shift left, but the iterator stays at index 1, so it would now skip "2" and return "3")
 
 # Displaying the list after removal
 iter_l = iter(l)
@@ -86,7 +86,7 @@ for i in gen(5):
     print(i)
 ```
 
-<p>The two examples below have the same output in terms of the values yielded, but they differ in behavior after the last value is yielded. In the second program, the last value printed is ```4```, and not ```y``` because when we manually call ```next()```, the generator function halts after yielding all its values (when the generator object is exhausted) and does not proceed to the last ```print("y")``` statement. In contrast, the loop in the first example automatically handles the entire iteration, which allows it to reach the final ```print("y")``` statement.</p>
+<p>The two examples below have the same output in terms of the values yielded, but they differ in behavior after the last value is yielded. In the second program, the last value printed is ```4```, and not ```y``` because when we manually call ```next()```, the generator function is paused after yielding the last value (it is never resumed) and does not proceed to the last ```print("y")``` statement. In contrast, the loop in the first example automatically handles the entire iteration, which allows it to reach the final ```print("y")``` statement.</p>
 
 ```python
 def generator(n):
@@ -108,7 +108,7 @@ def generator(n):
 
 x = generator(5)
 for i in range(5):
-    print(next(i))
+    print(next(x))
 ```
 
 <h2>Practical examples</h2>

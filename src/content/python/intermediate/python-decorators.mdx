@@ -26,7 +26,7 @@ f("Function")
 
 <p>Class methods are bound to the class, not to individual class objects (instances) like regular methods. We create them by writing a ```@classmethod``` decorator before them. They take the ```cls``` argument (not ```self```). It works the same as ```self```, except that ```self``` refers to an object of a class (its instance), and ```cls``` refers to the class itself. Class methods don't have access to fields, but they can refer to class attributes (via ```cls``` or the class name). Class attributes are, in other words, static variables.</p>
 
-<p>Class methods are used to modify the value of static variables inside the class and create Factory Methods. A Factory Method is an alternate constructor. It provides an additional way to create class instances, often with a more descriptive name or specialized logic, while keeping the main ```__init__()``` constructor simple. Factory Method allows subclasses to define the type of object to be created, enabling customization of object creation without modifying the core logic. For example, instead of the user's age, we can take his date of birth and then calculate the age. A class can have multiple alternate constructors. The Factory Method is a design pattern, which you can learn more about <a href="/tutorials/python/python-creational-patterns#factories" class="link">here</a>. We call class methods using the class directly without creating its instance (```Example.class_method()```).</p>
+<p>Class methods are used to modify the value of static variables inside the class and create alternate constructors (sometimes called factory methods). It provides an additional way to create class instances, often with a more descriptive name or specialized logic, while keeping the main ```__init__()``` constructor simple. For example, instead of the user's age, we can take his date of birth and then calculate the age. A class can have multiple alternate constructors. It is not the same as the Factory Method design pattern, which you can learn more about <a href="/tutorials/python/python-creational-patterns#factories" class="link">here</a>. We call class methods using the class directly without creating its instance (```Example.class_method()```).</p>
 
 ```python
 # Overall example
@@ -55,7 +55,7 @@ print(Example.x)
 ```
 
 ```python
-# Factory Method
+# an alternate constructor
 class Person:
     def __init__(self, name, age):
         self.__name = name
@@ -119,7 +119,7 @@ Example.static_method()
 
 <h2>Abstract classes</h2>
 
-<p>An abstract class is a class that is designed specifically to be used as a base class (e.g., creating an instance of a generic ```Vehicle``` wouldn’t make sense unless it’s a specific type like a ```Car``` or ```Truck```). It can't call out its own objects or have instances, so we can only use them in its child classes. An abstract class provides an API that we are expected to implement in its child classes (acting as a blueprint for the functionality). An abstract method is a method that is inside an abstract class and has the ```@abstractmethod``` decorator in front of it. We create abstract classes by inheriting the ```ABC``` object from an imported module. An abstract class forces all its child classes to override all its abstract methods. It isn't mandatory to overwrite a non-abstract method from an abstract class. Non-abstract methods can contain implementations to be inherited in the child classes (abstract methods have to be overridden, so it wouldn't make sense for them to contain implementations). If an abstract class contains a constructor, it will be executed when its subclass is instantiated.</p>
+<p>An abstract class is a class that is designed specifically to be used as a base class (e.g., creating an instance of a generic ```Vehicle``` wouldn’t make sense unless it’s a specific type like a ```Car``` or ```Truck```). It can't call out its own objects or have instances, so we can only use them in its child classes. An abstract class provides an API that we are expected to implement in its child classes (acting as a blueprint for the functionality). An abstract method is a method that is inside an abstract class and has the ```@abstractmethod``` decorator in front of it. We create abstract classes by inheriting the ```ABC``` object from an imported module. An abstract class forces all its child classes to override all its abstract methods. It isn't mandatory to overwrite a non-abstract method from an abstract class. Non-abstract methods can contain implementations to be inherited in the child classes (abstract methods have to be overridden, so it wouldn't make sense for them to contain implementations). If an abstract class contains a constructor, it will be executed when its subclass is instantiated (if the subclass doesn't define its own constructor or calls ```super().__init__()``` in it).</p>
 
 ```python        
 from abc import ABC, abstractmethod
@@ -149,7 +149,7 @@ cat.voice2()
 
 <p>```@property``` is a decorator that encapsulates instance attributes and provides a property. Notice that, in the example below, I didn't write any parentheses while calling the method marked with ```@property``` because it truly becomes a property (an attribute).</p>
 
-<p>A getter is a method that returns values outside of a class, and a setter is a method that edits an object belonging to a class. We should use them instead of directly editing objects because, using those methods, we can add validation rules. ```@property``` is the getter decorator (it returns the "property"), and ```@setter``` is the setter decorator. For example, the setter is called automatically when the "property" is edited. We can also create deleters (```@deleter```), which work like destructors but only for the "property."</p>
+<p>A getter is a method that returns values outside of a class, and a setter is a method that edits an object belonging to a class. We should use them instead of directly editing objects because, using those methods, we can add validation rules. ```@property``` is the getter decorator (it returns the "property"), and ```@[property_name].setter``` (e.g., ```@x.setter```) is the setter decorator. For example, the setter is called automatically when the "property" is edited. We can also create deleters (```@[property_name].deleter```), which work like destructors but only for the "property."</p>
         
 ```python
 class Example:

@@ -21,7 +21,7 @@ if (x % 2 == 0)
     System.out.println("The x variable is an even number.");
 ```
 
-<p>We can simplify the ```if``` statement by using boolean conditions. We can just write ```if (x)```, and if ```x``` is ```true```, the instruction will be executed. ```true``` means any value other than 0.</p>
+<p>We can simplify the ```if``` statement by using boolean conditions. If ```x``` is a ```boolean```, we can just write ```if (x)``` instead of ```if (x == true)```. Java doesn't convert numbers to booleans, so for an ```int```, we have to write a condition, e.g., ```if (x != 0)```.</p>
 
 <h2>```else``` and ```else if``` conditional statements</h2>
 
@@ -91,7 +91,7 @@ switch (x) {
 }
 ```
 
-<p>An argument of the ```switch``` statement can be an ```int``` or a ```char``` (it will convert characters to numbers based on the ASCII array).</p>
+<p>An argument of the ```switch``` statement can be an ```int```, ```char```, ```short```, ```byte``` (or their wrapper classes), a ```String```, or an ```enum```.</p>
 
 <p>If we want several ```cases``` to be called upon in a given ```case```, we do not put the ```break``` statement at the end of it (they will execute until a ```break``` is encountered or the ```switch``` instruction ends).</p>
 
@@ -103,7 +103,7 @@ switch (x) {
 System.out.println(7 > 4 ? 4: 7);
 
 int a = 7, b = 10;
-String x = a >= b ? "a >= b": "a <= b";
+String x = a >= b ? "a >= b": "a < b";
 
 System.out.println(x);
 ```

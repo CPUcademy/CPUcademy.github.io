@@ -23,7 +23,7 @@ order: 8
 ```python
 import subprocess
 
-subprocess.run(["echo", "Hello World"]) # running a system command
+subprocess.run("echo Hello World", shell=True) # running a system command (echo is built into the Windows shell, so it needs shell=True)
 
 result = subprocess.run(["ipconfig"], capture_output=True, text=True)
 print(result.stdout) # displaying the command output
@@ -61,7 +61,7 @@ print(win32api.GetComputerName()) # getting the computer name
 
 <h2><a id="textblob">The <code style={{color: "#157267"}}>textblob</code> module</a></h2>
 
-<p>The ```textblob``` module is used for processing textual data. It supports sentiment analysis, translation, spelling correction, noun phrase extraction, and other natural language processing tasks.</p>
+<p>The ```textblob``` module is used for processing textual data. It supports sentiment analysis, spelling correction, noun phrase extraction, and other natural language processing tasks.</p>
 
 ```python
 from textblob import TextBlob
@@ -71,8 +71,8 @@ text = TextBlob("Python is amazing!")
 print(text.sentiment)
 
 # Correcting spelling mistakes
-text = TextBlob("Pythn is awsome")
-print(text.correct())
+text = TextBlob("I havv goood speling")
+print(text.correct()) # I have good spelling
 ```
 
 <h2><a id="win10toast">The <code style={{color: "#157267"}}>win10toast</code> module</a></h2>

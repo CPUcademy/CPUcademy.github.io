@@ -3,26 +3,26 @@ title: "MoviePy"
 order: 4
 ---
 
-<p>The ```moviepy``` module is used to edit video and audio. If we also want to play them, we have to install the ```pygame``` module (as shown <a href="/tutorials/python/python-no-module-named-pygame" class="link">here</a>).</p>
+<p>The ```moviepy``` module is used to edit video and audio. If we also want to play them, we have to install <a href="https://ffmpeg.org/download.html" target="_blank" class="link">FFmpeg</a> (MoviePy uses its ```ffplay``` program).</p>
    
-<p>Write the ```from moviepy.editor import *``` statement at the beginning of every example.</p>
+<p>Write the ```from moviepy import *``` statement at the beginning of every example.</p>
 
 <h2>Video</h2>
                                 
 <h4>Playing a video</h4>
    
-<p>A video played using ```preview()``` displays in full-screen mode and can't be stopped.</p>
+<p>A video played using ```preview()``` displays in a separate window.</p>
         
 ```python
 clip = VideoFileClip("video.mp4") # the video object
-clip.preview() # this method comes from the pygame module
+clip.preview() # this method uses ffplay
 ```
 
 <h4>Rotating a video</h4>
                                 
 ```python
 clip = VideoFileClip("video.mp4")
-flipped = clip.rotate(35) # rotating the video by 35 degrees
+flipped = clip.rotated(35) # rotating the video by 35 degrees
 flipped.write_videofile("video-flipped.mp4") # exporting the video
 ```
 
@@ -31,14 +31,14 @@ flipped.write_videofile("video-flipped.mp4") # exporting the video
 ```python
 clip = VideoFileClip("video.mp4")
 clip_duration = clip.duration
-shortened = clip.subclip(0, clip_duration / 2) # trimming the video by half
+shortened = clip.subclipped(0, clip_duration / 2) # trimming the video by half
 shortened.write_videofile("video-shortened.mp4")
 ```
 
 <h4>Speeding up a video</h4>
 
 ```python
-clip = VideoFileClip("video.mp4").fx(vfx.speedx, 2) # speeding up the video two times
+clip = VideoFileClip("video.mp4").with_speed_scaled(2) # speeding up the video two times
 clip.write_videofile("video-accelerated.mp4")
 ```
 
@@ -56,12 +56,12 @@ mix.write_videofile("mix.mp4")
 <p>The example below will create four copies of a video, transform each of them differently, and join them into a collage.</p>
 
 ```python
-clip1 = VideoFileClip("video.mp4").margin(10)
-clip2 = clip1.fx(vfx.mirror_x)
-clip3 = clip1.fx(vfx.mirror_y)
-clip4 = clip1.resize(0.60)
+clip1 = VideoFileClip("video.mp4").with_effects([vfx.Margin(10)])
+clip2 = clip1.with_effects([vfx.MirrorX()])
+clip3 = clip1.with_effects([vfx.MirrorY()])
+clip4 = clip1.resized(0.60)
 clip = clips_array([[clip1, clip2], [clip3, clip4]])
-clip.resize(width=480).write_videofile("video-collage.mp4")
+clip.resized(width=480).write_videofile("video-collage.mp4")
 ```
 
 <h4>```.mp4``` to ```.gif```</h4>
@@ -73,11 +73,11 @@ clip.write_gif ("video-gif.gif")
 
 <h2>Audio</h2>
                     
-<p>An audio played using ```preview()``` can't be stopped.</p>
+<p>An audio can be played using ```audiopreview()```.</p>
 
 ```python
 clip = AudioFileClip("audio.mp3") # the audio object
-clip.preview()
+clip.audiopreview()
 ```
 
 <h4>Changing the soundtrack in a video</h4>
@@ -85,14 +85,14 @@ clip.preview()
 ```python
 videoclip = VideoFileClip("video.mp4")
 audioclip = AudioFileClip("audio.mp3")
-videoclip2 = videoclip.set_audio(audioclip) # changing the soundtrack
+videoclip2 = videoclip.with_audio(audioclip) # changing the soundtrack
 videoclip2.write_videofile("video2.mp4") # exporting the video
 ```
 
 <h4>Speeding up an audio</h4>
 
 ```python
-clip = AudioFileClip("audio.mp3").fx(vfx.speedx, 2) # speeding up the audio two times
+clip = AudioFileClip("audio.mp3").with_speed_scaled(2) # speeding up the audio two times
 clip.write_audiofile("audio-accelerated.mp3") # exporting the audio
 ```
 

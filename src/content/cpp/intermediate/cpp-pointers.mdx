@@ -46,7 +46,7 @@ int * const const_pointer = &x;
 *const_pointer = 20;
 ```
 
-<p>To create a "real" constant pointer, we can type: ```const int * const_pointer = &x;```. Now, we can change its value only by editing the variable whose address it is pointing to. Also, we can still switch the address the pointer is pointing to (```const_pointer = &y;```). If we want to block also this possibility, we can write: ```const int * const const_pointer = &x;```.</p>
+<p>To create a pointer to a constant, we can type: ```const int * const_pointer = &x;```. Now, we can change the value it points to only by editing the variable whose address it is pointing to. Also, we can still switch the address the pointer is pointing to (```const_pointer = &y;```). If we want to block also this possibility, we can write: ```const int * const const_pointer = &x;```.</p>
 
 <p>Keep in mind that ```int* const``` is different from ```const int*```. The former is used to declare a constant pointer pointing to an integer. The value of the pointer itself cannot be changed, but the value at the address to which it is pointing can. The latter is used to declare a pointer pointing to a constant integer. The value of the pointer itself can be changed to point to a different memory address, but the value under that address cannot.</p>
 
@@ -62,7 +62,7 @@ cout << pointer_pointing_on_a_pointer << endl;
 
 <h2>Pointers and arrays</h2>
 
-<p>A name of an array is a pointer itself. In the example below, ```a``` and ```pointer``` have the same value (they contain the same address) because ```a``` is also a pointer that is pointing to the address of its first value (```a[0]```). All the values of an array are "in a row" which means their addresses are physically next to each other. If we know the first address and the size, we can access all array elements.</p>
+<p>A name of an array isn't a pointer, but in most expressions it is converted to a pointer to its first element (```a[0]```). In the example below, ```a``` and ```pointer``` have the same value (they contain the same address). All the values of an array are "in a row" which means their addresses are physically next to each other. If we know the first address and the size, we can access all array elements.</p>
 
 ```cpp
 int a[3];
@@ -102,7 +102,6 @@ cout << *++pointer << endl; // 20
 cout << *pointer++ << endl; // 20
 ```
 
-<p>Remember that operations on pointers are much faster than on references.</p>
 
 <h2>Functions</h2>
 
@@ -135,7 +134,7 @@ int main() {
 }
 ```
 
-<p>In the example below, you can see the difference between a function that returns a pointer and the one that is a pointer. I will now consider the example below, where both functions are assigned to a variable and given a different variable as an argument. When we change the value of the variable to which the former function is assigned, the value of the variable we gave to it as an argument doesn't change. The pointer function, under the same circumstances, does change the value of this variable.</p>
+<p>In the example below, you can see the difference between a function that returns a value and the one that returns a pointer. I will now consider the example below, where both functions are assigned to a variable and given a different variable as an argument. When we change the value of the variable to which the former function is assigned, the value of the variable we gave to it as an argument doesn't change. The function returning a pointer, under the same circumstances, does change the value of this variable.</p>
 
 ```cpp
 #include <iostream>

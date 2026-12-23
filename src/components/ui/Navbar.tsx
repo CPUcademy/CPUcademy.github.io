@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import './Layout.css'
 
 type InstallPromptEvent = Event & { prompt: () => Promise<void> }
 
@@ -7,20 +8,17 @@ const tutorialLinks = [
     ['/tutorials/python', 'Python'],
     ['/tutorials/java', 'Java'],
     ['/tutorials/cpp', 'C++'],
-    ['/tutorials/web', 'Basic Web Stack'],
+    ['/tutorials/web', 'Web'],
     ['/tutorials/databases', 'Databases'],
-    ['/tutorials/electronics-and-it-basics', 'Electronics & IT Basics'],
+    ['/tutorials/electronics-and-it-basics', 'Electronics & IT'],
 ]
 
-function Navbar({ sidebarToggled, tutorialsOpen, setTutorialsOpen, contentRef, height }: {
-    sidebarToggled: boolean, tutorialsOpen: boolean, setTutorialsOpen: (value: boolean) => void, contentRef: React.RefObject<HTMLDivElement | null>, height: number }) {
-    const location = useLocation()
-    const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-    const isTutorialsActive = location.pathname.startsWith('/tutorials')
+function Navbar() {
+    const { pathname } = useLocation()
     const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
-    const [bottomTutorialsOpen, setBottomTutorialsOpen] = useState(false)
-
-    useEffect(() => setBottomTutorialsOpen(false), [location.pathname])
+    const [open, setOpen] = useState(false)
+    const barRef = useRef<HTMLElement>(null)
+    const buttonRef = useRef<HTMLButtonElement>(null)
 
     useEffect(() => {
         const handlePrompt = (e: Event) => { e.preventDefault(); setInstallPrompt(e as InstallPromptEvent) }
@@ -33,98 +31,82 @@ function Navbar({ sidebarToggled, tutorialsOpen, setTutorialsOpen, contentRef, h
         }
     }, [])
 
-    const handleTutorialLinkClick = () => {
-        closeTimeoutRef.current = setTimeout(() => {
-            setTutorialsOpen(false)
-        }, 50)
+    useLayoutEffect(() => {
+        const bar = barRef.current
+        if (!bar) return
+        let live = true
+        const update = () => {
+            const bottom = bar.offsetHeight
+            const hero = document.querySelector('.cp-hero')?.getBoundingClientRect()
+            const footer = document.querySelector('.cp-end')?.getBoundingClientRect()
+            bar.dataset.tone = footer && footer.top < bottom ? 'dark' : hero && hero.bottom > bottom ? 'green' : 'light'
+        }
+        const jump = () => {
+            if (!live) return
+            bar.style.transition = 'none'
+            update()
+            void getComputedStyle(bar).backgroundColor
+            bar.style.removeProperty('transition')
+        }
+        let lastY = scrollY
+        let turnY = scrollY
+        const start = performance.now()
+        const narrow = matchMedia('(max-width: 1060px)')
+        const scroll = () => {
+            if (performance.now() - start < 600 || Math.abs(scrollY - lastY) > innerHeight / 2) jump()
+            else update()
+            lastY = scrollY
+            if (Math.abs(scrollY - turnY) < 8) return
+            bar.toggleAttribute('data-hidden', narrow.matches && scrollY > turnY && scrollY > bar.offsetHeight)
+            turnY = scrollY
+        }
+        bar.removeAttribute('data-hidden')
+        jump()
+        queueMicrotask(jump)
+        const observer = new ResizeObserver(jump)
+        observer.observe(document.body)
+        window.addEventListener('scroll', scroll, { passive: true })
+        return () => {
+            live = false
+            observer.disconnect()
+            window.removeEventListener('scroll', scroll)
+        }
+    }, [pathname])
+
+    useEffect(() => {
+        if (!open) return
+        const close = () => setOpen(false)
+        const handlePointer = (e: PointerEvent) => { if (!barRef.current?.contains(e.target as Node)) close() }
+        const handleKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); buttonRef.current?.focus() } }
+        document.addEventListener('pointerdown', handlePointer)
+        document.addEventListener('keydown', handleKey)
+        window.addEventListener('scroll', close, { passive: true })
+        return () => {
+            document.removeEventListener('pointerdown', handlePointer)
+            document.removeEventListener('keydown', handleKey)
+            window.removeEventListener('scroll', close)
+        }
+    }, [open])
+
+    const leave = () => {
+        const bar = barRef.current
+        if (!open || !bar) return
+        bar.dataset.snap = ''
+        requestAnimationFrame(() => requestAnimationFrame(() => delete bar.dataset.snap))
+        setOpen(false)
     }
 
-    useEffect(() => {
-        if (!isTutorialsActive && tutorialsOpen)
-            setTutorialsOpen(false)
-    }, [isTutorialsActive])
-
-    useEffect(() => {
-        return () => {
-            if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current)
-        }
-    }, [])
-
     return (
-        <>
-            <ul className={`navbar-nav sidebar sidebar-dark accordion ${sidebarToggled ? 'toggled' : ''}`} id="accordionSidebar" style={{ backgroundColor: "#157267" }}>
-                <Link className="sidebar-brand d-flex align-items-center justify-content-center" to="/">
-                    <img src="/icons/main/logo.png" alt="Logo" id="logo" />
-                    <div className="sidebar-brand-text mx-3">CPUcademy</div>
-                </Link>
-
-                <hr className="sidebar-divider my-0"/>
-                <li className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}>
-                    <Link className="nav-link" to="/">
-                        <i className="icon-home"></i>
-                        <span>Home</span>
-                    </Link>
-                </li>
-                <hr className="sidebar-divider" style={{ marginBottom: "0px" }} />
-                <li className={`nav-item ${tutorialsOpen || isTutorialsActive ? 'active' : ''}`}>
-                    <a className="nav-link collapsed" href="#" onClick={(e) => { e.preventDefault(); setTutorialsOpen(!tutorialsOpen) }} aria-expanded={tutorialsOpen} aria-controls="collapseTwo">
-                        <i className="icon-th-list"></i>
-                        <span>Tutorials</span>
-                    </a>
-                    <div id="collapseTwo" ref={contentRef} className="collapse" style={{ display: 'block', height: `${height}px`, overflow: 'hidden', transition: 'height 0.35s ease' }} aria-labelledby="headingTwo">
-                        <div className="bg-white py-2 collapse-inner rounded">
-                            {tutorialLinks.map(([to, label]) => <Link key={to} className="collapse-item" to={to} onClick={handleTutorialLinkClick}>{label}</Link>)}
-                        </div>
-                    </div>
-                </li>
-                <hr className="sidebar-divider my-0"/>
-                <li className={`nav-item ${location.pathname === '/about-me' ? 'active' : ''}`}>
-                    <Link className="nav-link" to="/about-me">
-                        <i className="icon-adult"></i>
-                        <span>About Me</span>
-                    </Link>
-                </li>
-                <hr className="sidebar-divider my-0"/>
-                <li className={`nav-item ${location.pathname === '/portfolio-projects' ? 'active' : ''}`}>
-                    <Link className="nav-link" to="/portfolio-projects">
-                        <i className="icon-docs"></i>
-                        <span>Portfolio Projects</span>
-                    </Link>
-                </li>
-                <hr className="sidebar-divider my-0"/>
-                <li className={`nav-item ${location.pathname === '/search' ? 'active' : ''}`}>
-                    <Link className="nav-link" to="/search">
-                        <i className="icon-search"></i>
-                        <span>Search Tutorials</span>
-                    </Link>
-                </li>
-                {installPrompt && (
-                    <>
-                        <hr className="sidebar-divider my-0 d-md-none"/>
-                        <li className="nav-item d-md-none">
-                            <a className="nav-link" href="#" onClick={(e) => { e.preventDefault(); installPrompt.prompt().then(() => setInstallPrompt(null)) }}>
-                                <i className="fa fa-download"></i>
-                                <span>Install App</span>
-                            </a>
-                        </li>
-                    </>
-                )}
-                <hr className="sidebar-divider"/>
-            </ul>
-
-            {bottomTutorialsOpen && (
-                <div className="bottom-nav-menu">
-                    {tutorialLinks.map(([to, label]) => <Link key={to} to={to} className={location.pathname.startsWith(to) ? 'active' : ''}>{label}</Link>)}
-                </div>
-            )}
-            <nav className="bottom-nav">
-                <Link to="/" className={location.pathname === '/' ? 'active' : ''}><i className="icon-home"></i><span>Home</span></Link>
-                <button className={bottomTutorialsOpen || isTutorialsActive ? 'active' : ''} onClick={() => setBottomTutorialsOpen(!bottomTutorialsOpen)}><i className="icon-th-list"></i><span>Tutorials</span></button>
-                <Link to="/about-me" className={location.pathname === '/about-me' ? 'active' : ''}><i className="icon-adult"></i><span>About Me</span></Link>
-                <Link to="/portfolio-projects" className={location.pathname === '/portfolio-projects' ? 'active' : ''}><i className="icon-docs"></i><span>Projects</span></Link>
-                <Link to="/search" className={location.pathname === '/search' ? 'active' : ''}><i className="icon-search"></i><span>Search</span></Link>
+        <header ref={barRef} className={`cp-bar cp-pad${open ? ' cp-open' : ''}`} data-tone="light">
+            <Link className="cp-logo" to="/" onClick={leave} aria-label="CPUcademy home"><span><img src="/icons/main/logo.png" alt="" /></span>CPUcademy</Link>
+            <button ref={buttonRef} className="cp-open-menu" type="button" aria-expanded={open} aria-controls="courses-menu" aria-label="Courses menu" onClick={() => setOpen(!open)}><i></i><i></i></button>
+            <nav id="courses-menu" aria-label="Courses">
+                {tutorialLinks.map(([to, label]) => (
+                    <Link key={to} className="cp-nv" to={to} aria-current={pathname === to || pathname.startsWith(`${to}/`) ? 'page' : undefined} onClick={leave}>{label}</Link>
+                ))}
+                {installPrompt && <button className="cp-nv cp-install" type="button" onClick={() => { setOpen(false); installPrompt.prompt().then(() => setInstallPrompt(null)) }}>Install app</button>}
             </nav>
-        </>
+        </header>
     )
 }
 

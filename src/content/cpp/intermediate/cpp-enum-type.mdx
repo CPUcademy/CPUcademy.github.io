@@ -28,6 +28,7 @@ string getDay(dayOfTheWeek x) {
     case Su:
         return "Sunday"; break;
     }
+    return "Unknown"; // a function returning a value has to return something in every case
 }
 
 int main() {    
@@ -41,4 +42,4 @@ int main() {
 }
 ```
 
-<p>The elements given in the braces are numbered. If we want to change the numeration, we can assign, for example, one to "Monday" instead of the default zero, and then all subsequent numbers will follow, i.e., "Wednesday" will be the third, etc. We cannot write, e.g., ```dayOfTheWeek x = 25;``` because 25 isn't in the range of possible values. We also cannot use the ```cin``` statement with variables of this type because it isn't specified for them.</p>
+<p>The elements given in the braces are numbered. If we want to change the numeration, we can assign, for example, one to "Monday" instead of the default zero, and then all subsequent numbers will follow, i.e., "Wednesday" will be the third, etc. We cannot write, e.g., ```dayOfTheWeek x = 2;``` because an integer isn't implicitly converted to an enum type (we have to use an enumerator or an explicit cast). We also cannot use the ```cin``` statement with variables of this type because it isn't specified for them.</p>

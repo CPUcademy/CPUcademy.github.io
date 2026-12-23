@@ -88,7 +88,7 @@ print(10 | 2)
 """
 ```
 
-<p>```~``` - bitwise ```not``` - inverts individual bits. This operator will convert all 0s to 1s and vice versa, but since integers are stored in 4 bytes, i.e., 32 bits, there will be 28 zeros in front of our number (0010 in this case), which will be converted to 1s (the result in decimal is number -3).</p>
+<p>```~``` - bitwise ```not``` - inverts individual bits. This operator will convert all 0s to 1s and vice versa, but since negative integers are represented in two's complement (as if there were infinitely many 1s in front of them), the zeros in front of our number (0010 in this case) are converted to 1s, and the result in decimal is -3 (```~x``` always equals ```-x - 1```).</p>
 ```python
 print(~2)
 """
@@ -134,7 +134,7 @@ print(10 >> 3)
 """
 ```
 
-<p>```<<``` - bitwise left shift - each bit shifts one place to the left (if it runs out of space on the right, the particular bit disappears). In this case, bits have more space to move (the number is written on 32 bits, which aren't shown because they are zeros). The value on the left side of the operator is the one we are moving, and the one on the right tells us by how many places the bits will move.</p>
+<p>```<<``` - bitwise left shift - each bit shifts one place to the left, and zeros are added on the right (Python integers have no fixed size, so no bits disappear). The value on the left side of the operator is the one we are moving, and the one on the right tells us by how many places the bits will move.</p>
 ```python
 print(10 << 1)
 """

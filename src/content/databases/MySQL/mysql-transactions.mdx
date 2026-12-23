@@ -82,6 +82,8 @@ CREATE PROCEDURE make_transfer(
     IN p_amount DECIMAL(10,2)
 )
 BEGIN
+    DECLARE source_balance DECIMAL(10,2); -- variables have to be declared before handlers
+
     DECLARE EXIT HANDLER FOR SQLEXCEPTION -- This handler will not be triggered until an error occurs after the transaction has already started. 
     -- Therefore, it's not an issue that the ROLLBACK inside it, is placed before START TRANSACTION in the code.
     BEGIN
@@ -89,8 +91,6 @@ BEGIN
         ROLLBACK;
         SELECT 'An error occurred while performing the transfer.' AS message;
     END;
-
-    DECLARE source_balance DECIMAL(10,2);
 
     START TRANSACTION;
 

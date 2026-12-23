@@ -77,8 +77,8 @@ myButton = tk.Button(root, text="Button", command=buttonClicked) # we write the 
 myButton.pack()
 
 # Changing the status of a button (also works with other widgets)
-tk.Button(root, text="Button 2", command=buttonClicked, state="active").pack() # the button is fully functional (the default state)
-tk.Button(root, text="Button 2", command=buttonClicked, state="normal").pack() # the button is still functional, but the visual appearance is altered
+tk.Button(root, text="Button 2", command=buttonClicked, state="normal").pack() # the button is fully functional (the default state)
+tk.Button(root, text="Button 2", command=buttonClicked, state="active").pack() # the button is still functional, but it looks as if the mouse was over it
 tk.Button(root, text="Button 2", command=buttonClicked, state="disabled").pack() # the button is disabled
 
 root.mainloop()
@@ -494,12 +494,12 @@ menu_obj = tk.Menu(root, tearoff=0)
 root.config(menu=menu_obj)
 filemenu = tk.Menu(menu_obj)
 
-menu.add_cascade(label="File", menu=filemenu)
+menu_obj.add_cascade(label="File", menu=filemenu)
 filemenu.add_command(label="Open", command=buttonClicked)
 filemenu.add_separator()
 filemenu.add_command(label="Save", command=buttonClicked)
 
-menu.add_cascade(label="Settings", command=buttonClicked)
+menu_obj.add_command(label="Settings", command=buttonClicked)
 
 root.mainloop()
 ```

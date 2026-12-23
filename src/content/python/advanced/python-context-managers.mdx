@@ -37,8 +37,10 @@ from contextlib import contextmanager
 @contextmanager
 def file(file_name, method):
     file = open(file_name, method)
-    yield file
-    file.close()
+    try:
+        yield file
+    finally:
+        file.close() # executed even if an exception occurs inside the "with" block
 
 with file("file.txt", "w") as f:
     f.write("File")

@@ -11,14 +11,14 @@ order: 6
 
 <h4>```library.h```</h4>
 
-<p>The ```#include "library.h"``` line imports everything from ```library.h``` into the current file. If ```<iostream>``` is included in ```library.h```, there is no need to include it again, as it will be carried over automatically. To prevent errors caused by multiple inclusions of the same file, we use preprocessor directives such as ```#ifndef LIBRARY```. These safeguards ensure that the file is included only once, a feature that built-in libraries already handle internally.</p>
+<p>The ```#include "library.h"``` line imports everything from ```library.h``` into the current file. If ```<iostream>``` is included in ```library.h```, there is no need to include it again, as it will be carried over automatically. To prevent errors caused by multiple inclusions of the same file, we use preprocessor directives such as ```#ifndef LIBRARY_H``` (any unique name works, but names starting with an underscore and a capital letter are reserved). These safeguards ensure that the file is included only once in each ```.cpp``` file, a feature that built-in libraries already handle internally. If the header was included in more than one ```.cpp``` file, the variable and function definitions would be duplicated, and linking would fail - then we only declare them in the header (```extern int x;```, ```void display();```) and define them in a ```.cpp``` file.</p>
 
 ```cpp
 #include <iostream>
 using namespace std;
 
-#ifndef _LIBRARY // this name has to match the file name
-#define _LIBRARY 1
+#ifndef LIBRARY_H
+#define LIBRARY_H
 
 int x = 10;
 
@@ -66,7 +66,7 @@ string x = "abcd";
 cout << x.length() << endl;
 ``` 
 
-<h4>```substring()```</h4>
+<h4>```substr()```</h4>
 
 ```cpp
 // Extracting a substring from a string

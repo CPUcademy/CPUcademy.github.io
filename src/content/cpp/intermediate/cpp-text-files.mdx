@@ -32,7 +32,7 @@ order: 8
     <li>```ios::binary``` - binary type (it will still be interpreted as a text, but we could, e.g., open an image in the form of zeros and ones).</li>
 </ul>
 
-<p>For all operations, we have to first specify, whether we want to write or read, and only then add flags like ```ios::app``` using ```|```.</p>
+<p>For all operations, we specify whether we want to write or read and add flags like ```ios::app``` using ```|``` (the order doesn't matter).</p>
 
 <p>In the example below, after we check if the file has been opened properly with the ```is_open()``` method, we write two lines of text in it and close it (it is necessary). Then, we read from it.</p>
 
@@ -74,9 +74,9 @@ int main() {
 <ul type="disc">
     <li>```bad()``` - badbit - it returns ```true``` if there is an error, e.g., writing to a file while on read mode.</li>
     <li>```good()``` - goodbit - it returns ```true``` if everything is alright.</li>
-    <li>```fail()``` - failbit - it returns ```true``` if we read, e.g., a string to an int variable (badbit doesn't occur when failbit does).</li>
+    <li>```fail()``` - failbit - it returns ```true``` if we read, e.g., a string to an int variable (it also returns ```true``` when badbit is set).</li>
     <li>```eof()``` - eofbit (end of file) - it returns ```true``` if a file opened with the read mode will reach the file's end.</li>
-    <li>```rdstate()``` - ReadState - it shows in which of the states from above is our file (1 - badbit, 0 - goodbit, 4 - failbit, 2 - eofbit).</li>
+    <li>```rdstate()``` - ReadState - it shows in which of the states from above is our file (goodbit is always 0, and the values of the other bits depend on the compiler, e.g., in GCC: 1 - badbit, 2 - eofbit, 4 - failbit).</li>
     <li>```clear()``` - clearing the state.</li>
 </ul>
 
@@ -87,14 +87,14 @@ file.open("file.txt", ios::in);
 
 if (file.is_open()) {
     string temp;
-    file >> temp;
     do {
         file >> temp;
-        cout << temp << endl;
+        if (file) // if reading succeeded (otherwise, the last word would be displayed twice when the file ends with a new line)
+            cout << temp << endl;
     } while (!file.eof()); // while we haven't read the whole file
 
     cout << file.rdstate();
-    if ((file.rdstate() ^ ifstream::eofbit) == 0) // if (file.rdstate() == 0) would also work, but not in all cases
+    if ((file.rdstate() ^ ifstream::eofbit) == 0) // if only eofbit is set (the same as "file.rdstate() == ifstream::eofbit")
         file.clear();
 
     if (file.bad())
@@ -205,7 +205,7 @@ do {
 
 <p>Firstly, create a file and write something inside it. Then, make a second file and copy the content of the first one. If we leave it like that, the files will be identical. If we add one character, they will have different sizes, and if we change one character, they will be different. To compare them, we will use the ```memcmp()``` (memory comparison) method from the ```"string.h"``` module. As arguments, it will take the content of the first and the second files and the number of characters to compare. If this method returns 0, the files are the same. We will also use the ```read()``` method, which saves a chosen number of bytes from the file to a variable.</p>
 
-<p>In the example below, our ```sizeOfFile()``` function will check the file's size by setting the pointer on its end, reading at which byte it is, and returning to the beginning (the number of bytes at the end is the file's length). The ```main()``` function will open two files and compare them using our ```areFilesEqual()``` function. If it returns ```true```, the files are identical. If the file is larger than one megabyte, it will be divided and checked one megabyte at a time (to save memory).</p>
+<p>In the example below, our ```sizeOfFile()``` function will check the file's size by setting the pointer on its end, reading at which byte it is, and returning to the beginning (the number of bytes at the end is the file's length). The ```main()``` function will open two files and compare them using our ```areFilesEqual()``` function. If it returns ```true```, the files are identical. If the file is larger than one kilobyte (1024 bytes), it will be divided and checked one kilobyte at a time (to save memory).</p>
 
 ```cpp
 #include <iostream>
@@ -308,7 +308,7 @@ if (file.is_open()) {
 char c;
 c = cin.peek();
 
-if (c > '0' && c < '9') {
+if (c >= '0' && c <= '9') {
     int number;
     cin >> number;
     cout << "You entered a number: " << number << endl;
@@ -329,7 +329,7 @@ char c;
 c = cin.get();
 cin.putback(c);
 
-if (c > '0' && c < '9') {
+if (c >= '0' && c <= '9') {
     int number;
     cin >> number;
     cout << "You entered a number: " << number << endl;
@@ -343,7 +343,7 @@ else {
 
 <h2><a id="write">```write()```</a></h2>
 
-<p>The ```write()``` method writes to a file. It differs from the previously used ```file << "Text";``` because it writes exactly the number of bytes we tell it to (if the given number of bytes is longer than the given string, it will write some memory addresses). In the example below, we have to subtract one from the size of our text because we don't want the ```NULL``` at the end to be written.</p>
+<p>The ```write()``` method writes to a file. It differs from the previously used ```file << "Text";``` because it writes exactly the number of bytes we tell it to (if the given number of bytes is longer than the given string, it will write whatever bytes are next in the memory). In the example below, we have to subtract one from the size of our text because we don't want the null character (```'\0'```) at the end to be written.</p>
 
 ```cpp
 fstream file;
@@ -359,7 +359,7 @@ if (file.is_open()) {
 
 <h2><a id="gcount">```gcount()```</a></h2>
 
-<p>```gcount()``` stands for "get character count," and it returns the number of characters taken out during the last extraction from the file (e.g., using ```getline()```).</p>
+<p>```gcount()``` stands for "get character count," and it returns the number of characters taken out during the last extraction from the file (e.g., using ```getline()```, which also counts the extracted new line character).</p>
 
 ```cpp
 fstream file;
@@ -370,7 +370,7 @@ if (file.is_open()) {
     char temp[250];
     do {
         file.getline(temp, 250);
-        cout << temp << ", the length: " << file.gcount() << endl;
+        cout << temp << ", characters extracted: " << file.gcount() << endl;
     } while (!file.eof());
 
     file.close();

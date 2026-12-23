@@ -14,10 +14,10 @@ order: 1
 <p className="noBottomMargin">If you already know MySQL, SQLite will feel familiar (most statements work similarly). Key differences include:</p>
 
 <ul>
-    <li>No strict data types: SQLite uses dynamic typing, which means we can store any type of data in any column, though we can declare types for clarity.</li>
-    <li>Auto-increment columns use ```INTEGER PRIMARY KEY AUTOINCREMENT```.</li>
+    <li>Flexible data types: by default, SQLite uses dynamic typing, which means we can store any type of data in any column, though we can declare types for clarity (since version 3.37, we can create ```STRICT``` tables that enforce the types).</li>
+    <li>An ```INTEGER PRIMARY KEY``` column is auto-incremented by itself (adding ```AUTOINCREMENT``` only prevents reusing the IDs of deleted rows).</li>
     <li>No user management or privileges - everything is handled by file permissions.</li>
-    <li>Limited ALTER TABLE support: adding columns is easy, but dropping or renaming them is restricted.</li>
+    <li>Limited ALTER TABLE support: we can add, rename (since version 3.25), and drop (since version 3.35) columns, but we can't, e.g., change a column's type or constraints.</li>
 </ul>
 
 <h3>Python implementation</h3>

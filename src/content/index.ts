@@ -1,7 +1,6 @@
-import { lazy, type ComponentType } from 'react'
 import lessonMeta from 'virtual:lesson-meta'
 import { SECTION_ORDER } from './sections'
-import { sharedLessons } from './sharedLessons'
+import { cached, sharedLessons, type Lesson } from './sharedLessons'
 
 export type TutorialPage = {
   category: string
@@ -9,17 +8,30 @@ export type TutorialPage = {
   slug: string
   title: string
   order: number
-  Component: ComponentType
+  load: () => Promise<Lesson>
 }
 
-const modules = import.meta.glob<{ default: ComponentType }>('./**/*.mdx')
+const modules = import.meta.glob<Lesson>('./**/*.mdx')
 
 export const tutorialPages: TutorialPage[] = [Object.entries(modules).map(([path, load]) => {
   const [, category, section, filename] = path.replace('.mdx', '').split('/')
-  return { category, section, slug: filename, ...lessonMeta[path], Component: lazy(load) }
+  return { category, section, slug: filename, ...lessonMeta[path], load: cached(load) }
 }), ...sharedLessons].flat()
 
-function getCategorySequence(category: string): TutorialPage[] {
+export function findPage(category?: string, topic?: string, slug?: string) {
+  return topic
+    ? tutorialPages.find(p => p.category === category && p.section === topic && p.slug === slug)
+    : tutorialPages.find(p => p.category === category && p.slug === slug)
+}
+
+export const preload = (page: TutorialPage) => ({ onPointerEnter: page.load, onFocus: page.load })
+
+export function preloadCourse(category?: string) {
+  const timer = setTimeout(() => tutorialPages.forEach(p => { if (p.category === category) p.load() }), 300)
+  return () => clearTimeout(timer)
+}
+
+export function getCategorySequence(category: string): TutorialPage[] {
   const sectionsForCategory = SECTION_ORDER[category] ?? []
   const pagesInCategory = tutorialPages.filter(p => p.category === category)
 

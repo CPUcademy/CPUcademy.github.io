@@ -46,8 +46,8 @@ order: 2
 </head>
 <body>
     <?php
-        $n = $_POST['n']; // receiving the value using the POST method ($_POST is a superglobal array). $_GET also exists and is used for GET requests
-        $m = $_POST['m'];
+        $n = (int)$_POST['n']; // receiving the value using the POST method ($_POST is a superglobal array). $_GET also exists and is used for GET requests
+        $m = (int)$_POST['m'];
         
         echo "<table>";
         for ($i = 1; $i <= $n; $i++) {
@@ -114,10 +114,10 @@ order: 2
     
     <?php
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $firstName = $_POST["firstName"] ?? "";
-            $lastName = $_POST["lastName"] ?? "";
-            $profession = $_POST["profession"] ?? "";
-            $email = $_POST["email"] ?? "";
+            $firstName = htmlspecialchars($_POST["firstName"] ?? ""); // escaping HTML special characters so that the user can't inject HTML or JavaScript into the page
+            $lastName = htmlspecialchars($_POST["lastName"] ?? "");
+            $profession = htmlspecialchars($_POST["profession"] ?? "");
+            $email = htmlspecialchars($_POST["email"] ?? "");
             $mailing = isset($_POST["mailing"]);
             $gender = $_POST["gender"] ?? "";
             $education = $_POST["education"] ?? "";
@@ -133,8 +133,8 @@ order: 2
                     <li>Last name: <b><?= trim($lastName); ?></b></li>
                     <li>Profession: <b><?= trim($profession); ?></b></li>
                     <li>Email address: <b><?= trim($email); ?></b></li>
-                    <li>Gender: <b><?= $gender; ?></b></li>
-                    <li>Education: <b><?= $education; ?></b></li>
+                    <li>Gender: <b><?= htmlspecialchars($gender); ?></b></li>
+                    <li>Education: <b><?= htmlspecialchars($education); ?></b></li>
                     <?php
                         if ($mailing)
                             echo "<li>You want to receive commercial information.</li>";

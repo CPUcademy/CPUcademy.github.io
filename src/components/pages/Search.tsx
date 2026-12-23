@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { searchContent } from '../../content/search'
 import type { SearchResult } from '../../content/search'
 import { sharedLessons } from '../../content/sharedLessons'
+import './Search.css'
 
 function highlightKeyword(text: string, query: string) {
   if (!query.trim()) {
@@ -18,7 +19,7 @@ function highlightKeyword(text: string, query: string) {
   return parts.map((part, index) => {
     if (part.toLowerCase() === query.toLowerCase()) {
       return (
-        <strong key={index} className="search-keyword">{part}</strong>
+        <strong key={index}>{part}</strong>
       )
     }
 
@@ -30,7 +31,7 @@ const categoryLabels: Record<string, string> = {
   python: 'Python',
   java: 'Java',
   cpp: 'C++',
-  web: 'Basic Web Stack',
+  web: 'Web Development',
   databases: 'Databases',
   'electronics-and-it-basics': 'Electronics & IT Basics',
 }
@@ -71,61 +72,47 @@ export default function Search() {
   }
 
   return (
-    <div className="col-lg-12 mb-4">
-      <div className="card shadow mb-4">
-        <div className="card-header py-3"><h5 className="m-0 font-weight-bold">Search Tutorials</h5></div>
+    <>
+      <section className="cp-hero cp-intro cp-slim cp-pad cp-search-hero">
+        <h1 className="cp-h1">Search tutorials</h1>
+        <form className="cp-find" role="search" onSubmit={handleSearch}>
+          <input type="search" name="q" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search tutorials" aria-label="Search tutorials" />
+          {searchInput && <button type="button" className="cp-find-clear" onClick={() => { setSearchInput(''); setSearchParams({}) }} aria-label="Clear search">×</button>}
+          <button type="submit">Search</button>
+        </form>
+      </section>
 
-        <div className="card-body">
-          <form className="search-form" onSubmit={handleSearch}>
-            <div className="search-input-wrapper">
-              <input type="search" name="search" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search..." className="search-input" aria-label="Search" />
+      <section className="cp-pad cp-results">
+        {queryFromUrl ? (
+          <p className="cp-results-summary">
+            <span>Results for <strong>"{queryFromUrl}"</strong></span>
+            <span>{results.length} {results.length === 1 ? 'result' : 'results'}</span>
+          </p>
+        ) : (
+          <p className="cp-results-message">No results found.</p>
+        )}
 
-              {searchInput && (
-                <button type="button" className="search-clear" onClick={() => { setSearchInput(''); setSearchParams({}) }} aria-label="Clear search">×</button>
-              )}
-            </div>
+        {queryFromUrl && results.length === 0 && (
+          <p className="cp-results-message">No results found for <strong>"{queryFromUrl}"</strong>.</p>
+        )}
 
-            <button type="submit" className="search-button">Search</button>
-          </form>
-
-          {queryFromUrl && (
-            <div className="search-summary">
-              <span>Results for <strong>"{queryFromUrl}"</strong></span>
-
-              <span className="search-count">{results.length} {results.length === 1 ? 'result' : 'results'}</span>
-            </div>
-          )}
-
-          {!queryFromUrl && (
-            <div className="search-message">No results found.</div>
-          )}
-
-          {queryFromUrl && results.length === 0 && (
-            <div className="search-message">No results found for <strong>"{queryFromUrl}"</strong>.</div>
-          )}
-
-          {results.length > 0 && (
-            <div className="search-results">
-              {results.map((result, index) => (
-                <Link key={`${result.path}-${result.type}-${index}`} to={`/tutorials/${getPlacement(result).category}/${getPlacement(result).slug}`} className="search-result" state={result.anchor}>
-                    <div className="search-result-pills">
-                      <div className="search-result-type">{result.type === 'title' ? 'LESSON' : result.type === 'heading' ? 'HEADER' : 'CONTENT'}</div>
-                      {result.category !== 'shared' && (
-                        <div className={`search-result-category search-result-category-${result.category}`}>{categoryLabels[result.category]}</div>
-                      )}
-                    </div>
-                    
-                    <h6 className="search-result-title">{result.title}</h6>
-
-                    {result.type != 'title' ? (
-                    <p className="search-result-excerpt">{highlightKeyword(result.excerpt, queryFromUrl)}</p>
-                    ) : null}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+        {results.length > 0 && (
+          <div className="cp-results-list">
+            {results.map((result, index) => (
+              <Link key={`${result.path}-${result.type}-${index}`} to={`/tutorials/${getPlacement(result).category}/${getPlacement(result).slug}`} className="cp-result" state={result.anchor}>
+                <span className="cp-result-pills">
+                  <span className="cp-result-type">{result.type === 'title' ? 'Lesson' : result.type === 'heading' ? 'Header' : 'Content'}</span>
+                  {result.category !== 'shared' && (
+                    <span className={`cp-result-category cp-result-category-${result.category}`}>{categoryLabels[result.category]}</span>
+                  )}
+                </span>
+                <h2>{result.title}</h2>
+                {result.type != 'title' ? <p>{highlightKeyword(result.excerpt, queryFromUrl)}</p> : null}
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+    </>
   )
 }

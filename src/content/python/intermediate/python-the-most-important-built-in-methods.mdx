@@ -5,7 +5,7 @@ order: 11
 
  <h2>The ```map()``` method</h2>
 
-<p>The ```map()``` method takes a function and a list of numbers as parameters. It applies the given function to each item in the list and returns a new one with the results.</p>
+<p>The ```map()``` method takes a function and an iterable (e.g., a list) as parameters. It applies the given function to each item and returns an iterator with the results (we can convert it to a list using ```list()```).</p>
 
 ```python
 print(list(map(lambda x: x + 3, [1, 2, 3, 4]))) # this fuction doesn't have to be a lambda
@@ -21,7 +21,7 @@ print(list(map(chr, range(97, 123)))) # creating a list of all English lowercase
 
 <h2>The ```filter()``` method</h2>
 
-<p>The ```filter()``` method takes a predicate (a function returning a boolean) and a list of numbers as parameters. It applies the given function to each item in the list and returns a new one with only those items for which the function returned ```True```.</p>
+<p>The ```filter()``` method takes a predicate (a function returning a boolean) and an iterable (e.g., a list) as parameters. It applies the given function to each item and returns an iterator with only those items for which the function returned ```True```.</p>
 
 ```python
 print(list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4])))
@@ -29,7 +29,7 @@ print(list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4])))
 
 <h2>The ```reduce()``` method</h2>
 
-<p>The ```reduce()``` method takes an accumulator function and a list of numbers as parameters. It applies a rolling computation to the elements of the list, combining them one by one into a single result.</p>
+<p>The ```reduce()``` method takes an accumulator function and an iterable (e.g., a list) as parameters. It applies a rolling computation to its elements, combining them one by one into a single result.</p>
 
 ```python
 from functools import reduce

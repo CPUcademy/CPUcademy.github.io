@@ -7,7 +7,7 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeRaw from 'rehype-raw'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
-import { languageCategoryTransformer } from './src/keyword-colors.js'
+import { languageCategoryTransformer, lightThemeTransformer } from './src/keyword-colors.js'
 
 const publicPrecache = [
   '/manifest.webmanifest',
@@ -44,6 +44,34 @@ function lessonMeta(): Plugin {
   }
 }
 
+const codeLanguages: Record<string, [string, string?]> = {
+  python: ['Python', 'python'], java: ['Java', 'java'], cpp: ['C++', 'cpp'], sql: ['SQL', 'mysql'], mysql: ['MySQL', 'mysql'],
+  javascript: ['JavaScript', 'javascript'], typescript: ['TypeScript', 'typescript'], css: ['CSS', 'css'], php: ['PHP'], html: ['HTML', 'html'],
+  kotlin: ['Kotlin', 'kotlin'], json: ['JSON'], xml: ['XML'], text: ['Text'], plaintext: ['Text'], txt: ['Text'],
+}
+
+type HastNode = { type: string, tagName?: string, value?: string, properties?: Record<string, unknown>, children?: HastNode[] }
+const element = (tagName: string, properties: Record<string, unknown>, children: HastNode[] = []): HastNode => ({ type: 'element', tagName, properties, children })
+
+// Title bar with icon, language name and a Copy button above every highlighted block; TutorialLesson handles the clicks.
+function codeTitleBar() {
+  const visit = (node: HastNode) => node.children?.forEach(child => {
+    if (child.tagName !== 'figure' || !child.properties || !('data-rehype-pretty-code-figure' in child.properties)) return visit(child)
+    const pre = child.children?.find(c => c.tagName === 'pre')
+    if (!pre?.properties) return
+    const language = String(pre.properties['data-language'] ?? pre.properties.dataLanguage ?? 'text')
+    const [name, icon] = codeLanguages[language] ?? [language.toUpperCase()]
+    delete pre.properties.style
+    child.properties.className = ['cp-code']
+    child.children?.unshift(element('figcaption', {}, [
+      ...(icon ? [element('img', { src: `/icons/skills/${icon}-icon.png`, alt: '' })] : []),
+      { type: 'text', value: name },
+      element('button', { type: 'button', dataCpCopy: '' }, [{ type: 'text', value: 'Copy' }]),
+    ]))
+  })
+  return visit
+}
+
 function serviceWorker(): Plugin {
   return {
     name: 'service-worker',
@@ -63,6 +91,8 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   base: '/',
 
+  server: {warmup: {clientFiles: ['./src/content/**/*.mdx']}},
+
   plugins: [
     {
       enforce: 'pre',
@@ -81,7 +111,8 @@ export default defineConfig({
               ],
             },
           ],
-          [rehypePrettyCode, { theme: 'github-dark', transformers: [languageCategoryTransformer] }],
+          [rehypePrettyCode, { theme: 'github-dark', transformers: [languageCategoryTransformer, lightThemeTransformer] }],
+          codeTitleBar,
         ],
       }),
     },

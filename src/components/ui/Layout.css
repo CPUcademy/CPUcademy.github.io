@@ -1,0 +1,81 @@
+html, a, button, input, label, select, summary {-webkit-tap-highlight-color: transparent;}
+:root {--cp-x: max(clamp(20px, 4vw, 56px), calc((100vw - 1240px) / 2));}
+
+.cp-bar, .cp-root, .cp-end {font-family: 'Schibsted Grotesk', Arial, sans-serif;}
+.cp-page {min-height: 100vh; overflow-x: clip;}
+.cp-root {flex: 1 0 auto; display: flow-root; background: #F1F4F3; color: #14181B;}
+.cp-root ::selection, .cp-bar ::selection, .cp-end ::selection {background: #BFE3DC; color: #0B2F2A;}
+.cp-plain {padding-top: 88px;}
+.cp-pad {padding-left: var(--cp-x); padding-right: var(--cp-x);}
+:is(.cp-bar, .cp-root, .cp-end) :is(a, button) {touch-action: manipulation;}
+:is(.cp-bar, .cp-root, .cp-end) :is(a, button):focus-visible {outline: 2px solid currentColor; outline-offset: 3px;}
+
+.cp-h1 {margin: 0; font-weight: 700; letter-spacing: -.045em; line-height: .94;}
+.cp-p {margin: 0; font-size: 18px; line-height: 1.5; text-wrap: pretty;}
+.cp-hero {background: #0F5F54; color: #fff;}
+@keyframes cp-rise {from {opacity: 0; transform: translateY(-8px);}}
+.cp-hold {position: relative; z-index: 1; display: flow-root; padding-bottom: 72px;}
+.cp-find {display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 6px 6px 20px; border-radius: 32px; background: #fff; color: #14181B;}
+.cp-find:focus-within {box-shadow: 0 0 0 4px rgba(255, 255, 255, .35);}
+.cp-find input {flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 17px;}
+.cp-find input::placeholder {color: #5A666B; opacity: 1;}
+.cp-find button[type=submit] {height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #0F5F54; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .15s;}
+.cp-find button[type=submit]:active {background: #0A463E;}
+.cp-find input::-webkit-search-cancel-button, .cp-find input::-webkit-search-decoration {-webkit-appearance: none; appearance: none;}
+.cp-find-clear {flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 18px; background: none; color: #5A666B; font-size: 22px; line-height: 1; cursor: pointer;}
+.cp-find-clear:hover {background: #EEF2F1;}
+.cp-find-clear:active {background: #DCE5E3;}
+.cp-count {padding: 5px 11px; border-radius: 10px; background: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; white-space: nowrap;}
+
+.cp-nv, .cp-nv:hover {display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; transition: opacity .15s, background .15s;}
+.cp-nv:hover {opacity: .7;}
+.cp-nv:active {opacity: .55;}
+
+.cp-bar {position: fixed; z-index: 1040; top: 0; left: 0; right: 0; box-sizing: border-box; height: calc(64px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 16px; font-weight: 600; line-height: 1.5; transition: background-color .5s ease, color .5s ease, transform .3s ease;}
+.cp-bar[data-hidden] {transform: translateY(-100%);}
+.cp-bar[data-snap], .cp-bar[data-snap] * {transition: none !important;}
+.cp-bar[data-tone=green] {background: #0F5F54; color: #fff;}
+.cp-bar[data-tone=light] {background: #F1F4F3; color: #14181B;}
+.cp-bar[data-tone=dark] {background: #14181B; color: #fff;}
+.cp-bar a {white-space: nowrap;}
+.cp-bar nav {display: flex; gap: 2px; margin-right: -14px;}
+.cp-bar nav .cp-nv {position: relative; padding: 0 clamp(8px, 1vw, 14px);}
+.cp-bar nav .cp-nv:hover {opacity: 1;}
+.cp-bar nav .cp-nv::before {content: ""; position: absolute; inset: 5px 0; border-radius: 17px; background: currentColor; opacity: 0; transform: scale(.82); transition: opacity .22s, transform .35s cubic-bezier(.16, 1, .3, 1);}
+.cp-bar nav .cp-nv:hover::before {opacity: .08; transform: none;}
+.cp-bar nav .cp-nv[aria-current]::before {opacity: .14; transform: none;}
+.cp-install {display: none !important; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
+.cp-logo, .cp-logo:hover {display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: inherit; text-decoration: none;}
+.cp-logo span {display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: #fff;}
+.cp-logo img {width: 30px; height: auto;}
+.cp-open-menu {display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;}
+.cp-open-menu i {position: absolute; left: 10px; right: 10px; top: 21px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .3s cubic-bezier(.16, 1, .3, 1);}
+.cp-open-menu i:first-child {transform: translateY(-4.5px);}
+.cp-open-menu i:last-child {transform: translateY(4.5px);}
+.cp-open .cp-open-menu i:first-child {transform: rotate(45deg);}
+.cp-open .cp-open-menu i:last-child {transform: rotate(-45deg);}
+.cp-open-menu:active {opacity: .6;}
+
+.cp-end {display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 24px; padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; background: #14181B; color: rgba(255, 255, 255, .7); font-size: 14px; line-height: 1.5;}
+.cp-end .cp-nv {min-height: 36px;}
+.cp-end .cp-nv:hover {opacity: 1; color: #fff;}
+
+@media (max-width: 1060px) {
+    .cp-open-menu {display: block;}
+    .cp-bar nav {position: absolute; top: 100%; left: 0; right: 0; margin: 0; flex-direction: column; gap: 2px; padding: 4px calc(var(--cp-x) - 14px) 16px; background: inherit; box-shadow: 0 16px 24px -12px rgba(6, 11, 24, .25); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .3s cubic-bezier(.16, 1, .3, 1), visibility 0s .3s;}
+    .cp-bar.cp-open nav {visibility: visible; opacity: 1; transform: none; transition-delay: 0s;}
+    .cp-bar nav .cp-nv {min-height: 48px; padding: 0 14px; font-size: 18px;}
+    .cp-bar nav .cp-nv::before {inset: 2px 0; border-radius: 14px;}
+    .cp-install {display: flex !important;}
+}
+@media (max-width: 1060px) {
+    .cp-find {max-width: 560px;}
+}
+@media (max-width: 640px) {
+    .cp-find input {font-size: 16px;}
+    .cp-end {flex-direction: column; padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom));}
+    .cp-end > span {padding: 7px 0;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .cp-bar, .cp-bar *, .cp-bar *::before {transition: none !important;}
+}

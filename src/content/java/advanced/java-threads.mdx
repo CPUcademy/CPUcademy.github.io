@@ -81,7 +81,7 @@ MyThread thread2 = new MyThread();
 thread2.start();
 ```
 
-<p>Of course, using ```join()``` is not necessary. We do not use it if we want to start two separate threads that have absolutely nothing to do with each other. However, if we deleted these methods from the example above, the "Both tasks completed." string would display weirdly (check it in your editor) because the compiler would not wait for both threads to display their results before printing it.</p>
+<p>Of course, using ```join()``` is not necessary. We do not use it if we want to start two separate threads that have absolutely nothing to do with each other. However, if we deleted these methods from the example above, the "Both tasks completed." string would display weirdly (check it in your editor) because the main thread would not wait for both threads to display their results before printing it.</p>
 
 ```java
 // Creating a thread using a lambda statement
@@ -108,7 +108,7 @@ public class Main {
         // Creating multiple threads
         Thread[] threads = new Thread[10];
         for (int i = 0; i < 10; i++) {
-            threads[i] = new Thread(Main::increment); // the :: operator symbolizes affiliation to the class
+            threads[i] = new Thread(Main::increment); // a method reference (the increment() method of the Main class)
             threads[i].start();
         }
 
@@ -237,7 +237,7 @@ class Task implements Runnable { // the task can be executed by any available th
 
 <h4>Semaphore</h4>
 
-<p>Unlike a lock, a semaphore allows a specified number of threads to access a resource at the same time. It ensures mutual exclusion based on the defined limit. The example below demonstrates controlled access to the resource. When setting the semaphore limit to 2, exactly two threads can access the resource simultaneously.</p>
+<p>Unlike a lock, a semaphore allows a specified number of threads to access a resource at the same time. It ensures mutual exclusion based on the defined limit. The example below demonstrates controlled access to the resource. When setting the semaphore limit to 2, at most two threads can access the resource simultaneously.</p>
 
 ```java
 import java.util.concurrent.ExecutorService;

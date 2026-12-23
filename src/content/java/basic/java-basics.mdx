@@ -15,12 +15,12 @@ order: 3
 <p className="noBottomMargin">```byte``` (1 byte) - integers in the following range: [-128 to 127]</p>
 <p className="noBottomMargin">```short``` (2 bytes) - integers in the following range: [-32768, 32767]</p>
 <p className="noBottomMargin">```int``` (4 bytes) - integers in the following range: [-2147483648, 2147483647]</p>
-<p className="noBottomMargin">```long``` (4 bytes) - integers in the following range: [-2147483648, 2147483647]</p>
-<p className="noBottomMargin">```float``` (4 bytes) - decimals (up to 6-7 digits after the decimal point)</p>
-<p className="noBottomMargin">```double``` (8 bytes) - decimals with double precision (up to 15-16 digits after the decimal point)</p>
+<p className="noBottomMargin">```long``` (8 bytes) - integers in the following range: [-9223372036854775808, 9223372036854775807]</p>
+<p className="noBottomMargin">```float``` (4 bytes) - decimals (about 6-7 significant digits)</p>
+<p className="noBottomMargin">```double``` (8 bytes) - decimals with double precision (about 15-16 significant digits)</p>
 <p className="noBottomMargin">```String``` - texts (a number can also be a part of it, e.g., "abc123")</p>      <p className="noBottomMargin">```char``` (2 bytes) - one character. When using this type, we have to use apostrophes and not quotation marks. This rule goes both ways, and we can't use apostrophes with strings. A character can be converted to an integer (ASCII).</p>
 <p className="noBottomMargin">```boolean``` (1 byte) - ```true``` and ```false``` values.</p>
-<p>```null``` - a value used to indicate the absence of a value.</p>
+<p>```null``` (not a type, but a special value) - used to indicate that a reference doesn't point to any object.</p>
 
 <p>We have to define the type when creating a variable.</p>
 
@@ -45,9 +45,9 @@ number2 = 6;
 
 <p>We can define a variable as a constant, whose value cannot be changed, by adding ```final``` before the variable definition (e.g., ```final String NAME = "text";```). There is a convention that the names of constants should be in uppercase, with words separated by underscores.</p>
 
-<p>A variable named ```_``` is, by convention, treated as a placeholder and intentionally ignored.</p>
+<p>Since Java 22, ```_``` can be used instead of a variable name when the variable is intentionally ignored (an unnamed variable, e.g., ```catch (Exception _)```). In Java 9-21, it is a reserved keyword and can't be used as a name.</p>
 
-<p>Variables can be declared in bulk, e.g., ```int a, b, c;```. They can also be defined in the same way: ```int a = 1, b, c = 2;``` (we can define only some of them if we want). In this case, the ```b``` variable is not empty, although it has no value assigned. It contains a value previously stored at this address in the computer memory. It is always safer to assign a value to a variable at the beginning to avoid errors (even if its value would be 0).</p>
+<p>Variables can be declared in bulk, e.g., ```int a, b, c;```. They can also be defined in the same way: ```int a = 1, b, c = 2;``` (we can define only some of them if we want). In this case, the ```b``` variable has no value assigned, and if it is a local variable, using it before assigning a value causes a compilation error (fields of a class get a default value, e.g., 0). It is always safer to assign a value to a variable at the beginning to avoid errors (even if its value would be 0).</p>
 
 <p>If, for example, the number 4 is assigned to a ```float``` variable, it will be written as 4.0. If we divide 4.5 by 2, we get 2.25, but if we divide 5 by 2, we get 2 because when we divide an ```int``` by an ```int```, we get an ```int```. When dividing an ```int``` by an ```int```, we should write, e.g., 5.0 / 2, to get the exact result.</p>
 
@@ -55,13 +55,12 @@ number2 = 6;
 
 <p>We can concatenate (join) strings with the ```+``` operator, e.g., ```String a = b + c;```, where ```b``` and ```c``` are ```String``` variables.</p>
 
-<p>When we use the ```long``` or the ```float``` type, we have to add a corresponding letter at the end of the number: ```long a = 1234334124252345252L;```, ```float b = 4.75f;```.</p>
+<p>When we use the ```float``` type or a ```long``` number that is too big for the ```int``` range, we have to add a corresponding letter at the end of the number: ```long a = 1234334124252345252L;```, ```float b = 4.75f;```.</p>
 
 <p>If we divide 1234 by 10, the result will be 123 because we are dividing by 10, not 10.0 (numbers after the decimal point will not be included).</p>
 
 <p>Money should not be stored as a ```float``` because floating-point numbers cannot represent many decimal values exactly, which can cause rounding errors. Instead, we can store monetary amounts as an ```int``` representing the smallest currency unit, such as cents ($10.99 -> 1099).</p>
 
-<p>A “falsy” number is a number that evaluates to ```false``` when converted to a boolean (only 0), while all other numbers are “truthy” and evaluate to ```true```.</p>
 
 <p>```\n``` symbolizes the enter key and can be used inside of strings.</p>
 
@@ -99,7 +98,7 @@ int y = (int)x; // the type written inside the parenthesis is the one that we ar
 System.out.println(y);
 ```
 
-<p>Type casting can be implicit, where a type is automatically converted to another (e.g., when dividing an integer by another integer, resulting in a floating-point number), or explicit, as shown above. An example of implicit type casting: </p>
+<p>Type casting can be implicit, where a type is automatically converted to another (e.g., when adding an integer to a floating-point number, the integer is converted to a floating-point number), or explicit, as shown above. An example of implicit type casting: </p>
 
 ```java
 int x = 5;

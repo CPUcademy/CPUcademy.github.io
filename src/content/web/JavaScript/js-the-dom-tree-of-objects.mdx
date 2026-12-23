@@ -12,7 +12,7 @@ import ArrayListExample from "../../../components/examples/ArrayListExample"
 <ul>
   <li><b>Element nodes</b> - representing HTML elements like ```<div>```, ```<p>```, etc.</li>
   <li><b>Text nodes</b> - representing the text inside HTML elements.</li>
-  <li><b>Attribute nodes</b> - representing the attributes of elements (e.g., ```class```, ```id```).</li>
+  <li><b>Attribute nodes</b> - representing the attributes of elements (e.g., ```class```, ```id```). They aren't children of elements in the tree - we access them through the element they belong to.</li>
 </ul>
                                 
 <h2>Structure of the DOM tree</h2>
@@ -61,7 +61,7 @@ document.body.appendChild(newParagraph) // adding the new element to the <body>
 
 <p>The ```querySelectorAll()``` method allows us to select all elements that match the specified selector, returning a static NodeList, like this: ```document.querySelectorAll(".class")```, ```document.querySelectorAll("p")```. The "normal" ```querySelector()``` method chooses the first element encountered if there are many.</p>
 
-<p>Note that the ```querySelectorAll()``` method returns a <b>static</b> NodeList, meaning that if the DOM changes after the selection, the NodeList will not reflect the new changes. On the other hand, methods like ```getElementsByClassName("class")``` return a <b>live</b> NodeList, which automatically updates when the DOM is changed.</p>
+<p>Note that the ```querySelectorAll()``` method returns a <b>static</b> NodeList, meaning that if the DOM changes after the selection, the NodeList will not reflect the new changes. On the other hand, methods like ```getElementsByClassName("class")``` return a <b>live</b> HTMLCollection, which automatically updates when the DOM is changed.</p>
 
 <h4>Text and image modification example</h4>
 

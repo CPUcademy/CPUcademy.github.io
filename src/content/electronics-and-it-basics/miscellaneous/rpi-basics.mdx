@@ -56,7 +56,7 @@ order: 2
 
 <img src="/data/courses/rpi-schema.png" alt="Img" className="img-fluid"/>
 
-<p style={{ marginTop: "20px" }}>To connect those sensors, we also need a breadboard (on the right). It has two special lines on both sides and normal ones in the middle. The plus lines are power lines, and the minus ones are called ground (GND). Every five holes in a row are electrically connected below. When we build circuits, we can use male-to-male, female-to-female, and male-to-female cables to connect devices with the Raspberry Pi on the breadboard. We can use one male-to-female cable to connect the power line to the 3.3V PWR GPIO on the Raspberry Pi. Then, every sensor connected to this line will have the power. We can use the power line from the other side of the board when we want to use a sensor that requires 5V of power (e.g., a proximity sensor). The Raspberry Pi has two GPIOs with 3.3V of power and two with 5V. Every sensor needs to be somehow connected to the ground (GND). We can connect the GND GPIO to the minus line and then connect all the devices to this line (just like with the power line).</p>
+<p style={{ marginTop: "20px" }}>To connect those sensors, we also need a breadboard (shown below). It has two special lines on both sides and normal ones in the middle. The plus lines are power lines, and the minus ones are called ground (GND). Every five holes in a row are electrically connected below. When we build circuits, we can use male-to-male, female-to-female, and male-to-female cables to connect devices with the Raspberry Pi on the breadboard. We can use one male-to-female cable to connect the power line to the 3.3V PWR GPIO on the Raspberry Pi. Then, every sensor connected to this line will have the power. We can use the power line from the other side of the board when we want to use a sensor that requires 5V of power (e.g., a proximity sensor). The Raspberry Pi has two GPIOs with 3.3V of power and two with 5V. Every sensor needs to be somehow connected to the ground (GND). We can connect the GND GPIO to the minus line and then connect all the devices to this line (just like with the power line).</p>
 
 <img src="/data/courses/breadboard.png" alt="Img" className="img-fluid" style={{ width: "80%" }}/>
 
@@ -66,7 +66,7 @@ order: 2
 
 <img src="/data/courses/resistors.png" alt="Img" className="img-fluid"/>
 
-<p style={{ marginTop: "20px" }}>A resistor is the same on both legs, so we can put it however we want. A push button has four legs, and we have to place them so they aren't connected on the breadboard. This means we can place them only in the middle (every leg will have its separate line of five holes). The legs don't have any special order and are all the same. We connect one leg directly to the power line, and the second indirectly to the ground (through a 10kΩ resistor) and a chosen pin (the same rule as with the LEDs). The third and fourth legs stay free. Everything is shown in the diagram below (the push button, when pressed, will light up the LED). Remember that if you don't have, e.g., a 1kΩ resistor, you can use a 1.2kΩ resistor, and it won't make any difference.</p>
+<p style={{ marginTop: "20px" }}>A resistor is the same on both legs, so we can put it however we want. A push button has four legs, and we have to place them so they aren't connected on the breadboard. This means we can place them only in the middle (every leg will have its separate line of five holes). The legs are connected in pairs inside the button (the two pairs get connected only when it is pressed), so we have to use two legs that aren't connected all the time, e.g., diagonally opposite ones. We connect one leg directly to the power line, and the second indirectly to the ground (through a 10kΩ resistor) and a chosen pin (the same rule as with the LEDs). The other two legs stay free. Everything is shown in the diagram below (the push button, when pressed, will light up the LED). Remember that if you don't have, e.g., a 1kΩ resistor, you can use a 1.2kΩ resistor, and it won't make any difference.</p>
 
 <img src="/data/courses/led-and-button-rpi.png" alt="Img" className="img-fluid"/>
 
@@ -252,7 +252,7 @@ order: 2
 <h4>Images</h4>
 <p className="noBottomMargin">```raspistill -o camera/img.jpg``` (o - output) - taking a picture</p>
 <p className="noBottomMargin">```raspistill``` arguments (we add them after the path):</p>
-<p className="noBottomMargin">```rot 180``` - rotating the image by 180 degrees (you could have the camera upside down).</p>
+<p className="noBottomMargin">```-rot 180``` - rotating the image by 180 degrees (you could have the camera upside down).</p>
 <p>```-w 1280 -h 720``` - setting a lower resolution to save memory.</p>
 
 <h4>Videos</h4>
@@ -385,8 +385,8 @@ button_pin = 26
 gpio.setmode(gpio.BCM)
 gpio.setup(button_pin, gpio.IN)
 
-# 0.0.0.0:8500 - 0.0.0.0 is the local IP address and 8500 is the port (you can use a different port number).
-# We can open this website in a browser of a device connected to the same network like this: [pi_public_IP_address]:[the_port_number].
+# 0.0.0.0:8500 - 0.0.0.0 means listening on all network interfaces of the Pi and 8500 is the port (you can use a different port number).
+# We can open this website in a browser of a device connected to the same network like this: [pi_local_IP_address]:[the_port_number].
 
 app = Flask(__name__) # initializing
 
@@ -441,13 +441,13 @@ app.run(host = "0.0.0.0") # running the server
 gpio.cleanup()                                        
 ```
 
-<p>We should always place the code in the ```try``` block and the ```gpio.cleanup()``` method in the main and the ```except``` block. This way, we will prevent not executing this method by killing the program.</p>
+<p>We should always place the code in the ```try``` block and the ```gpio.cleanup()``` method in the ```finally``` block. This way, this method will be executed even if the program is stopped (e.g., with CTRL + C) or an error occurs.</p>
 
 <h2 style={{ marginTop: "20px" }}><a id="project-deployment">Project deployment</a></h2>
 
 <p className="noBottomMargin">If you have a program that you would like to run automatically after turning on the Raspberry Pi, you have to follow these steps:</p>
 <ol>
     <li className="noBottomMargin">Type this command into the terminal: ```sudo crontab -e```.</li>
-    <li className="noBottomMargin">At the bottom of the file that has opened, write: ```@reboot sudo python3 /home/pi/Desktop/test.py```.</li>
+    <li className="noBottomMargin">At the bottom of the file that has opened, write: ```@reboot python3 /home/pi/Desktop/test.py```.</li>
     <li>If later on you want to stop the program, commend this line. Remember that if you run this program in the background and then use it from the code editor, some errors may occur.</li>
 </ol>

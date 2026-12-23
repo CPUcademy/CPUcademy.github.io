@@ -9,11 +9,11 @@ order: 12
 
 <h4>Creating a function</h4>
 
-<p>The ```INTO``` keyword captures a query's result value and assigns it to a variable, which can then be used in the function's ```RETURN``` statement.</p>
+<p>In MySQL 8, a function has to declare what it does with data (e.g., ```READS SQL DATA```, ```NO SQL```, or ```DETERMINISTIC``` - always returning the same result for the same arguments), otherwise creating it fails when binary logging is enabled (the default). The ```INTO``` keyword captures a query's result value and assigns it to a variable, which can then be used in the function's ```RETURN``` statement.</p>
 
 ```sql
 DELIMITER //
-CREATE FUNCTION sum_of_values () RETURNS INT -- VARCHAR and CHAR would have to include the number of allowed characters, e.g., VARCHAR(255)
+CREATE FUNCTION sum_of_values () RETURNS INT READS SQL DATA -- VARCHAR and CHAR would have to include the number of allowed characters, e.g., VARCHAR(255)
 BEGIN
     DECLARE sum1 INT;
     SELECT SUM(column_name) INTO sum1 FROM table_name;
@@ -26,7 +26,7 @@ SELECT sum_of_values();
 ```
 
 ```sql
-CREATE FUNCTION full_name(name CHAR(20), surname CHAR(20)) RETURNS CHAR(40) -- a function that takes arguments
+CREATE FUNCTION full_name(name CHAR(20), surname CHAR(20)) RETURNS CHAR(40) DETERMINISTIC -- a function that takes arguments
 RETURN CONCAT(name, ' ', surname); -- concatenating (joining) strings
 ```
 

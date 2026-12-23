@@ -21,7 +21,7 @@ ON t1.id = t2.id;
 ```
 
 <h4>Outer Join</h4>
-<p>A table join that includes all rows from both tables, even if there are no matching columns (non-matching columns are marked as ```NULL```).</p>
+<p>A table join that also includes rows without a match in the other table (non-matching columns are marked as ```NULL```). A ```LEFT JOIN``` keeps all rows from the left table. MySQL doesn't support ```FULL OUTER JOIN``` (all rows from both tables), but we can get it by combining a ```LEFT JOIN``` and a ```RIGHT JOIN``` with ```UNION```.</p>
 ```sql
 SELECT *
 FROM table1_name

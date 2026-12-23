@@ -213,3 +213,30 @@ export const languageCategoryTransformer: ShikiTransformer = {
     }))
   },
 }
+
+const lightColors: Record<string, string> = { '#E1E4E8': '#14181B', '#6A737D': '#5C6B70', '#9ECBFF': '#0E6B5C', '#DBEDFF': '#0E6B5C', '#F97583': '#B5194F', '#FDAEB7': '#B5194F', '#B392F0': '#B5194F', '#79B8FF': '#0B5CAD', '#85E89D': '#0B5CAD', '#FFAB70': '#9A4300' }
+const plainLanguages = new Set(['text', 'txt', 'plaintext'])
+const numberPattern = /(?<![\w.#$])\d+(?:\.\d+)?(?!\w)/g
+
+export const lightThemeTransformer: ShikiTransformer = {
+  name: 'light-theme-colors',
+  tokens(lines) {
+    const plain = plainLanguages.has(this.options.lang.toLowerCase())
+    return lines.map(line => line.flatMap(token => {
+      const original = token.color?.toUpperCase() ?? defaultCodeColor
+      const color = lightColors[original] ?? '#14181B'
+      if (original === '#6A737D') return [{ ...token, color, htmlStyle: { color, 'font-style': 'italic' } }]
+      if (original === '#B392F0') return [{ ...token, color, htmlStyle: { color, 'font-weight': '600' } }]
+      if (color !== '#14181B' || plain) return [{ ...token, color }]
+      const pieces: typeof line = []
+      let position = 0
+      for (const match of token.content.matchAll(numberPattern)) {
+        if (match.index > position) pieces.push({ ...token, content: token.content.slice(position, match.index), offset: token.offset + position, color })
+        pieces.push({ ...token, content: match[0], offset: token.offset + match.index, color: '#9A4300' })
+        position = match.index + match[0].length
+      }
+      if (position < token.content.length) pieces.push({ ...token, content: token.content.slice(position), offset: token.offset + position, color })
+      return pieces
+    }))
+  },
+}

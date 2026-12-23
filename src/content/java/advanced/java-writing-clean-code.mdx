@@ -38,7 +38,7 @@ order: 7
 
 <p>When working with floating-point numbers, avoid conditions like ```while (x != 1.0)``` because floating-point calculations can produce small rounding errors, so ```x``` may never be exactly 1.0 (e.g., it might be 1.0000000000000002). Instead, use a tolerance, such as ```while (x < 1.0)```, when the algorithm allows it, or compare the difference with a small epsilon.</p>
 
-<p>A wildcard import such as ```import java.util.*;``` is usually preferable to a long list of specific imports, because it states that the package is used as a whole and keeps the top of the file short.</p>
+<p>Prefer specific imports (e.g., ```import java.util.List;```) over wildcard imports such as ```import java.util.*;```. They show exactly which classes the file depends on and prevent name clashes (e.g., ```java.util.List``` and ```java.awt.List```). Most style guides, including Google's, forbid wildcard imports, and IDEs manage the import list automatically.</p>
 
 <p>Magic numbers are hardcoded values in a program that are used directly without explanation or context, making the code harder to understand and maintain. These numbers typically represent constants or values with specific meaning, but their purpose is unclear without additional context. To improve code readability and maintainability, such numbers should be replaced with named constants or variables that explain their meaning.</p>
 
@@ -470,13 +470,13 @@ public class Main {
         System.out.println(calculateCosine(1));
     }
 
-    public static Double calculateCosine(double x) {
+    public static double calculateCosine(double x) {
         try {
             double result = Math.cos(x);
             return result;
         } catch (Exception e) {
             System.out.println("An error occurred: " + e.getMessage());
-            return null;
+            return Double.NaN; // instead of returning null
         }
     }
 }
@@ -548,7 +548,7 @@ class TestMath {
 <h4>Common assertions</h4>
 
 <ul>
-    <li>```assertEquals(a, b)``` - checking if ```a == b```</li>
+    <li>```assertEquals(a, b)``` - checking if ```a``` and ```b``` are equal (using ```equals()``` for objects)</li>
     <li>```assertNotEquals(a, b)``` - checking if ```a != b```</li>
     <li>```assertTrue(x)``` - checking if ```x == true```</li>
     <li>```assertFalse(x)``` - checking if ```x == false```</li>
@@ -691,12 +691,11 @@ class TestExample {
  */
 public class Main {
    /**
+     * This is the main method.
+     *
      * @param args
      */
     public static void main(String[] args) {
-       /**
-         * This is the main method.
-         */
     }
     
    /**

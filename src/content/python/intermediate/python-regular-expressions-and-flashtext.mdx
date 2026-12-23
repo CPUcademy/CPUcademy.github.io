@@ -89,7 +89,7 @@ pattern = r"(\d{3})-(\d{2})-(\d{4})" # grouping digits
 text = "My SSN is 123-45-6789."
 if_matches = re.search(pattern, text)
 
-if match:  
+if if_matches:  
     print("Entire match:", if_matches.group()) # 123-45-6789
     print("Group 1:", if_matches.group(1)) # 123
     print("Group 2:", if_matches.group(2)) # 45
@@ -102,7 +102,7 @@ if match:
 <div className="table-container"><table>
     <tr>
         <td>```\d```</td>
-        <td>Matching any digit (equivalent to ```[0-9]```).</td>
+        <td>Matching any digit (equivalent to ```[0-9]``` with the ```re.ASCII``` flag - otherwise, it also matches digits from other alphabets).</td>
     </tr>
     <tr>
         <td>```\D```</td>

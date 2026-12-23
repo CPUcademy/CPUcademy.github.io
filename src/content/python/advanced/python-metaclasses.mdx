@@ -50,9 +50,9 @@ print(C()) # <__main__.C object at ...>
 
 ```python
 class Meta(type):
-    def __new__(self, class_name, bases, attributes):
+    def __new__(cls, class_name, bases, attributes):
         print(attributes)
-        return type(class_name, bases, attributes)
+        return super().__new__(cls, class_name, bases, attributes)
 
 class C(metaclass = Meta):
     x = 5
@@ -65,11 +65,11 @@ c = C() # even without an instance, the attributes would still be printed out be
 print(c.x) # 5
 ```
 
-<p>Below, we can see an example of how we can modify the class structure from the metaclass. We swap the ```x``` and ```y``` attributes, and even though the ```x``` is defined as 5 in the class, when we print it, the result will be 8. We could also, e.g., change all attributes to uppercase (except dunder methods like ```__qualname__()``` which represents the class name). This is just an example useless in real-world applications, but it effectively shows how metaclasses work.</p>
+<p>Below, we can see an example of how we can modify the class structure from the metaclass. We swap the ```x``` and ```y``` attributes, and even though the ```x``` is defined as 5 in the class, when we print it, the result will be 8. We could also, e.g., change all attributes to uppercase (except dunder attributes like ```__qualname__```, which represents the class name). This is just an example useless in real-world applications, but it effectively shows how metaclasses work.</p>
 
 ```python
 class Meta(type):
-    def __new__(self, class_name, bases, attributes):
+    def __new__(cls, class_name, bases, attributes):
         print(attributes)
         attrs = {}
         for name, value in attributes.items():
@@ -81,7 +81,7 @@ class Meta(type):
                 attrs[name] = value
 
         print(attrs)
-        return type(class_name, bases, attrs)
+        return super().__new__(cls, class_name, bases, attrs)
 
 class C(metaclass = Meta):
     x = 5
@@ -100,12 +100,12 @@ print(c.x) # 8
 
 ```python
 class Meta(type):
-    def __new__(self, class_name, bases, attributes):
+    def __new__(cls, class_name, bases, attributes):
         def getX(self):
             return getattr(self, f"_{class_name}__x") # accessing the private attribute
 
         attributes["getX"] = getX
-        return type(class_name, bases, attributes)
+        return super().__new__(cls, class_name, bases, attributes)
 
 class C(metaclass = Meta):
     def __init__(self):

@@ -203,7 +203,7 @@ if can_edit(page, user):
 
 <h4>Static and instance methods</h4>
 
-<p>Prefer instance methods over static ones. If you are not sure whether a method should be static, do not make it static, because a static method cannot work polymorphically. ```max_of(a, b)``` marked with ```@staticmethod``` is a good candidate for a static method, because all the data it works on comes from its arguments, and it does not work on one particular object.</p>
+<p>Prefer instance methods over static ones. If you are not sure whether a method should be static, do not make it static, because a static method can't use the object's data (and changing it into an instance method later requires changing every call). ```max_of(a, b)``` marked with ```@staticmethod``` is a good candidate for a static method, because all the data it works on comes from its arguments, and it does not work on one particular object.</p>
 
 <h2><a id="classes-and-abstraction">Classes and abstraction</a></h2>
 
@@ -591,8 +591,8 @@ if __name__ == "__main__":
 <ul>
     <li>```assertEqual(a, b)``` - checking if ```a == b```</li>
     <li>```assertNotEqual(a, b)``` - checking if ```a != b```</li>
-    <li>```assertTrue(x)``` - checking if ```x is True```</li>
-    <li>```assertFalse(x)``` - checking if ```x is False```</li>
+    <li>```assertTrue(x)``` - checking if ```bool(x) is True```</li>
+    <li>```assertFalse(x)``` - checking if ```bool(x) is False```</li>
     <li>```assertGreater(a, b)``` - checking if ```a > b```</li>
     <li>```assertLess(a, b)``` - checking if ```a < b```</li>
     <li>```assertIsNone(x)``` - checking if ```x is None```</li>

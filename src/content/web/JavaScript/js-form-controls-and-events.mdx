@@ -8,7 +8,7 @@ import FormControlsExample from "../../../components/examples/FormControlsExampl
 
 <h2>Dynamically adding paragraphs from input</h2>
 
-<p>An HTML ```onclick``` attribute is an event. It determines what function executes when a button is clicked. Of course, there are many event types, but the most used (besides ```onclick```) is ```onchange```, which defines what happens when, e.g., the ```<input type="text">``` control's value gets changed (no need for a confirm button). When using form controls with JavaScript, they do not need to be enclosed within the ```<form>``` tag.</p>
+<p>An HTML ```onclick``` attribute is an event. It determines what function executes when a button is clicked. Of course, there are many event types, but the most used (besides ```onclick```) is ```onchange```, which defines what happens when, e.g., the ```<input type="text">``` control's value gets changed and confirmed (by pressing Enter or leaving the field). If we want to react to every keystroke, we use ```oninput```. When using form controls with JavaScript, they do not need to be enclosed within the ```<form>``` tag.</p>
 
 ```javascript
 <input type="text" id="textInput" style="float: left; margin-right: 10px;">
@@ -43,7 +43,7 @@ import FormControlsExample from "../../../components/examples/FormControlsExampl
 
     <p>Font color</p>
 
-    <select name="font" id="font" onclick="font(this.value)">
+    <select name="font" id="font" onchange="font(this.value)">
         <option value="black">Black</option>
         <option value="red">Red</option>
         <option value="yellow">Yellow</option>

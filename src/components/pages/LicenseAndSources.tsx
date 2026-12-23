@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import sources from '../../content/websiteData/sources.json'
+import './LicenseAndSources.css'
 
 type Source = { prefix?: string, label: string, url: string }
 const sourcesTyped = sources as Source[]
@@ -11,26 +12,27 @@ function LicenseAndSources() {
 
   return (
     <>
-      <div className="col-lg-6 mb-4">
-        <div className="card shadow mb-4">
-          <div className="card-header py-3"><h5 className="m-0 font-weight-bold">Terms & Conditions</h5></div>
-          <div className="card-body"><p>By using this website, you agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the website's educational content. It shall be used only for educational purposes. Copying for profitable or commercial use is strictly forbidden. The website code itself is on the Apache License 2.0.</p></div>
-        </div>
-      </div>
-      <div className="col-lg-6 mb-4">
-        <div className="card shadow mb-4">
-          <div className="card-header py-3"><h5 className="m-0 font-weight-bold">Sources</h5></div>
-          <div className="card-body">
-            <p className="noBottomMargin">Some quotes, images, and icons come from different websites:</p>
+      <section className="cp-hero cp-intro cp-slim cp-pad">
+        <h1 className="cp-h1">License &amp; Sources</h1>
+      </section>
+      <section className="cp-pad cp-notes">
+        <section className="cp-note">
+          <h2>Terms &amp; Conditions</h2>
+          <p>By using this website, you agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the website's educational content. It shall be used only for educational purposes. Copying for profitable or commercial use is strictly forbidden. The website code itself is on the Apache License 2.0.</p>
+        </section>
+        <section className="cp-note">
+          <h2>Sources</h2>
+          <p>Some quotes, images, and icons come from different websites:</p>
+          <ul>
             {sourcesTyped.map((source) => (
-              <p className="noBottomMargin" key={source.url + source.label + (source.prefix ?? '')}>
+              <li key={source.url + source.label + (source.prefix ?? '')}>
                 {source.prefix && `${source.prefix} `}
-                <a href={source.url} target="_blank" rel="noreferrer" className="link">{source.label}</a>
-              </p>
+                <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+              </li>
             ))}
-          </div>
-        </div>
-      </div>
+          </ul>
+        </section>
+      </section>
     </>
   )
 }

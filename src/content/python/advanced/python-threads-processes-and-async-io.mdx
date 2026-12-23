@@ -44,7 +44,7 @@ order: 2
         <td>Shared Data</td>
         <td>Shared memory</td>
         <td>Inter-process communication</td>
-        <td>Not shared (message-passing)</td>
+        <td>Shared memory (one thread)</td>
     </tr>
 </table></div>
 
@@ -139,7 +139,7 @@ with ThreadPoolExecutor(max_workers = 3) as executor: # creating a thread pool w
 
 <h2><a id="processes">Processes, GIL (Global Interpreter Lock)</a></h2>
 
-<p>The Global Interpreter Lock (GIL) is a mechanism used in CPython (the most widely used Python interpreter) to ensure that only one thread executes Python bytecode simultaneously in a single process. When using threads, it limits the parallelism of CPU-bound tasks but <b>does not affect I/O-bound tasks</b> like network or file operations. If our program is CPU-bound and we want to take full advantage of multiple CPU cores, we can bypass the GIL by using the ```multiprocessing``` module, which spawns separate processes, each with its own Python interpreter and GIL. Use this module specifically for CPU-bound tasks to utilize multiple cores. Creating too many processes can lead to inefficiency.</p>
+<p>The Global Interpreter Lock (GIL) is a mechanism used in CPython (the most widely used Python interpreter) to ensure that only one thread executes Python bytecode simultaneously in a single process. When using threads, it limits the parallelism of CPU-bound tasks but <b>does not affect I/O-bound tasks</b> like network or file operations. If our program is CPU-bound and we want to take full advantage of multiple CPU cores, we can bypass the GIL by using the ```multiprocessing``` module, which spawns separate processes, each with its own Python interpreter and GIL. Use this module specifically for CPU-bound tasks to utilize multiple cores. Creating too many processes can lead to inefficiency. Since Python 3.13, there is also an optional free-threaded build of CPython without the GIL.</p>
 
 ```python
 import multiprocessing
@@ -268,9 +268,9 @@ asyncio.run(main())
 
 <h5>Lock</h5>
 
-<p>Async IO locks have the same purpose as thread locks. In the example below, five coroutines increment a shared resource 1,000 times each. The lock ensures synchronized access to avoid data corruption. The execution might take longer due to sequential access, but the shared data remains consistent.</p>
+<p>Async IO locks have the same purpose as thread locks. In the example below, five coroutines increment a shared resource five times each. The lock ensures synchronized access to avoid data corruption. The execution might take longer due to sequential access, but the shared data remains consistent.</p>
 
-<p>We use locks also for "normal" coroutines (not only tasks), even though they do not run concurrently. This is because a paused coroutine might be in the process of accessing or modifying a shared resource, and if another coroutine accesses that resource during that period, the data could become corrupted. This is also considered <b>concurrent access</b>.</p>
+<p>We use locks for coroutines even though they run in one thread, because they are interleaved at every ```await``` (```gather()``` runs them concurrently as tasks). A paused coroutine might be in the process of accessing or modifying a shared resource, and if another coroutine accesses that resource during that period, the data could become corrupted. This is also considered <b>concurrent access</b>.</p>
 
 ```python
 import asyncio
@@ -280,7 +280,7 @@ lock = asyncio.Lock()
 
 async def increment():
     global shared_resource
-    for i in range(1000):
+    for i in range(5):
         async with lock:
             print("Before modification:", shared_resource)
             shared_resource += 1
@@ -297,7 +297,7 @@ asyncio.run(main())
 
 <h5>Semaphore</h5>
 
-<p>Unlike a lock, a semaphore allows a specified number of coroutines or tasks to access a resource at the same time. It ensures mutual exclusion based on the defined limit. The example below demonstrates controlled access to the resource. When setting the semaphore limit to 2, exactly two threads can access the resource simultaneously. Threads can also use semaphores.</p>
+<p>Unlike a lock, a semaphore allows a specified number of coroutines or tasks to access a resource at the same time. It ensures mutual exclusion based on the defined limit. The example below demonstrates controlled access to the resource. When setting the semaphore limit to 2, at most two coroutines can access the resource simultaneously. Threads can also use semaphores.</p>
 
 ```python
 import asyncio

@@ -30,7 +30,7 @@ order: 11
     </tr>
     <tr>
       <td>Static methods</td>
-      <td>The same rule as with static variables applies to methods. We can call static methods using the class directly without creating its instance (like class methods). They have no access to the class's objects, which makes them essentially ordinary functions within the class. Static methods differ from outside functions because we can override them later in a child class.</td>
+      <td>The same rule as with static variables applies to methods. We can call static methods using the class directly without creating its instance (like class methods). They have no access to the class's objects, which makes them essentially ordinary functions within the class. Unlike instance methods, static methods can't be overridden in a child class (they can only be hidden by a method with the same signature).</td>
     </tr>
     <tr>
       <td>Abstract methods</td>
@@ -42,7 +42,7 @@ order: 11
     </tr>
     <tr>
       <td>Overloading operators</td>
-      <td>Overloading an operator means overriding its functionalities so it can work with, e.g., our class's objects. In Java, we cannot overload operators directly as we do in languages like C++ (e.g., ```==```, ```<<```). Here, we override methods corresponding to the operators (e.g., ```equals```()``` equals ```==```). The ```toString()``` method defines how a class object will be displayed when printed or converted to a string (using ```toString()```).</td>
+      <td>Overloading an operator means overriding its functionalities so it can work with, e.g., our class's objects. In Java, we cannot overload operators directly as we do in languages like C++ (e.g., ```==```, ```<<```). Here, we override methods instead (e.g., ```equals()``` defines value equality, while ```==``` always compares references). The ```toString()``` method defines how a class object will be displayed when printed or converted to a string.</td>
     </tr>
     <tr>
         <td>Downcasting</td>
@@ -58,7 +58,7 @@ order: 11
     </tr>
     <tr>
       <td>Nested classes</td>
-      <td>We can put classes in each other. This solution is used for logically grouping related classes, enhancing encapsulation by restricting visibility to the outer class, and improving code organization. Inner classes have access to the outer class's objects.</td>
+      <td>We can put classes in each other. This solution is used for logically grouping related classes, enhancing encapsulation (a ```private``` nested class is visible only in the outer class), and improving code organization. Inner classes have access to the outer class's objects.</td>
     </tr>
     <tr>
       <td>Anonymous classes</td>

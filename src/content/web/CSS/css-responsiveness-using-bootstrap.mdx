@@ -13,7 +13,7 @@ import Dropdown from 'react-bootstrap/Dropdown'
 
 <h4>By download</h4>
 
-<p>Download <a href="https://drive.google.com/file/d/12NFrTEu5-autmW31eaNPI1-azBReVHCK/view?usp=sharing" target="_blank" className="link">these files</a> and add them to your website's folder.</p>
+<p>Download the compiled CSS and JS files from <a href="https://getbootstrap.com/docs/5.3/getting-started/download/" target="_blank" className="link">the official website</a> extract them, rename the extracted folder to ```bootstrap```, and add it to your website's folder.</p>
 
 <h6>The ```<head>``` section</h6>
 
@@ -24,7 +24,6 @@ import Dropdown from 'react-bootstrap/Dropdown'
 <h6>Bottom of the body section</h6>
 
 ```html
-<script src="jquery/jquery.min.js"></script>
 <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 ```
 
@@ -33,14 +32,13 @@ import Dropdown from 'react-bootstrap/Dropdown'
 <h6>The ```<head>``` section</h6>
 
 ```html
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 ```
 
 <h6>Bottom of the body section</h6>
 
 ```html
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
 <h2>Responsive grid system</h2>
@@ -52,16 +50,17 @@ import Dropdown from 'react-bootstrap/Dropdown'
 <p>Breakpoints are custom classes that define how many columns a container takes in a given screen size (```col-[breakpoint]-[number]```). The numbers can be from 1 to 12 (unit: columns).</p>
 
 <ul>
-    <li>```col-xs-*``` - For extra small screens (phones, less than 576px)</li>
+    <li>```col-*``` - For extra small screens (phones, less than 576px)</li>
     <li>```col-sm-*``` - For small screens (tablets, 576px and up)</li>
     <li>```col-md-*``` - For medium screens (desktops, 768px and up)</li>
     <li>```col-lg-*``` - For large screens (large desktops, 992px and up)</li>
     <li>```col-xl-*``` - For extra large screens (large desktops, 1200px and up)</li>
+    <li>```col-xxl-*``` - For extra extra large screens (larger desktops, 1400px and up)</li>
 </ul>
 
 <p>Rows are fundamental components of the grid system, used to create <b>horizontal</b> groups of columns. A row is created with the ```.row``` class and serves as a wrapper for column elements (```.col-*```). Columns within a row are aligned based on the defined breakpoints and their respective widths. Rows use negative margins to counterbalance the padding of the container, ensuring the layout stays aligned.</p>
 
-<p>In the extra small size, the columns stack on each other, taking the whole screen by default (```col-xs-12```). Because Bootstrap 4 and later versions no longer include the ```xs``` breakpoint, we can just use ```col-12``` instead.</p>
+<p>In the extra small size, the columns stack on each other, taking the whole screen by default (```col-12```). The extra small breakpoint doesn't have its own infix (there is no ```xs``` in the class name).</p>
 
 ```css
 <div class="container">
@@ -85,9 +84,9 @@ import Dropdown from 'react-bootstrap/Dropdown'
 ```css
 <div class="container">
     <div class="row">
-        <div class="col-xs-12 col-sm-6 col-md-4">Column 1</div>
-        <div class="col-xs-12 col-sm-6 col-md-4">Column 2</div>
-        <div class="col-xs-12 col-sm-12 col-md-4">Column 3</div>
+        <div class="col-12 col-sm-6 col-md-4">Column 1</div>
+        <div class="col-12 col-sm-6 col-md-4">Column 2</div>
+        <div class="col-12 col-sm-12 col-md-4">Column 3</div>
     </div>
 </div>
 ```
@@ -111,15 +110,15 @@ import Dropdown from 'react-bootstrap/Dropdown'
     </tr>
     <tr>
         <td>```text-center```</td>
-        <td>Centering the text horizontally within its container (also: ```left```, ```right```, ```justify```).</td>
+        <td>Centering the text horizontally within its container (also: ```start``` and ```end```).</td>
     </tr>
     <tr>
         <td>```text-uppercase```</td>
         <td>Transforming the text to uppercase (also: ```lowercase```, ```capitalize```).</td>
     </tr>
     <tr>
-        <td>```text-muted```</td>
-        <td>Applying a muted (lighter) color to text, often used for less important information.</td>
+        <td>```text-body-secondary```</td>
+        <td>Applying a muted (lighter) color to text, often used for less important information (formerly ```text-muted```).</td>
     </tr>
     <tr>
         <td>```p-[size]```</td>
@@ -135,13 +134,13 @@ import Dropdown from 'react-bootstrap/Dropdown'
     </tr>
     <tr>
         <td>```img-fluid```</td>
-        <td>Ensuring an image is responsive, scaling it to fit within its container while maintaining its aspect ratio (```width: 100%;``` and ```height: auto;```).</td>
+        <td>Ensuring an image is responsive, scaling it to fit within its container while maintaining its aspect ratio (```max-width: 100%;``` and ```height: auto;```).</td>
     </tr>
 </table></div>
 
 <h2>Components</h2>
 
-<p>Bootstrap includes a variety of pre-styled components. It would be pointless to list them all here because Bootstrap has a very <a href="https://getbootstrap.com/docs/4.1/getting-started/introduction/" target="_blank" className="link">developed documentation</a>, so I will name only a few:</p>
+<p>Bootstrap includes a variety of pre-styled components. It would be pointless to list them all here because Bootstrap has a very <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" className="link">developed documentation</a>, so I will name only a few:</p>
 
 <h4>Button</h4>
 
@@ -161,14 +160,14 @@ import Dropdown from 'react-bootstrap/Dropdown'
 
 ```css
 <div class="dropdown">
-    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
         Dropdown button
     </button>
-    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-        <a class="dropdown-item" href="#">Action</a>
-        <a class="dropdown-item" href="#">Another action</a>
-        <a class="dropdown-item" href="#">Something else here</a>
-    </div>
+    <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+    </ul>
 </div>
 ```
 

@@ -6,6 +6,8 @@ order: 9
 <h2>Comparisons</h2>
 
 ```java
+import java.util.Objects;
+
 public class Main {
     public static void main(String[] args) {
         int a = 50;
@@ -19,7 +21,7 @@ public class Main {
         System.out.println(t.x + " " + t2.x); // 20 20
 
         String y = "John";
-        String z = y; // the same as "String z = new String(y)", so the value of y won't change
+        String z = y; // z refers to the same object as y, but assigning a new string to z won't change y (strings are immutable)
         z = "George";
         System.out.println(y + " " + z); // John George
 

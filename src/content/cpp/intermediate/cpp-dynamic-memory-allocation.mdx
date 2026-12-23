@@ -3,12 +3,12 @@ title: "Dynamic memory allocation"
 order: 3
 ---
 
-<p>In the previous lessons, when we declared an array, we did it statically (e.g., ```int a[10];```). We must have known the size of this array at the beginning because if we determined its size with a variable received from an input (```int a[n];```), we could have overriden something in the memory. It is because, when we do it statically, it is checked during compilation if a certain address is free, and when using data from an input, the program is already compiled. We can reserve memory dynamically using this method (we will be sure nothing gets overriden):</p>
+<p>In the previous lessons, when we declared an array, we did it statically (e.g., ```int a[10];```). We must have known the size of this array at the beginning because if we determined its size with a variable received from an input (```int a[n];```), it wouldn't be standard C++ (the size of a static array has to be a compile-time constant; some compilers allow it as an extension, but the array is then placed on the small stack). We can reserve memory dynamically using this method:</p>
 
 ```cpp
 int a = 10;
 { // everything between those braces is local (it isn't accessible outside of them)
-    int *pointer = new int; // if there isn't enough memory, the returned address will be NULL
+    int *pointer = new int; // if there isn't enough memory, the std::bad_alloc exception is thrown
     *pointer = 20;
     cout << *pointer << endl;
 
@@ -23,7 +23,7 @@ int a = 10;
 }
 ```
 
-<p>If we use the ```delete``` operator on ```pointer```, ```p``` will have the same address as previously ```pointer``` because it has been released. Because of this, after releasing memory, we have to immediately assign another value to it. This value can be ```NULL```, which means an absence of a value. We don't have to do this if ```delete``` is the last statement in braces (everything will disappear anyway). We do all this to prevent errors.</p>
+<p>If we use the ```delete``` operator on ```pointer```, ```p``` may get the same address as previously ```pointer``` because it has been released. Because of this, after releasing memory, we have to immediately assign another value to it. This value can be ```NULL```, which means an absence of a value. We don't have to do this if ```delete``` is the last statement in braces (everything will disappear anyway). We do all this to prevent errors.</p>
 
 <p>When displaying the values of pointers, we don't always know if it won't be ```NULL```, so it's safer to write: ```if (pointer != NULL) cout << *pointer << endl;```.</p>
 
@@ -68,7 +68,7 @@ pointer = NULL;
 <p>Every character in a string is a ```char```, which means a string is an array of chars, and because of this, strings can be indexed, e.g., ```text[2]```. We can create an array of chars like this: ```char a[] = "abcdefg";```. The ```\0``` symbol means the end of a string. We can edit strings just like we edit arrays: ```a[2] = 'z';```.</p>
 
 ```cpp
-string text = "abcdefg"; // a b c d e f h \0
+string text = "abcdefg"; // a b c d e f g \0
 string text2 = "abcd\0efg"; // a b c d
 ```
 

@@ -5,7 +5,7 @@ order: 14
 
 <h2>The ```as``` keyword</h2>
 
-<p>The ```as``` keyword allows for easier handling of imported modules by giving aliases, e.g., ```import random as rand```. In this example, ```rand``` is an alias for ```random```, and we can reference all methods from the ```random``` module using this word. ```as``` is also necessary when using the ```with``` keyword.</p>
+<p>The ```as``` keyword allows for easier handling of imported modules by giving aliases, e.g., ```import random as rand```. In this example, ```rand``` is an alias for ```random```, and we can reference all methods from the ```random``` module using this word. ```as``` is also used with the ```with``` keyword to name the object it returns.</p>
 
 <h2>The ```with``` keyword</h2>
 
@@ -19,9 +19,9 @@ with open("file.txt", "w") as file:
 <p>This keyword is also useful in unit testing, which I will explain in a separate lesson.</p>
 
 ```python
-with open("file.txt", "w") as file:
+with open("file.txt", "r") as file:
     next(file) # moving the file "pointer" to the next line, skipping the first line
-    file.write("text")
+    print(file.read())
 ```    
 
 <h2>F strings</h2>

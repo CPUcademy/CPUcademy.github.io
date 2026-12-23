@@ -77,16 +77,16 @@ class Coordinates {
             this -> y = y;
         }
 
-        T get(); // declaration of the get() method
+        void get(); // declaration of the get() method
 };
 
 template<typename T> // definition of the get() method
-T Coordinates<T>::get() {
+void Coordinates<T>::get() {
     cout << x << " " << y << endl;
 }
 
 template<>
-double Coordinates<double>::get() { // specialized get() method for the "double" type
+void Coordinates<double>::get() { // specialized get() method for the "double" type
     cout << "Special: " << x << " " << y << endl;
 }
 

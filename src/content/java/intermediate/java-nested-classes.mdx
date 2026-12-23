@@ -3,7 +3,7 @@ title: "Nested classes"
 order: 10
 ---
 
-<p>We can put classes in each other. This solution is used for logically grouping related classes, enhancing encapsulation by restricting visibility (as the inner class is only accessible within the outer class), and improving code organization. Inner classes have access to the outer class's objects. The example below perfectly represents all three applications of nested classes.</p>
+<p>We can put classes in each other. This solution is used for logically grouping related classes, enhancing encapsulation by restricting visibility (a nested class declared as ```private``` is only accessible within the outer class), and improving code organization. Inner classes have access to the outer class's objects. The example below perfectly represents all three applications of nested classes.</p>
             
 ```java
 public class Main {
@@ -50,7 +50,7 @@ void startAction(double interestRate) {
 
 <h2>Static nested classes</h2>
 
-<p>We can create a new instance of a static inner class without needing to have an instance of the class that it is in. We can create static objects in a static inner class but not in a non-static inner class because Java is not sure if it will exist (an inner static class will exist even without an instance of the class it is in, so the objects within it, too).</p>
+<p>We can create a new instance of a static inner class without needing to have an instance of the class that it is in. Before Java 16, we could create static objects only in a static nested class, not in a non-static inner class (since Java 16, it is allowed in both).</p>
 
 ```java
 public class Main {

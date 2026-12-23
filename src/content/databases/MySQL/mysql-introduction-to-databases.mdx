@@ -10,7 +10,7 @@ order: 1
 <p>The advantages of computer databases are quick information search, easy calculations, the ability to store large amounts of data in a small space, and fast data organization. DBMS (DataBase Management System) is a program that manages data in a database and enables its processing, e.g., MS Access or Libre Office BASE. RDBMS stands for Relational DataBase Management System (MS Access is a RDBMS). The database system consists of the database itself and the DBMS. We should design the database so that the user for whom the database is intended does not have to know anything about databases and can still operate it without any problems. To achieve this, the database must have a solid design that determines the user's needs for collecting, storing, and processing data and defining the activities that make up the operations of the database.</p>
 
 <h4>Database models</h4>
-<p>A database model is an abstract description of how data is represented and used. It consists of structure, constraints, and operations. There are four models:</p>
+<p>A database model is an abstract description of how data is represented and used. It consists of structure, constraints, and operations. The four classic models are:</p>
 
 <p className="noBottomMargin">1. Hierarchical model - data has the structure of an inverted tree. Every item, except the main one, is connected to a parent object. A child object can only be created once the parent object exists, and deleting a parent object results in removing all its associated child objects.</p>
 
@@ -20,15 +20,15 @@ order: 1
 
 <img src="/data/courses/network.png" alt="Img" className="img-fluid"/>
 
-<p style={{ marginTop: 10 }}>3. Object-oriented model - it combines the features of computer programs created in object-oriented programming languages with the features of database applications. Data is made available in the form of objects, and their state and behavior are described using tools available in object-oriented programming (properties, methods, object classes). Objects are used to store data and are handled using the same methods. The properties are instances of the same class.</p>
+<p style={{ marginTop: 10 }}>3. Object-oriented model - it combines the features of computer programs created in object-oriented programming languages with the features of database applications. Data is made available in the form of objects, and their state and behavior are described using tools available in object-oriented programming (properties, methods, object classes). Objects are used to store data and are handled using the same methods. Objects with the same properties are instances of the same class.</p>
 
-<p className="noBottomMargin">4. Relational model - it is based on a mathematical model of data organization and the concept of relationships. Data is represented in the form of tables (entities). Tables consist of records (rows) with the same structure. Tables create connections between themselves. These connections are called relationships. Due to its functionality, the relational model is most often used in database design. The creator of the theory of this model is Edgar Frank Codd (1970).</p>
+<p className="noBottomMargin">4. Relational model - it is based on a mathematical model of data organization and the concept of relations (tables). Data is represented in the form of tables (entities). Tables consist of records (rows) with the same structure. Tables create connections between themselves. These connections are called relationships. Due to its functionality, the relational model is most often used in database design. The creator of the theory of this model is Edgar Frank Codd (1970).</p>
 
 <img src="/data/courses/relational.png" alt="Img" className="img-fluid"/>
 
 <h4 style={{ marginTop: 20 }}>Relational database model according to E. F. Codd</h4>
 
-<p>The fundamental database object (table) is a representation of relationships in terms of mathematical concepts, but one relationship can be mapped using many different tables. In this theory, table concepts (column and row) are replaced by attribute and tuple. In the relational model, it is assumed that the order of columns and rows in tables is irrelevant and that rows containing the same data are identical. At the intersection of the row and the column, there is a field that contains the smallest, indivisible value, i.e., the part of information that cannot be further divided for reasons of logical consistency. A set of attributes is called a relation schema, e.g., the Merchandise relation schema will be &#123; merch_id, name, price, quantity &#125;. Each attribute is assigned to a domain (a set of allowable attribute values). The domain of the relationship is the sum of the domains of all attributes.</p>
+<p>The fundamental database object (table) is a representation of a relation in terms of mathematical concepts, but one relation can be mapped using many different tables. In this theory, table concepts (column and row) are replaced by attribute and tuple. In the relational model, it is assumed that the order of columns and rows in tables is irrelevant and that rows containing the same data are identical. At the intersection of the row and the column, there is a field that contains the smallest, indivisible value, i.e., the part of information that cannot be further divided for reasons of logical consistency. A set of attributes is called a relation schema, e.g., the Merchandise relation schema will be &#123; merch_id, name, price, quantity &#125;. Each attribute is assigned to a domain (a set of allowable attribute values). A relation is a subset of the Cartesian product of the domains of all its attributes.</p>
 
 <h4>Key</h4>
 
@@ -74,7 +74,7 @@ order: 1
 
 <ul>
     <li>Selection operation - it selects tuples (from a relation) that satisfy the provided predicate.</li>
-    <li>Projection operation - it projects those column(s) that satisfy any given predicate.</li>
+    <li>Projection operation - it selects only the given column(s) from a table.</li>
     <li>Union operation - it performs binary union between two tables.</li>
 </ul>
 
@@ -131,7 +131,6 @@ order: 1
     <li>Each column must have a unique name within the table.</li>
     <li>All values in a column must be of the same type.</li>
     <li>There cannot be two identical rows in the table.</li>
-    <li>A table cannot exist without rows.</li>
     <li>The data stored in the table is based on simple types.</li>
     <li>The order of rows and columns does not matter.</li>
 </ul>

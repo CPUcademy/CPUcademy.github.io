@@ -15,14 +15,14 @@ order: 2
 
 <h2>Variables</h2>
 
-<p className="noBottomMargin">A variable is a "drawer" for data in the RAM. We can store every sort of data in them. We have five basic variable types:</p>
-<p className="noBottomMargin">```number``` - integers and decimals (```int``` and ```float```)</p>
+<p className="noBottomMargin">A variable is a "drawer" for data in the RAM. We can store every sort of data in them. We have five basic variable types (the other two primitive types are ```bigint```, described below, and ```symbol```, used for unique object keys):</p>
+<p className="noBottomMargin">```number``` - integers and decimals (all stored as 64-bit floating-point numbers)</p>
 <p className="noBottomMargin">```string``` - texts (a number can also be a part of it, e.g., "abc123")</p>
-<p className="noBottomMargin">```bool``` (boolean) - ```true``` and ```false``` values</p>
+<p className="noBottomMargin">```boolean``` - ```true``` and ```false``` values</p>
 <p className="noBottomMargin">```null``` - a value used to indicate the absence of a value</p>
 <p>```undefined``` - the default value of uninitialized variables</p>     
 
-<p>In JavaScript (unlike in, e.g., C++), we do not have to define the type when creating a variable. It is assigned automatically based on the value. Here, integers and floating-point numbers are all handled by the "number" type, however keep in mind that ```int``` and ```float``` operate "below." There is also a type called ```BigInt```, and it is used for really long integers. We indicate its usage by adding an ```n``` at the end of the number, e.g., ```1234567890123456789012345678901234567890n```.</p>
+<p>In JavaScript (unlike in, e.g., C++), we do not have to define the type when creating a variable. It is assigned automatically based on the value. Here, integers and floating-point numbers are all handled by the "number" type (there are no separate ```int``` and ```float``` types). There is also a type called ```BigInt```, and it is used for really long integers. We indicate its usage by adding an ```n``` at the end of the number, e.g., ```1234567890123456789012345678901234567890n```.</p>
 
 <p>We can check the variable's type using the ```typeof x``` method.</p>
 
@@ -30,7 +30,7 @@ order: 2
 
 <p>Be cautious because, e.g., variables ```x``` and ```X``` are not the same!</p>
 
-<p>```let number = 4``` will initialize an ```int``` variable called "number" and immediately assign it the value 4. ```number = 5``` will change the value of this variable to 5. Instead of ```let```, we can use ```var```. A variable initialized with the former is a local variable and with the latter - a global variable (I will talk about it in the upcoming lessons).</p>
+<p>```let number = 4``` will initialize a variable called "number" and immediately assign it the value 4. ```number = 5``` will change the value of this variable to 5. Instead of ```let```, we can use ```var```. A variable initialized with the former is visible only inside the block (e.g., a loop) it was created in, and with the latter - inside the whole function (or globally if created outside functions) (I will talk about it in the upcoming lessons).</p>
 
 <p>If we don't immediately have any value to assign to the variable, we can simply declare it, e.g., ```let number2```. We say that we declare a variable if it is empty at the beginning, and we initialize it when we give it a value. We can assign a value to the declared variable the same way as if we were changing the value of a variable that has already been initialized (```number2 = 6```).</p>
 
@@ -44,7 +44,7 @@ order: 2
 
 <p>Variables in JavaScript can change their type during the program runtime (they are dynamically typed).</p>
 
-<p>A “falsy” number is a number that evaluates to ```false``` when converted to a boolean (only 0), while all other numbers are “truthy” and evaluate to ```true```.</p>
+<p>A “falsy” number is a number that evaluates to ```false``` when converted to a boolean (0, -0, and ```NaN```), while all other numbers are “truthy” and evaluate to ```true```.</p>
 
 <p>```\n``` symbolizes the enter key and can be used inside of strings.</p>
 
@@ -77,7 +77,7 @@ let value2 = prompt("What is your name?")
 
 <h2>Type casting</h2>
 
-<p>Type casting, also known as type conversion, is the process of converting one data type to another (e.g., ```float``` to ```int```).</p>
+<p>Type casting, also known as type conversion, is the process of converting one data type to another (e.g., ```string``` to ```number```).</p>
 
 ```javascript
 let x = 5.5
@@ -85,5 +85,5 @@ let y = parseInt(x) // there is also parseFloat(), etc.
 console.log(y)
 ```
 
-<p>Type casting can be implicit, where a type is automatically converted to another (e.g., when dividing an integer by another integer, resulting in a floating-point number), or explicit, as shown above.</p>
+<p>Type casting can be implicit, where a type is automatically converted to another (e.g., ```"5" * 2``` converts the string to a number and gives 10), or explicit, as shown above.</p>
                                

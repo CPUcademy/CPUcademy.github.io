@@ -12,14 +12,14 @@ title: "Programming Basics"
 <h2>Compiled VS interpreted languages</h2>
 <p className="noBottomMargin">Programming languages can be classified based on how their code is executed:</p>
 <ul>
-  <li><b>Compiled languages:</b> These languages, like C++ and Java, require a compiler to convert the source code into machine code before execution. The compilation process improves performance but adds an additional step.</li>
+  <li><b>Compiled languages:</b> These languages, like C++, require a compiler to convert the source code into machine code before execution (Java is compiled into bytecode, which is then executed by the Java Virtual Machine). The compilation process improves performance but adds an additional step.</li>
   <li><b>Interpreted languages:</b> These languages, like Python and JavaScript, are executed line-by-line by an interpreter. They are easier to debug and run but can be slower than compiled languages.</li>
 </ul>
 
 <h2>Statically typed VS dynamically typed languages</h2>
 <p className="noBottomMargin">Programming languages can also be categorized based on how they handle variable types:</p>
 <ul>
-  <li><b>Statically typed languages:</b> These languages, like Java and C++, require variable types to be explicitly declared at compile time. Type checking is performed before execution, reducing runtime errors but requiring more upfront definition.</li>
+  <li><b>Statically typed languages:</b> These languages, like Java and C++, require variable types to be known at compile time (they are usually declared, but can also be inferred, e.g., with ```auto``` or ```var```). Type checking is performed before execution, reducing runtime errors but requiring more upfront definition.</li>
   <li><b>Dynamically typed languages:</b> These languages, like Python and JavaScript, determine variable types at runtime. They offer more flexibility and reduce the need for explicit type declarations but may lead to unexpected errors during execution.</li>
 </ul>
 
@@ -74,7 +74,7 @@ title: "Programming Basics"
 <p className="noBottomMargin">When working with files in programming, paths can be specified in two ways:</p>
 <ul>
   <li><b>Absolute path:</b> This specifies the full path from the root directory to the target file. For example, ```C:\Users\John\Documents\file.txt``` (Windows) or ```/home/john/documents/file.txt``` (Linux).</li>
-  <li><b>Relative path:</b> This specifies the path relative to the current working directory. For example, ```/data/document.txt``` refers to a file located in a folder named ```files``` within the current directory.</li>
+  <li><b>Relative path:</b> This specifies the path relative to the current working directory. For example, ```data/document.txt``` refers to a file located in a folder named ```data``` within the current directory.</li>
 </ul>
 
 <h2>Time</h2>
@@ -97,7 +97,7 @@ title: "Programming Basics"
 
 <p><b>XML (.xml)</b> - Extensible Markup Language is a verbose but flexible format often used in document storage, data exchange between systems, and Android development.</p>
 
-```json
+```xml
 <user>
   <name>John</name>
   <age>30</age>
@@ -107,7 +107,7 @@ title: "Programming Basics"
 
 <p><b>YAML (.yaml / .yml)</b> - YAML Ain’t Markup Language is a human-readable format used primarily in configuration files, especially in tools like Docker, Kubernetes, and CI/CD systems.</p>
 
-```json
+```yaml
 name: John
 age: 30
 active: true
@@ -125,7 +125,7 @@ active: true
 
 <ul>
   <li><b>Refactorization</b> - the process of restructuring existing code without changing its external behavior to improve readability and reduce complexity.</li>
-  <li><b>Lorem ipsum</b> - a text consisting of Latin and quasi-Latin words, with roots in classical Latin, modeled on a fragment of Cicero's treatise "On the Limits of Good and Evil." The text is used to demonstrate typefaces (fonts). It was first used by an unknown printer in the 16th century.</li>
+  <li><b>Lorem ipsum</b> - a text consisting of Latin and quasi-Latin words, with roots in classical Latin, modeled on a fragment of Cicero's treatise "On the Limits of Good and Evil." The text is used to demonstrate typefaces (fonts). It is often said to come from the 16th century, but its earliest confirmed use is from the 20th century.</li>
 </ul>
 
 <h3>APIs and data</h3>
@@ -147,7 +147,7 @@ active: true
   <li><b>CRUD</b> - Create, Read, Update, Delete; the four basic operations that are the foundation for managing data in a database or an application.</li>
   <li><b>SaaS</b> - Software as a Service, a cloud-based service where applications are hosted and maintained by a service provider, and users access the software over the internet, typically via a subscription model.</li>
   <li><b>CRM</b> - Customer Relationship Management, a strategy and software system used by organizations to manage interactions with current and potential customers, track data, and improve customer relationships.</li>
-  <li><b>EOF (End-Of-Line)</b> - a character or sequence of characters that marks the end of a line of text.</li>
+  <li><b>EOL (End-Of-Line)</b> - a character or sequence of characters that marks the end of a line of text.</li>
   <li><b>A command</b> - an instruction given to a computer program to perform a specific task or operation.</li>
   <li><b>Bytecode</b> - an intermediate representation of source code that is typically generated after compiling a high-level programming language. Bytecode is platform-independent, allowing it to be executed on different systems by a virtual machine or runtime environment.</li>
   <li><b>Machine code</b> - the lowest-level representation of a program, consisting of binary instructions that a computer's processor can directly execute. Machine code is specific to the architecture of the processor and is the result of compiling or assembling high-level code into a form that the hardware understands.</li>
@@ -156,7 +156,7 @@ active: true
 
 <h3>Execution and memory</h3>
 <ul>
-  <li><b>Overflow</b> - a condition that occurs when a calculation or data operation exceeds the maximum limit of storage capacity for a variable, memory space, or buffer. For example, adding 1 to the maximum value of a 32-bit signed integer (2,147,483,647) causes it to wrap around to -2,147,483,648.</li>
+  <li><b>Overflow</b> - a condition that occurs when a calculation or data operation exceeds the maximum limit of storage capacity for a variable, memory space, or buffer. For example, adding 1 to the maximum value of a 32-bit signed integer (2,147,483,647) causes it to wrap around to -2,147,483,648 (in Java; in C and C++, signed integer overflow is undefined behavior).</li>
   <li><b>Segmentation fault</b> - a sudden crash caused by accessing memory that doesn't belong to the program (e.g., a null or dangling pointer). Careless memory access can cause the program to crash instantly.</li>
   <li><b>Memory leak</b> - memory that is allocated but never freed. Careless memory management can cause the program to keep running while its memory usage slowly grows until it slows down or runs out of memory.</li>
   <li><b>Heap size</b> - the amount of memory allocated to the heap, where dynamic memory allocation occurs during program execution. Exceeding this limit can lead to an ```OutOfMemoryError``` or program crashes.</li>
@@ -203,4 +203,4 @@ active: true
 <p>Automation and AI tools can assist with code suggestions, error detection, and maintenance, helping developers work more efficiently.</p>
 
 #### Feature-Driven Development (FDD)
-<p>Feature-Driven Development is an iterative and <b>model-driven agile process</b> that organizes development around features. A ?feature? is a small, client-valued function, and FDD emphasizes <b>planning, designing, and building features incrementally</b>. This approach improves project visibility, ensures steady progress, and keeps the team focused on delivering tangible results regularly.</p>
+<p>Feature-Driven Development is an iterative and <b>model-driven agile process</b> that organizes development around features. A “feature” is a small, client-valued function, and FDD emphasizes <b>planning, designing, and building features incrementally</b>. This approach improves project visibility, ensures steady progress, and keeps the team focused on delivering tangible results regularly.</p>

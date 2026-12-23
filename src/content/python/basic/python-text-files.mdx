@@ -8,7 +8,7 @@ x = open("file.txt", "r", encoding="utf8")
 x.close()
 ```
 
-<p>We can open a file like this: ```open("file.txt", "r", encoding="utf8")```. The second argument determines what operations can be performed. ```r``` means reading, ```w``` - overriding the content, ```a``` - modifying the content, and ```r+``` - reading and modifying the content. ```x``` is the name of the variable to which we assign the file object (basically its content). ```utf8``` is the most common encoding for a file because it can handle text that includes special or non-ASCII characters. When we finish the operations on a file, we have to close it (using the ```close()``` method). The ```open()``` method returns an iterable object (we can go with a loop through it). Of course, we can handle files with extensions other than ```.txt``` using ```open()```, but this won't be covered in this lesson.</p>
+<p>We can open a file like this: ```open("file.txt", "r", encoding="utf8")```. The second argument determines what operations can be performed. ```r``` means reading, ```w``` - overriding the content, ```a``` - appending to the content, and ```r+``` - reading and modifying the content. ```x``` is the name of the variable to which we assign the file object (basically its content). ```utf8``` is the most common encoding for a file because it can handle text that includes special or non-ASCII characters. When we finish the operations on a file, we have to close it (using the ```close()``` method). The ```open()``` method returns an iterable object (we can go with a loop through it). Of course, we can handle files with extensions other than ```.txt``` using ```open()```, but this won't be covered in this lesson.</p>
 
 <p>A file can be opened in a mode just for reading, just for writing, or for reading and writing. There is also an append mode, which adds new content at the end of the file, in contrast to the write mode, which overrides the existing content with new data.</p>
 
@@ -77,7 +77,7 @@ x.close()
 
 <h2>```r+``` (read+)</h2>
 
-<p>In this mode, we can use all the methods from the read mode and the ```write()``` method from the append mode. If the file doesn't exist, the program will throw an error.</p>
+<p>In this mode, we can use all the methods from the read mode and the ```write()``` method, which writes at the current position of the file pointer (overwriting the content there). In the example below, the text is added at the end because ```read()``` moved the pointer there. If the file doesn't exist, the program will throw an error.</p>
 
 ```python
 x = open("file.txt", "r+", encoding="utf8")

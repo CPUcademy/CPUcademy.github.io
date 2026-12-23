@@ -22,7 +22,7 @@ order: 8
 
 <p>We already know a few structures (```str```, ```int```, ```float```, ```bool```, and ```None```), and I will introduce the rest in this lesson. Data structures have different qualities based on how they are declared and used. We can go with a loop through sequence, mapping, and set structures, just like with strings (e.g., ```for i in "abcde":```). They are called <b>iterable</b> data structures.</p>
 
-<p>A list is mutable, which means that if we assign it to an ```x``` variable, we will have two names referring to the same object (they will have the same ID). However, if we assign a string to an ```x``` variable, a second variable will be created (because it is immutable). This variable will contain the same data, but while editing the original version, we will not edit the copy (which was the case with the list). All the structures we already know are immutable.</p>
+<p>A list is mutable, which means that if we assign it to an ```x``` variable, we will have two names referring to the same object (they will have the same ID). A string assigned to an ```x``` variable also gives two names referring to the same object, but because it is immutable, every "edit" (e.g., ```+=```) creates a new string and assigns it only to the edited name, so the other one doesn't change (unlike with the list). All the structures we already know are immutable.</p>
                 
 ```python
 listt = [1, 2, 3] # list is mutable
@@ -80,7 +80,7 @@ print(x is y, x == y)
 
 <h2><a id="list">Lists</a></h2>
 
-<p>We use lists to store many objects of all types. We create them using square brackets. We can immediately fill the array with objects after commas or leave it empty. Remember that we can't name a list "list" because it is its keyword, and we use it in type casting (I will explain it at the end of this lesson). A list index is the position number used to access or reference a specific element within an array, starting from 0. Just like with strings, we can use the ```index()``` method to get the index of any item in the list and check how many elements it has using the ```len()``` method.</p>
+<p>We use lists to store many objects of all types. We create them using square brackets. We can immediately fill the array with objects after commas or leave it empty. Remember that we shouldn't name a list "list" because it is the name of a built-in function (we would overwrite it), and we use it in type casting (I will explain it at the end of this lesson). A list index is the position number used to access or reference a specific element within an array, starting from 0. Just like with strings, we can use the ```index()``` method to get the index of any item in the list and check how many elements it has using the ```len()``` method.</p>
 
 <h4>```append()```</h4>
 
@@ -174,7 +174,7 @@ for indexx, [name, number] in enumerate(x):
     print(f"{indexx}: {number} belongs to {name}")
 ```
 
-<p>Replace ```range()``` with ```enumerate()``` as often as possible (by <b>PEP8</b> guidelines).</p>
+<p>Replace ```range()``` with ```enumerate()``` as often as possible (it is a common Python idiom).</p>
             
 <h4>```sorted()``` and ```sort()```</h4>
 
@@ -212,7 +212,7 @@ print(x)
             
 <h4>```pop()```</h4>
     
-<p>This method also works with sets and dictionaries.</p>
+<p>This method also works with sets (it removes and returns a random element and doesn't take arguments) and dictionaries (it takes a key instead of an index).</p>
             
 ```python
 # Deleting an element chosen by index from a list (if no argument is given - the last element)
@@ -278,17 +278,6 @@ if all(z):
     print("The x variable eqauls 2, and the y variable equals 4.")
 ```
 
-<h4>Unpacking a list</h4>
-
-<p>This method also works with sets and dictionaries.</p>
-            
-```python
-# Purging a list
-x = ["a", "b", "c", "d"]
-x.clear()
-print(x)
-```
-
 <h2><a id="set">Sets</a></h2>
 
 <p>Sets are like lists, but their elements are unique. Even if we add, e.g., the number 4 twice, it will keep only one. Its elements can mix indexes (they are stored in random order). We write its elements in braces, but if we want to create an empty set, we have to write ```x = set()``` because empty braces are reserved for dictionaries.</p>
@@ -324,7 +313,7 @@ print(x)
         
 <h4>```issuperset()``` and ```issubset()```</h4>
 
-<p>Set ```x``` is the superset of set ```y``` if all elements of ```y``` are in ```x```. A set is a subset of another set if it is not its superset.</p>
+<p>Set ```x``` is the superset of set ```y``` if all elements of ```y``` are in ```x```. Set ```y``` is a subset of set ```x``` if all elements of ```y``` are in ```x```.</p>
             
 ```python
 x = {1, 2, 3, 4}
@@ -382,7 +371,7 @@ x["tuple"] = "immutable data structure"
 print(x)
 ```
 
-<p>The ```keys()``` method gives us a list of keys in the dictionary, while the ```values()``` method provides a list of its values. The ```items()``` method creates a list of tuples with keys and values inside them.</p>
+<p>The ```keys()``` method gives us the keys in the dictionary, while the ```values()``` method provides its values. The ```items()``` method gives us tuples with keys and values inside them. They return view objects (they change together with the dictionary), which we can convert to lists using ```list()```.</p>
             
 ```python
 x = {"Python": "programming language", "list": "data structure"}
@@ -394,7 +383,7 @@ for y in x: # iterating over the keys of a dictionary (the same as "for y in x.k
     print(y)
 ```
         
-<h4>```del()```</h4>
+<h4>```del```</h4>
             
 ```python
 # Deleting a key (and its value) from the dictionary
@@ -470,7 +459,7 @@ print(z[True]) # True = 1 = 1.0 so True = "c"
 
 <p>I recommend you read about <a href="#bytes" class="link">bytes</a> first and then come back. We use bytearray, e.g., like this: ```bytearray([65, 66])```. It has the same properties as the bytes structure, except it is mutable. This makes it suitable for situations where we need to change the byte data during processing.</p>
 
-<p>We can create a bytearray object using the ```bytearray()``` method, passing a list of integers between 0 and 255. For example: ```bytearray([65, 66])```. The result would be ```b'AB'``` (it decodes from Unicode). We can modify its contents like this: ```data[0] = 67``` (change from "A" to "C").</p>
+<p>We can create a bytearray object using the ```bytearray()``` method, passing a list of integers between 0 and 255. For example: ```bytearray([65, 66])```. The result would be ```bytearray(b'AB')``` (the bytes are displayed as ASCII characters). We can modify its contents like this: ```data[0] = 67``` (change from "A" to "C").</p>
 
 <p>We handle binary files using different symbols, such as ```rb``` instead of ```r``` and ```wb``` instead of ```w```.</p>
 
@@ -535,7 +524,7 @@ print(fSet)
             
 <h2><a id="bytes">Bytes</a></h2>
 
-<p>Bytes is sequence of integers, where each integer is in the range of 0 to 255. This makes it efficient to store binary data since each byte is only 8 bits. This data structure is particularly useful for handling binary data in files or transmitting data over networks. We can create a bytes object using the ```bytes()``` method, passing a list of integers between 0 and 255. For example: ```data = bytes([65, 66])```. The result would be: ```b'AB'``` (it decodes from Unicode).</p>
+<p>Bytes is sequence of integers, where each integer is in the range of 0 to 255. This makes it efficient to store binary data since each byte is only 8 bits. This data structure is particularly useful for handling binary data in files or transmitting data over networks. We can create a bytes object using the ```bytes()``` method, passing a list of integers between 0 and 255. For example: ```data = bytes([65, 66])```. The result would be: ```b'AB'``` (the bytes are displayed as ASCII characters).</p>
 
 <p>Strings have no binary encoding assigned, and bytes has no text encoding assigned as it is used to store raw binary data. We can convert Unicode to binary data using the ```encode()``` method and vice versa using the ```decode()``` method.</p>
 
@@ -567,7 +556,7 @@ integers.popleft() # deleting an element at the beginning
 print(integers)      
 ```
 
-<p>Stacks and Queues don't exist in Python, but can be implemented using ```deque```. They are data structures for storing data in specific orders. Their elements can't be accessed by index. Stacks operate in a Last-In-First-Out (LIFO) order, where elements can only be added and deleted from the top of the stack. Queues operate in a First-In-First-Out (FIFO) order, where elements can be added at the end of the queue and removed from the front.</p>
+<p>Stacks and Queues don't exist in Python as built-in types, but can be implemented using ```deque``` (the ```queue``` module also provides thread-safe ```Queue``` and ```LifoQueue``` classes). They are data structures for storing data in specific orders. Their elements can't be accessed by index. Stacks operate in a Last-In-First-Out (LIFO) order, where elements can only be added and deleted from the top of the stack. Queues operate in a First-In-First-Out (FIFO) order, where elements can be added at the end of the queue and removed from the front.</p>
 
 <h2><a id="defaultdict">Defaultdict</a></h2>
 
@@ -624,7 +613,7 @@ print(numbers2)
 
 <h2><a id="type-casting">Type casting</a></h2>
 
-<p>Type casting, also known as type conversion, is the process of converting one data type to another (e.g., ```list``` to ```str```). We can't perform a conversion from, e.g., ```dict``` to ```list``` because it wouldn't make sense. We can check the variable's type using the ```type(x)``` method. If we write ```type(x).__qualname__()```, we will get only, e.g., ```int``` instead of ```<class 'int'>```. Here are a few examples of type casting:</p>
+<p>Type casting, also known as type conversion, is the process of converting one data type to another (e.g., ```list``` to ```str```). Not every conversion is possible, e.g., ```int("abc")``` raises an error (converting a ```dict``` to a ```list``` gives a list of its keys). We can check the variable's type using the ```type(x)``` method. If we write ```type(x).__name__```, we will get only, e.g., ```int``` instead of ```<class 'int'>```. Here are a few examples of type casting:</p>
 
 ```python
 # String to list (every character as a separate value)

@@ -7,7 +7,7 @@ order: 1
 
 <p>We can style the HTML tags, IDs (indicated with ```#```), and classes (marked with ```.```). An ID has to be unique to a subpage. It is assigned to an element like this: ```<p id="p"></p>```, and then styled in CSS: ```#p {...}```. A class is used to style many objects on a website. An element can have many classes. They are assigned to an element like this: ```<p class="p p2"></p>```, and then styled in CSS: ```.p {...} .p2 {...}```. An object can have both classes and an ID.</p>
 
-<p>The ```*``` selector applies styles to all document elements, while the ```body``` selector specifically targets the ```<body>``` element and its children.</p>
+<p>The ```*``` selector applies styles to all document elements, while the ```body``` selector specifically targets the ```<body>``` element (its children inherit only the inherited properties, e.g., ```color``` and ```font```).</p>
 
 <p>A container is typically used to wrap and structure the content on a web page, providing a centralized area to manage the layout and appearance of elements. Containers are often defined using the ```<div>``` element, which acts as a block-level element that holds other content. The primary purpose of a container is to create a defined space in which content is organized, usually for better alignment, padding, or width control. By setting specific width, margin, and padding properties, a container ensures that its child elements are consistently styled and positioned.</p>
 
@@ -16,8 +16,7 @@ order: 1
 <p className="noBottomMargin">CSS hierarchy:</p>
 <ol>
 <li>Inline styles - ```style="color: blue;"```.</li>
-<li>Styles from the ```<style>``` tag - ```<style>p{color: blue;}</style>```.</li>
-<li>Styles from a file - ```p{color: blue;}```.</li>
+<li>Styles from the ```<style>``` tag - ```<style>p{color: blue;}</style>``` - and from a file - ```p{color: blue;}``` (they are equally important - the one defined later wins).</li>
 <li>The default value.</li>
 </ol>
 
@@ -55,11 +54,11 @@ order: 1
     </tr>
     <tr>
         <td>```font```</td>
-        <td>All-in-one in this order (separated by commas): ```style```, ```variant```, ```weight```, ```size```, ```family```. Example: ```font: italic small-caps bold 16px Arial;```.</td>
+        <td>All-in-one in this order (separated by spaces): ```style```, ```variant```, ```weight```, ```size```, ```family``` (```size``` and ```family``` are required). Example: ```font: italic small-caps bold 16px Arial;```.</td>
     </tr>
 </table></div>
 
-<p>The all-in-one statements do not require us to provide all values but just the ones we need.</p>
+<p>The all-in-one statements usually do not require us to provide all values but just the ones we need (the omitted ones are reset to their initial values).</p>
 
 <h4>Text</h4>
 
@@ -74,7 +73,7 @@ order: 1
     </tr>
     <tr>
         <td>```text-decoration```</td>
-        <td>Decorating text (```none```, ```underline```, ```overline```, ```line-through```, ```blink```).</td>
+        <td>Decorating text (```none```, ```underline```, ```overline```, ```line-through```).</td>
     </tr>
     <tr>
         <td>```text-indent```</td>
@@ -119,11 +118,11 @@ order: 1
     </tr>
     <tr>
         <td>```background-position```</td>
-        <td>Setting the background image position by two coordinates ```x, y``` (```center```, ```top```, ```left```, ```right```, ```bottom```, and numerical values, e.g., ```20px```). The two coordinates are separated with a space. If we provide only one value, it will apply to both axes.</td>
+        <td>Setting the background image position by two coordinates ```x, y``` (```center```, ```top```, ```left```, ```right```, ```bottom```, and numerical values, e.g., ```20px```). The two coordinates are separated with a space. If we provide only one value, it will apply to the horizontal axis, and the vertical one will be set to ```center```.</td>
     </tr>
     <tr>
       <td>```background```</td>
-      <td>All-in-one in this order (separated by commas): ```color```, ```image```, ```repeat```, ```attachment```, ```position```. Example: ```background: #303030 url("image.jpg") no-repeat fixed left top;```.</td>
+      <td>All-in-one in this order (separated by spaces): ```color```, ```image```, ```repeat```, ```attachment```, ```position```. Example: ```background: #303030 url("image.jpg") no-repeat fixed left top;```.</td>
     </tr>
     <tr>
         <td>```background-size```</td>
@@ -169,7 +168,7 @@ order: 1
     </tr>
     <tr>
       <td>```border```</td>
-      <td>All-in-one in this order (separated by commas): ```width```, ```style```, ```color```. Example: ```border: 2px solid #303030;```.</td>
+      <td>All-in-one in this order (separated by spaces): ```width```, ```style```, ```color```. Example: ```border: 2px solid #303030;```.</td>
     </tr>
     <tr>
         <td>```border-radius```</td>
@@ -182,7 +181,7 @@ order: 1
 <div className="table-container"><table>
     <tr>
         <td>```list-style-type```</td>
-        <td>Setting the look of list's numbers, dots, etc. For ```<ol>```: ```decimal```, ```decimal-leading-zero```, ```lower-alpha```, ```lower-greek```, ```lower-latin```, ```lower-roman```, ```upper-alpha```, ```upper-latin```, ```upper-roman```, and so on. For ```<ul>```: ```circle```, ```disc```, ```square```. The only style used for both lists is ```none```.</td>
+        <td>Setting the look of list's numbers, dots, etc. For ```<ol>```: ```decimal```, ```decimal-leading-zero```, ```lower-alpha```, ```lower-greek```, ```lower-latin```, ```lower-roman```, ```upper-alpha```, ```upper-latin```, ```upper-roman```, and so on. For ```<ul>```: ```circle```, ```disc```, ```square```. All of these styles (and ```none```) can be used for both lists.</td>
     </tr>
     <tr>
         <td>```list-style-position```</td>
@@ -194,7 +193,7 @@ order: 1
     </tr>
     <tr>
         <td>```list-style```</td>
-        <td>All-in-one in this order (separated by commas): ```type```, ```position```, ```image```.</td>
+        <td>All-in-one in this order (separated by spaces): ```type```, ```position```, ```image```.</td>
     </tr>
 </table></div>   
 
@@ -321,7 +320,7 @@ order: 1
 
 <h4>Relative units</h4>
 <ul>
-    <li>```em``` - Relative to the font size of the <b>parent</b> element (e.g., ```1.5em```).</li>
+    <li>```em``` - Relative to the font size of the element itself (in the ```font-size``` property - to the font size of its <b>parent</b>) (e.g., ```1.5em```).</li>
     <li>```rem``` - Relative to the font size of the <b>root</b> element (```html```) (e.g., ```2rem``` - 2x the root font size).</li>
     <li>```%``` - Relative to the parent element's width or height (e.g., ```50%```).</li>
     <li>```vw``` - 1% of the viewport's width (e.g., ```10vw```).</li>
@@ -332,13 +331,13 @@ order: 1
 
 <h4>Absolute units</h4>
 <ul>
-    <li>```px``` - Pixels, an absolute unit based on screen resolution (e.g., ```16px```).</li>
+    <li>```px``` - Pixels, an absolute unit (1/96 of an inch; it isn't always equal to one physical screen pixel) (e.g., ```16px```).</li>
     <li>```in``` - Inches, an absolute physical measurement (e.g., ```1in```).</li>
     <li>```cm``` - Centimeters, an absolute physical measurement (e.g., ```2cm```).</li>
     <li>```mm``` - Millimeters, an absolute physical measurement (e.g., ```5mm```).</li>
 </ul>
 
-<p>Usually pixels are the default unit.</p>
+<p>CSS has no default unit - a number without a unit is invalid for lengths (except 0).</p>
 
 <p>The ```calc()``` function allows us to perform calculations to determine property values dynamically. It can be used to combine different units and to create more flexible layouts and designs. We can use ```calc()``` to calculate widths, margins, padding, or font sizes based on a combination of fixed and relative units. Example: ```width: calc(100% - 20px);```. We can use these arithmetic operators: ```+```, ```-```, ```*```, ```/```.</p>
                                

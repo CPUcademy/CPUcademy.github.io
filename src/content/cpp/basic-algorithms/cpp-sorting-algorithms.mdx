@@ -168,8 +168,8 @@ for (int i = 0; i < size; i++)
 #include <iostream>
 using namespace std;
 
-const int size = 5;
-int numbers[size] = {5, 60, 10, 40, 3};
+const int SIZE = 5; // "size" can't be used here because it would clash with std::size() (C++17)
+int numbers[SIZE] = {5, 60, 10, 40, 3};
 
 void quicksort(int left_value, int right_value) {
     int i, j, temp, pivot;
@@ -196,9 +196,9 @@ void quicksort(int left_value, int right_value) {
 }
 
 int main() {
-    quicksort(0, size - 1);
+    quicksort(0, SIZE - 1);
 
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < SIZE; i++)
         cout << i + 1 << ". = " << numbers[i] << endl;
 
     return 0;

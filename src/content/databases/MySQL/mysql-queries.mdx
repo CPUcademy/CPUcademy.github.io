@@ -126,19 +126,19 @@ ORDER BY column_name DESC, column2_name ASC, column3_name;
 ```sql
 SELECT column1_name, column2_name,
 CASE
-    WHEN column1_name > 10 THEN 'It is 10.'
-    WHEN column1_name = 20 THEN 'It is 20.'
-    ELSE 'It is 30.'
+    WHEN column1_name > 20 THEN 'It is greater than 20.'
+    WHEN column1_name > 10 THEN 'It is between 11 and 20.'
+    ELSE 'It is 10 or less.'
 END AS case_example
 FROM table_name;
 ```
 
 <h4>```IF``` statement</h4>
 
-<p>The ```IF``` statement is similar to the ```CASE``` statement but is used for executing specific SQL statements based on a condition. In contrast, the ```CASE``` statement evaluates multiple conditions within a single expression.</p>
+<p>The ```IF``` statement is similar to the ```CASE``` statement but is used for executing specific SQL statements based on a condition, and it can only be used inside stored programs (e.g., procedures). In queries, we can use the ```IF(condition, value_if_true, value_if_false)``` function. In contrast, the ```CASE``` statement evaluates multiple conditions within a single expression.</p>
 
 ```sql
-IF column1_name > 10
+IF variable_name > 10
     THEN
         SELECT 'Value is greater than 10';
     ELSE

@@ -161,7 +161,7 @@ The animation will take 3 seconds, repeat infinitely, and use an ease-in-out tim
 <h2 style={{ marginTop: 125 }}>Combining transitions, transforms, and keyframes</h2>
                                 
 ```css
-/* The button bounces up and down using a keyframe animation while also scaling up and changing colors when hovered. */
+/* The button bounces up and down using a keyframe animation. When hovered, the animation stops (a running animation would override the hover styles), and the button scales up and changes its color. */
 @keyframes bounce {
     0% {
         transform: translateY(0);
@@ -187,6 +187,7 @@ button {
 }
 
 button:hover {
+    animation: none;
     transform: scale(1.1);
     background-color: purple;
 }

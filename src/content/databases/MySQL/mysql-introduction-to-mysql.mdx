@@ -15,7 +15,7 @@ order: 2
 chcp 65001 -- enabling UTF-8 formatting in the console
 mysql -u root -p -- entering the RDBMS
 CREATE DATABASE database_name; -- creating the database
-CREATE DATABASE database_name CHARACTER SET utf8 COLLATE utf8_unicode_ci; -- creating the database with UTF-8 encoding and Unicode collation
+CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; -- creating the database with UTF-8 encoding and Unicode collation (utf8mb4 is the full UTF-8, the old "utf8" can't store, e.g., emojis)
 USE [database_name]; -- entering (selecting) the database
 ```
 
@@ -29,7 +29,7 @@ EXIT; -- exiting the RDBMS
 mysqldump -u root -p --routines --triggers --events --add-drop-database --create-options --databases [database_name] > [path_to_the_output_file] -- exporting the database to a .sql file
 ```
 
-<p>We should add these lines at the top of the exported file to make importing easier:</p>
+<p>Thanks to the ```--databases``` option, the exported file already contains these lines (if we export without it, we should add them at the top of the file to make importing easier):</p>
 
 ```sql
 CREATE DATABASE IF NOT EXISTS database_name;

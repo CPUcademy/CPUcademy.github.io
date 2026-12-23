@@ -18,13 +18,13 @@ order: 15
         <form action="" method="POST">
             <div>
                 <p>First name:</p>
-                <input type="text" id="firstName" name="firstName" value="<?= $firstName; ?>"><br>
+                <input type="text" id="firstName" name="firstName" value="<?= htmlspecialchars($firstName); ?>"><br>
                 <p>Last name:</p>
-                <input type="text" id="lastName" name="lastName" value="<?= $lastName; ?>"><br>
+                <input type="text" id="lastName" name="lastName" value="<?= htmlspecialchars($lastName); ?>"><br>
                 <p>Profession:</p>
-                <input type="text" id="profession" name="profession" value="<?= $profession; ?>"><br>
+                <input type="text" id="profession" name="profession" value="<?= htmlspecialchars($profession); ?>"><br>
                 <p>Email address:</p>
-                <input type="email" id="email" name="email" value="<?= $email; ?>"><br>
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($email); ?>"><br>
  
                 <p>Gender:</p>
                 <input type="radio" name="gender" id="male" value="Male" <?php if ($gender === "Male") echo "checked"; ?>><label for="male">Male</label><br>
@@ -61,9 +61,10 @@ order: 15
                 echo "<p style='color: red;'>You must fill in all fields!</p>";
                 form($firstName, $lastName, $profession, $email, $mailing, $gender, $education);
             } else {
-                $sql = "INSERT INTO users (firstName, lastName, profession, email, gender, education, mailing)
-                VALUES ('{$_POST["firstName"]}', '{$_POST["lastName"]}', '{$_POST["profession"]}', '{$_POST["email"]}', '$gender', '$education', $mailing)";
-                mysqli_query($connection, $sql); // executing the query
+                // a prepared statement - the values are sent separately from the query, so they can't change it (no SQL injection)
+                $stmt = mysqli_prepare($connection, "INSERT INTO users (firstName, lastName, profession, email, gender, education, mailing) VALUES (?, ?, ?, ?, ?, ?, ?)");
+                mysqli_stmt_bind_param($stmt, "ssssssi", $firstName, $lastName, $profession, $email, $gender, $education, $mailing); // s - string, i - integer (true is sent as 1 and false as 0)
+                mysqli_stmt_execute($stmt); // executing the query
                 echo "<p>Saved to database!</p>";
             }
         } else

@@ -77,7 +77,7 @@ AFTER DELETE ON clients
 FOR EACH ROW
 BEGIN
     INSERT INTO logs (description, date)
-    VALUES (CONCAT('A client has been deleted: ', NEW.name, ' ', NEW.surname), NOW());
+    VALUES (CONCAT('A client has been deleted: ', OLD.name, ' ', OLD.surname), NOW());
 END$$
 DELIMITER ;
 ```
@@ -90,14 +90,14 @@ CREATE TRIGGER delete_related_records
 BEFORE DELETE ON clients
 FOR EACH ROW
 BEGIN
-    DELETE FROM orders WHERE id = OLD.id;
-    DELETE FROM invoices WHERE id = OLD.id;
-    DELETE FROM payments WHERE id = OLD.id;
+    DELETE FROM orders WHERE client_id = OLD.id;
+    DELETE FROM invoices WHERE client_id = OLD.id;
+    DELETE FROM payments WHERE client_id = OLD.id;
 END$$
 DELIMITER ;
 ```
 
-<p>*It is impossible to delete a table that another table depends on through relationships. We have to delete related records from the database like a cascade.</p>
+<p>*It is impossible to delete a row that rows in another table depend on through foreign keys. We have to delete the related records first, like a cascade (the same can be achieved without a trigger by defining the foreign key with ```ON DELETE CASCADE```).</p>
 
 <h4>Basic statements</h4>
 
