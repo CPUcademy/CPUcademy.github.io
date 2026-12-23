@@ -3,10 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router-dom'
 import App from './App'
 import Home from './components/pages/Home'
-import AboutMe from './components/pages/AboutMe/AboutMe'
 import ErrorPage from './components/pages/ErrorPage'
-import PhotoGallery from './components/pages/PhotoGallery'
-import PortfolioProjects from './components/pages/PortfolioProjects/PortfolioProjects'
 import LicenseAndSources from './components/pages/LicenseAndSources'
 import TutorialLesson from './components/pages/TutorialLesson'
 import TutorialCategory from './components/pages/TutorialCategory'
@@ -27,10 +24,7 @@ const router = createBrowserRouter([
     HydrateFallback: () => null,
     children: [
       { index: true, element: <Home /> },
-      { path: 'about-me', element: <AboutMe /> },
-      { path: 'photo-gallery', element: <PhotoGallery /> },
       { path: 'search', element: <Search /> },
-      { path: 'portfolio-projects', element: <PortfolioProjects /> },
       { path: 'license-and-sources', element: <LicenseAndSources /> },
       { path: 'tutorials/:category', element: <TutorialCategory /> },
       { path: 'tutorials/:category/:slug', element: <TutorialLesson />, loader: loadLesson },
@@ -40,7 +34,12 @@ const router = createBrowserRouter([
   },
 ])
 
-window.addEventListener('vite:preloadError', () => location.reload())
+// A deploy removed the old chunks: reload once to get the new ones. Offline, or right after such a reload, let the error show instead of looping.
+window.addEventListener('vite:preloadError', () => {
+  if (!navigator.onLine || Date.now() - Number(sessionStorage.getItem('chunk-reload')) < 10000) return
+  sessionStorage.setItem('chunk-reload', String(Date.now()))
+  location.reload()
+})
 
 const root = document.getElementById('root')!
 const savedScroll = JSON.parse(sessionStorage.getItem('react-router-scroll-positions') ?? '{}')[history.state?.key ?? 'default']
