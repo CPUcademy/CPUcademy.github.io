@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
             }
             return response
         }).catch(() => caches.match(request.url, { ignoreVary: true }).then(cached => cached || caches.match('/index.html')))
-        // Static pages (/muscleup.html) have an extension; everything else is an SPA route.
+        // Static pages (/js-game.html) have an extension; everything else is an SPA route.
         event.respondWith(/\.\w+$/.test(url.pathname) ? network() : caches.match('/index.html').then(cached => cached || network()))
         return
     }

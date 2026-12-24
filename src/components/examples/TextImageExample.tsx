@@ -13,7 +13,7 @@ export default function TextImageExample() {
         }
 
         if (imageRef.current) {
-            imageRef.current.src = "/data/courses/imgCSS.jpeg"
+            imageRef.current.src = "/courses/imgCSS.jpeg"
             imageRef.current.style.width = "30%"
         }
     }, [])
