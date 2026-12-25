@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useLayoutEffect, useRef } from 'react'
 import './App.css'
 import Footer from './components/ui/Footer'
 import Navbar from './components/ui/Navbar'
@@ -10,6 +10,13 @@ function App() {
     const redesigned = ['/', '/search', '/license-and-sources'].includes(pathname) || pathname.startsWith('/tutorials/')
 
     usePageTracking()
+
+    // Runs after ScrollRestoration: going back to the home page starts at the top, while reloading it keeps the position
+    const lastPath = useRef(pathname)
+    useLayoutEffect(() => {
+        if (pathname === '/' && lastPath.current !== '/') window.scrollTo(0, 0)
+        lastPath.current = pathname
+    }, [pathname])
 
     return (
         <div id="wrapper">
