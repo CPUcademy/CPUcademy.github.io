@@ -27,6 +27,47 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+        // On a refresh, show the page as it was until the scripts have rebuilt it, instead of a blank screen
+        (() => {
+            const root = document.getElementById('root')
+            try {
+                const saved = JSON.parse(sessionStorage.getItem('refresh'))
+                sessionStorage.removeItem('refresh')
+                if (saved && saved.url === location.href && performance.getEntriesByType('navigation')[0].type === 'reload') {
+                    document.head.insertAdjacentHTML('beforeend', saved.css)
+                    root.innerHTML = saved.html
+                    scrollTo(0, saved.y)
+                    window.refreshImages = saved.images.map(src => Object.assign(new Image(), { src }))
+                }
+            } catch {}
+            addEventListener('pagehide', () => {
+                // The dev server adds styles by script, a build links them
+                const css = [...document.querySelectorAll('style[data-vite-dev-id]')].map(style => style.outerHTML).join('')
+                const copy = root.cloneNode(true)
+                const images = root.querySelectorAll('img')
+                // Images load a moment later: known sizes keep the text in place, and the ones on screen are stored themselves
+                copy.querySelectorAll('img').forEach((image, i) => {
+                    const live = images[i]
+                    const { top, bottom, width } = live.getBoundingClientRect()
+                    if (!live.naturalWidth || !width) return
+                    const style = getComputedStyle(live)
+                    image.style.width = style.width
+                    image.style.height = style.height
+                    if (bottom < 0 || top > innerHeight) return
+                    const canvas = document.createElement('canvas')
+                    canvas.width = Math.min(live.naturalWidth, Math.ceil(width * devicePixelRatio))
+                    canvas.height = Math.round(canvas.width * live.naturalHeight / live.naturalWidth)
+                    canvas.getContext('2d').drawImage(live, 0, 0, canvas.width, canvas.height)
+                    try { image.src = canvas.toDataURL() } catch { return }
+                    image.decoding = 'sync'
+                    image.removeAttribute('loading')
+                })
+                copy.querySelector('[data-hidden]')?.removeAttribute('data-hidden')
+                try { sessionStorage.setItem('refresh', JSON.stringify({ url: location.href, y: scrollY, css, html: copy.innerHTML, images: [...images].filter(image => image.complete).map(image => image.src) })) } catch {}
+            })
+        })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

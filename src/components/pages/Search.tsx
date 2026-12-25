@@ -47,7 +47,7 @@ export default function Search() {
   const queryFromUrl = searchParams.get('q') ?? ''
 
   const [searchInput, setSearchInput] = useState(queryFromUrl)
-  const [results, setResults] = useState<SearchResult[]>([])
+  const [results, setResults] = useState<SearchResult[]>(() => searchContent(queryFromUrl))
 
   useEffect(() => {
     document.title = 'Search Tutorials'

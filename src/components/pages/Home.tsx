@@ -34,8 +34,8 @@ function Home() {
             </section>
             <section className="cp-pad cp-hold">
                 <div className="cp-shelf">
-                    {courses.map((course, i) => (
-                        <Link className="cp-course" to={`/tutorials/${course.slug}`} style={{ '--cp-tone': course.tone, '--i': i } as React.CSSProperties} key={course.slug}>
+                    {courses.map(course => (
+                        <Link className="cp-course" to={`/tutorials/${course.slug}`} style={{ '--cp-tone': course.tone } as React.CSSProperties} key={course.slug}>
                             <div className="cp-course-row">
                                 <img src={`/${course.folder}/${course.slug}-icon.png`} alt="" />
                                 <span className="cp-count">{getCategorySequence(course.slug).length} lessons</span>

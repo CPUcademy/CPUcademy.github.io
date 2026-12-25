@@ -1,4 +1,4 @@
-import { StrictMode, lazy } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router-dom'
 import App from './App'
@@ -8,8 +8,7 @@ import LicenseAndSources from './components/pages/LicenseAndSources'
 import TutorialLesson from './components/pages/TutorialLesson'
 import TutorialCategory from './components/pages/TutorialCategory'
 import { findPage } from './content'
-
-const Search = lazy(() => import('./components/pages/Search'))
+import './components/pages/Search.css'
 
 // load the lesson before switching pages, so it shows at once instead of behind a loading placeholder
 const loadLesson = async ({ params }: LoaderFunctionArgs) => {
@@ -21,10 +20,9 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
-    HydrateFallback: () => null,
     children: [
       { index: true, element: <Home /> },
-      { path: 'search', element: <Search /> },
+      { path: 'search', lazy: async () => ({ Component: (await import('./components/pages/Search')).default }) },
       { path: 'license-and-sources', element: <LicenseAndSources /> },
       { path: 'tutorials/:category', element: <TutorialCategory /> },
       { path: 'tutorials/:category/:slug', element: <TutorialLesson />, loader: loadLesson },
@@ -41,22 +39,22 @@ window.addEventListener('vite:preloadError', () => {
   location.reload()
 })
 
-const root = document.getElementById('root')!
-const savedScroll = JSON.parse(sessionStorage.getItem('react-router-scroll-positions') ?? '{}')[history.state?.key ?? 'default']
+// Content glides in on a visit, but stands still on a refresh
+if ((performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'reload') document.documentElement.dataset.glide = ''
 
-// ScrollRestoration scrolls one frame after the first paint: hide that frame instead of flashing the top of the page
-if (savedScroll > 0) {
-  root.style.visibility = 'hidden'
-  const show = () => {
-    root.style.removeProperty('visibility')
-    window.removeEventListener('scroll', restored)
-  }
-  const restored = () => { if (scrollY) show() }
-  window.addEventListener('scroll', restored)
-  setTimeout(show, 500)
+// Render once the page and, on a refresh, its images are loaded: until then the copy index.html has put back stays on screen
+const { refreshImages = [] } = window as { refreshImages?: HTMLImageElement[] }
+const images = Promise.race([Promise.all(refreshImages.map(image => image.decode().catch(() => {}))), new Promise(done => setTimeout(done, 500))])
+const render = () => createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider router={router} /></StrictMode>)
+const start = () => images.then(render)
+if (router.state.initialized) start()
+else {
+  const stop = router.subscribe(({ initialized }) => {
+    if (!initialized) return
+    stop()
+    start()
+  })
 }
-
-createRoot(root).render(<StrictMode><RouterProvider router={router} /></StrictMode>)
 
 if (window.matchMedia('(display-mode: standalone)').matches) {
   document.addEventListener('click', e => {

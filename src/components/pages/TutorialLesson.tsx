@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, type NavigateFunction } from 'react-router-dom'
 import { Suspense, use, useEffect, useRef, type MouseEvent, type RefObject } from 'react'
 import { tutorialPages, getNextPage, getPreviousPage, findPage, preload, type TutorialPage } from '../../content'
 import type { SearchAnchor } from '../../content/search'
@@ -59,6 +59,17 @@ function copyCode(e: MouseEvent) {
   }, () => getSelection()?.selectAllChildren(code))
 }
 
+// Through the router, which would otherwise answer the browser's own jump by restoring an old scroll position.
+// Smooth only for this click: a permanent smooth scroll would also animate refreshes and page changes.
+function smoothJump(e: MouseEvent, navigate: NavigateFunction) {
+  const hash = (e.target as Element).closest('a[href^="#"]')?.getAttribute('href')
+  if (!hash || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  const { style } = document.documentElement
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) style.scrollBehavior = 'smooth'
+  Promise.resolve(navigate({ hash }, { flushSync: true })).finally(() => style.removeProperty('scroll-behavior'))
+}
+
 function SearchJump({ root }: { root: RefObject<HTMLElement | null> }) {
   const location = useLocation()
 
@@ -80,6 +91,7 @@ const bySortOrder = (a: TutorialPage, b: TutorialPage) => a.order - b.order
 
 function TutorialLesson() {
   const { category, topic, slug } = useParams<{ category: string; topic?: string; slug: string }>()
+  const navigate = useNavigate()
   const contentRef = useRef<HTMLElement>(null)
 
   const page = findPage(category, topic, slug)
@@ -126,7 +138,7 @@ function TutorialLesson() {
           </ol>
         </aside>
         <div>
-          <article className="cp-text" ref={contentRef} onClick={copyCode}><LessonContent page={page} /><SearchJump root={contentRef} /></article>
+          <article className="cp-text" ref={contentRef} onClick={e => { copyCode(e); smoothJump(e, navigate) }}><LessonContent page={page} /><SearchJump root={contentRef} /></article>
           {subLessons.length > 0 && (
             <section className="cp-part cp-sub">
               <div>

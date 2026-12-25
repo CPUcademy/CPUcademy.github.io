@@ -34,8 +34,8 @@ function TutorialCategory() {
       </section>
       <section className="cp-pad cp-hold">
         <div className="cp-parts" key={category}>
-          {sections.map(({ section, items }, i) => (
-            <section className="cp-part" key={section} style={{ '--i': Math.min(i, 5) } as React.CSSProperties}>
+          {sections.map(({ section, items }) => (
+            <section className="cp-part" key={section}>
               <div>
                 <h2>{sectionTitle(section)}</h2>
                 <span className="cp-count">{items.length} lessons</span>
