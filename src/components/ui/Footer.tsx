@@ -5,7 +5,7 @@ function Footer() {
         <footer className="cp-end cp-pad">
             <span>Copyright &copy; CPUcademy. All rights reserved.</span>
             <Link className="cp-nv" to="/license-and-sources">License &amp; Sources</Link>
-            <a className="cp-nv" href="https://cpucademy.tymot.dev/">Made by Tymoteusz Kołodziejczyk</a>
+            <a className="cp-nv" href="https://tymot.dev/" target="_blank">Made by Tymoteusz Kołodziejczyk</a>
         </footer>
     )
 }
