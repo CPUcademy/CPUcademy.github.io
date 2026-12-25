@@ -4,19 +4,20 @@ html:has(.cp-lesson) {scroll-padding-top: 88px;}
 .cp-slim .cp-h1 {font-size: clamp(38px, 4.6vw, 68px);}
 
 .cp-missing {padding-top: 120px;}
-.cp-lesson {display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 72px; padding-top: 56px; padding-bottom: 80px;}
-.cp-side {position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin: 0 -14px; padding: 0 14px;}
-.cp-side h2 {margin: 0 0 10px; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: inherit;}
-.cp-side ol {list-style: none; margin: 0 -14px; padding: 0;}
+.cp-lesson {display: grid; grid-template-columns: 288px minmax(0, 1fr); gap: 44px; padding-top: 56px; padding-bottom: 80px;}
+.cp-side {position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;}
+.cp-side h2 {margin: 0 0 10px; padding: 0 14px; font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: inherit;}
+.cp-side ol {list-style: none; margin: 0; padding: 0;}
 .cp-side li + li {margin-top: 3px;}
 .cp-side a, .cp-side a:hover {display: block; padding: 9px 14px; border-radius: 12px; font-size: 16px; line-height: 1.35; color: inherit; text-decoration: none; transition: background .2s;}
 .cp-side a:hover {background: #E1E9E8;}
+.cp-side ol a:focus-visible {outline-offset: -4px;}
 .cp-side a:active {background: #CFE5E1;}
 .cp-side a[aria-current] {background: #0F5F54; color: #fff; font-weight: 600;}
 .cp-side a[aria-current]:active {background: #0A463E;}
 
 .cp-wait {min-height: 60vh;}
-.cp-text {max-width: 800px; font-size: 18px; line-height: 1.62; color: #14181B; overflow-wrap: break-word;}
+.cp-text {font-size: 18px; line-height: 1.62; color: #14181B; overflow-wrap: break-word;}
 :where(.cp-text) > :is(h2, h3) {margin: 52px 0 14px; font-size: clamp(25px, 2.3vw, 32px); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; color: inherit;}
 :where(.cp-text) > h3 {margin-top: 40px; font-size: clamp(22px, 2vw, 26px);}
 :where(.cp-text) > :is(h4, h5, h6) {margin: 32px 0 10px; font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; color: inherit;}
@@ -53,12 +54,12 @@ html:has(.cp-lesson) {scroll-padding-top: 88px;}
 .cp-code [data-line] {display: block; min-height: 1.7em; counter-increment: cp-l;}
 .cp-code [data-line]::before {content: counter(cp-l); display: inline-block; width: 28px; margin-right: 22px; padding-left: 12px; text-align: right; color: #75858A; font-size: .88em; -webkit-user-select: none; user-select: none;}
 
-.cp-sub {max-width: 800px; margin-top: 40px;}
+.cp-sub {margin-top: 40px;}
 .cp-sub > div {display: flex; align-items: center; justify-content: space-between; gap: 16px; grid-column: 1 / -1;}
 .cp-sub h2 {margin: 0;}
 .cp-sub.cp-part {grid-template-columns: minmax(0, 1fr);}
 
-.cp-turn {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 800px; margin-top: 56px;}
+.cp-turn {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 56px;}
 .cp-turn a, .cp-turn a:hover {display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 14px; min-height: 84px; box-sizing: border-box; padding: 14px 20px; border-radius: 20px; background: #fff; color: #14181B; text-decoration: none; transition: box-shadow .3s;}
 .cp-turn a:hover {box-shadow: 0 6px 18px rgba(15, 60, 54, .1);}
 .cp-turn a:active {background: #D8EBE8;}
@@ -78,7 +79,7 @@ html:has(.cp-lesson) {scroll-padding-top: 88px;}
 @media (max-width: 1060px) {
     .cp-lesson {grid-template-columns: minmax(0, 1fr);}
     .cp-side {display: none;}
-    .cp-text, .cp-turn, .cp-sub {max-width: none;}
+    .cp-text :is(input, select, textarea) {font-size: 16px;}
 }
 @media (max-width: 640px) {
     .cp-intro.cp-slim {padding-bottom: 36px;}

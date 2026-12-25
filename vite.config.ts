@@ -18,6 +18,7 @@ const publicPrecache = [
   '/css/fontello.css',
   '/font/css/all.min.css',
   '/font/fontello.woff2',
+  ...['skills', 'tutorials'].flatMap(folder => readdirSync(`public/icons/${folder}`).map(file => `/icons/${folder}/${file}`)),
   ...readdirSync('public/font/webfonts').filter(file => file.endsWith('.woff2')).map(file => `/font/webfonts/${file}`),
 ]
 
