@@ -55,16 +55,3 @@ else {
     start()
   })
 }
-
-if (window.matchMedia('(display-mode: standalone)').matches) {
-  document.addEventListener('click', e => {
-    const link = (e.target as Element).closest('a[target="_blank"]') as HTMLAnchorElement | null
-    if (!link || link.origin !== location.origin) return
-    e.preventDefault()
-    location.href = link.href
-  })
-}
-
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'))
-}

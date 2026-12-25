@@ -2,8 +2,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import './Layout.css'
 
-type InstallPromptEvent = Event & { prompt: () => Promise<void> }
-
 const tutorialLinks = [
     ['/tutorials/python', 'Python'],
     ['/tutorials/java', 'Java'],
@@ -15,23 +13,11 @@ const tutorialLinks = [
 
 function Navbar() {
     const { pathname } = useLocation()
-    const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null)
     const [open, setOpen] = useState(false)
     const [hot, setHot] = useState('')
     const barRef = useRef<HTMLElement>(null)
     const twinRef = useRef<HTMLDivElement>(null)
     const buttonRef = useRef<HTMLButtonElement>(null)
-
-    useEffect(() => {
-        const handlePrompt = (e: Event) => { e.preventDefault(); setInstallPrompt(e as InstallPromptEvent) }
-        const handleInstalled = () => setInstallPrompt(null)
-        window.addEventListener('beforeinstallprompt', handlePrompt)
-        window.addEventListener('appinstalled', handleInstalled)
-        return () => {
-            window.removeEventListener('beforeinstallprompt', handlePrompt)
-            window.removeEventListener('appinstalled', handleInstalled)
-        }
-    }, [])
 
     // Close without animation, in the same frame the new page appears, so the old page never shows through.
     const close = () => {
@@ -109,7 +95,6 @@ function Navbar() {
                 {tutorialLinks.map(([to, label]) => (
                     <Link key={to} className={linkClass(to)} to={to} aria-current={current(to)} onClick={leave} onPointerEnter={e => { if (e.pointerType === 'mouse') setHot(to) }} onPointerLeave={() => setHot('')}>{label}</Link>
                 ))}
-                {installPrompt && <button className="cp-nv cp-install" type="button" onClick={() => { setOpen(false); installPrompt.prompt().then(() => setInstallPrompt(null)) }}>Install app</button>}
             </nav>
         </header>
         <div ref={twinRef} className="cp-bar cp-pad cp-twin" aria-hidden="true" inert hidden>

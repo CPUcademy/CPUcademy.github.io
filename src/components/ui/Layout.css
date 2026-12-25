@@ -36,6 +36,8 @@ html, a, button, input, label, select, summary {-webkit-tap-highlight-color: tra
 .cp-bar[data-hidden], .cp-bar[data-hidden] + .cp-twin {transform: translateY(-100%);}
 .cp-bar[data-snap], .cp-bar[data-snap] *, .cp-bar[data-snap] + .cp-twin {transition: none !important;}
 .cp-twin {pointer-events: none;}
+/* The twin only lines up with a bar that is not mid-slide */
+.cp-twin, .cp-bar:has(+ .cp-twin:not([hidden])) {transition: none;}
 .cp-twin[hidden], :is(.cp-open, .cp-bar:has(:focus-visible)) + .cp-twin {display: none;}
 .cp-bar[data-tone=green] {background: #0F5F54; color: #fff;}
 .cp-bar[data-tone=light] {background: #F1F4F3; color: #14181B;}
@@ -47,12 +49,12 @@ html, a, button, input, label, select, summary {-webkit-tap-highlight-color: tra
 .cp-bar nav .cp-nv::before {content: ""; position: absolute; inset: 5px 0; border-radius: 17px; background: currentColor; opacity: 0; transform: scale(.82); transition: opacity .22s, transform .35s cubic-bezier(.16, 1, .3, 1);}
 .cp-bar nav .cp-nv:is(:hover, .cp-hot)::before {opacity: .08; transform: none;}
 .cp-bar nav .cp-nv[aria-current]::before {opacity: .14; transform: none;}
-.cp-install {display: none !important; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;}
 .cp-logo, .cp-logo:hover {display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: inherit; text-decoration: none;}
 .cp-logo span {display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: #fff;}
 .cp-logo img {width: 30px; height: auto; transform: translateY(1px);}
 .cp-open-menu {display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;}
-.cp-open-menu i {position: absolute; left: 10px; right: 10px; top: 21px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .3s cubic-bezier(.16, 1, .3, 1);}
+.cp-open-menu i {position: absolute; left: 10px; right: 10px; top: 21px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .3s cubic-bezier(.16, 1, .3, 1);}
+.cp-bar[data-tone=light] .cp-open-menu i {background: #14181B;}
 .cp-open-menu i:first-child {transform: translateY(-4.5px);}
 .cp-open-menu i:last-child {transform: translateY(4.5px);}
 .cp-open .cp-open-menu i:first-child {transform: rotate(45deg);}
@@ -75,7 +77,6 @@ html, a, button, input, label, select, summary {-webkit-tap-highlight-color: tra
     .cp-bar.cp-open nav {visibility: visible; opacity: 1; transform: none; transition-delay: 0s;}
     .cp-bar nav .cp-nv {flex: none; min-height: 48px; padding: 0 14px; font-size: 18px;}
     .cp-bar nav .cp-nv::before {inset: 2px 0; border-radius: 14px;}
-    .cp-install {display: flex !important;}
 }
 @media (max-width: 1060px) {
     .cp-find {max-width: 560px;}
