@@ -175,11 +175,11 @@ order: 2
 <div className="table-container"><table>
     <tr>
         <td>```git fetch```</td>
-        <td>Downloading changes from configured remote-tracking branches without integrating them into the current branch. A remote origin and branch name can be specified like this: ```git fetch [remote] [branch-name]```.</td>
+        <td>Downloading new commits and refreshing the local snapshots of all remote branches (such as ```origin/main```). Your own branches and files do not change. To fetch only one branch, specify it: ```git fetch [remote] [branch-name]```.</td>
     </tr>
     <tr>
         <td>```git pull```</td>
-        <td>Fetching changes and integrating the configured upstream into the current branch. Depending on configuration or options, integration can use merge or rebase; a fast-forward may be possible. Specify a remote and branch with ```git pull [remote] [branch-name]```.</td>
+        <td>Updating the current branch with new commits from its remote version (```git fetch``` + ```git merge```). Other local branches do not change. To merge a <b>different</b> remote branch into the current one, specify it: ```git pull [remote] [branch-name]```.</td>
     </tr>
     <tr>
         <td>```git push```</td>
@@ -216,7 +216,11 @@ order: 2
     </tr>
     <tr>
         <td>```git branch -d [branch-name]```</td>
-        <td>Deleting a branch (if it has been merged - use ```-D``` to force deletion).</td>
+        <td>Deleting a branch locally. Git refuses if the branch has commits that have not been merged yet, so you do not lose work by accident. To delete it anyway, use ```-D``` instead of ```-d```.</td>
+    </tr>
+    <tr>
+        <td>```git push -d origin [branch-name]```</td>
+        <td>Deleting a branch from the remote repository. The local branch stays untouched.</td>
     </tr>
     <tr>
         <td>```git branch [new-branch-name] [source-branch]```</td>

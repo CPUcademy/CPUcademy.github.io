@@ -167,20 +167,24 @@ order: 2
       <td>Displaying or configuring network interfaces.</td>
     </tr>
     <tr>
-      <td>```apt-get install <package>```</td>
+      <td>```apt install <package>```</td>
       <td>Installing software packages in Debian-based systems.</td>
     </tr>
     <tr>
-      <td>```apt-get remove <package>```</td>
+      <td>```apt remove <package>```</td>
       <td>Removing software packages.</td>
     </tr>
     <tr>
-      <td>```apt-get update```</td>
-      <td>Updating package sources to latest versions.</td>
+      <td>```apt update```</td>
+      <td>Refreshing the list of available packages and their versions. It doesn't install or upgrade anything.</td>
     </tr>
     <tr>
-      <td>```apt-get upgrade```</td>
-      <td>Upgrading installed packages to the latest version.</td>
+      <td>```apt upgrade```</td>
+      <td>Upgrading installed packages to the versions from the refreshed list (run ```apt update``` first). It can install new packages if needed but never removes existing ones, so upgrades that would require it are held back.</td>
+    </tr>
+    <tr>
+      <td>```apt full-upgrade```</td>
+      <td>Like ```upgrade```, but it can also remove installed packages when that's needed to complete the upgrade. Recommended for Raspberry Pi OS: ```sudo apt update && sudo apt full-upgrade``` (```&&``` joins commands - the second one runs only if the first one succeeds).</td>
     </tr>
     <tr>
       <td>```pip3 install <module>```</td>
